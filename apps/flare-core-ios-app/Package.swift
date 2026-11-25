@@ -13,12 +13,12 @@ let kitDependency: Package.Dependency = usePublishedKit
 let kitPackageName = usePublishedKit ? "flare-im-design" : "ios-im-ui"
 
 let package = Package(
-    name: "FlareImApp",
+    name: "FlareImCoreApp",
     defaultLocalization: "en",
     platforms: [.iOS(.v16), .macOS(.v13)],
     products: [
-        .library(name: "FlareImApp", targets: ["FlareImApp"]),
-        .executable(name: "FlareImAppRunner", targets: ["FlareImAppRunner"]),
+        .library(name: "FlareImCoreApp", targets: ["FlareImCoreApp"]),
+        .executable(name: "FlareImCoreAppRunner", targets: ["FlareImCoreAppRunner"]),
     ],
     dependencies: [
         .package(path: "../../../flare-im-client-runtime/packages/keepalive/flare-core-ios-keepalive"),
@@ -29,7 +29,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "FlareImApp",
+            name: "FlareImCoreApp",
             dependencies: [
                 .product(name: "FlareCoreIOSKeepAlive", package: "flare-core-ios-keepalive"),
                 .product(name: "FlareCoreAppleSDK", package: "flare-core-apple-sdk"),
@@ -40,21 +40,21 @@ let package = Package(
                 .product(name: "FlareCoreUpdateBridge", package: "flare-core-apple-update"),
                 .product(name: "FlareIMUI", package: kitPackageName),
             ],
-            path: "Sources/FlareImApp"
+            path: "Sources/FlareImCoreApp"
         ),
         .executableTarget(
-            name: "FlareImAppRunner",
-            dependencies: ["FlareImApp"],
-            path: "Sources/FlareImAppRunner",
+            name: "FlareImCoreAppRunner",
+            dependencies: ["FlareImCoreApp"],
+            path: "Sources/FlareImCoreAppRunner",
             resources: [.process("Localizable.xcstrings")]
         ),
         .testTarget(
-            name: "FlareImAppTests",
+            name: "FlareImCoreAppTests",
             dependencies: [
-                "FlareImApp",
+                "FlareImCoreApp",
                 .product(name: "FlareCoreAppleSDK", package: "flare-core-apple-sdk"),
             ],
-            path: "Tests/FlareImAppTests"
+            path: "Tests/FlareImCoreAppTests"
         ),
     ]
 )

@@ -123,7 +123,7 @@ Put the Firebase client configuration of your Firebase project at
 `app/google-services.json` (git-ignored: each deployment brings its own). The
 Google services plugin is applied only when that file exists. Without it the app
 builds and runs, FCM stays off and the rest of push works. The Firebase Android app
-is registered with the `applicationId` (`com.flare.im.app`), and the server's FCM
+is registered with the `applicationId` (`com.flare.im.core.app`), and the server's FCM
 credentials must belong to the same Firebase project.
 
 ### Getui (optional, devices in mainland China)

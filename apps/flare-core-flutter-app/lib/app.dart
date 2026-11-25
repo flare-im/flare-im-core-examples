@@ -14,8 +14,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Flare IM 应用主组件
-class FlareImApp extends ConsumerWidget {
-  const FlareImApp({super.key});
+class FlareImCoreApp extends ConsumerWidget {
+  const FlareImCoreApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

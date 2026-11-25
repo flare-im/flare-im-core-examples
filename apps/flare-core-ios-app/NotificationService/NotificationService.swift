@@ -4,5 +4,5 @@ import FlareNotificationService
 /// `FlareNotificationServiceBase` 里，这里只给出 App Group：与 `project.yml` 里两个目标的 entitlements、
 /// `PushNotifications` 的推送配置是同一个。
 final class NotificationService: FlareNotificationServiceBase {
-    override var appGroupIdentifier: String { "group.com.flare.im.example.app" }
+    override var appGroupIdentifier: String { "group.com.flare.im.core.example.app" }
 }

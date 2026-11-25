@@ -11,7 +11,7 @@
         android:allowBackup="true"
         android:label="Flare IM"
         android:supportsRtl="true"
-        android:theme="@style/Theme.FlareIM">
+        android:theme="@style/Theme.FlareIMCore">
         <activity
             android:name=".MainActivity"
             android:exported="true"

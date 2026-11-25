@@ -1522,7 +1522,7 @@ dependencies = [
  "flare-core",
  "flare-grpc-proto",
  "flare-im-core-sdk-storage-sqlite",
- "flare-notify-rules",
+ "flare-im-notify-rules",
  "flare-plugin-protocol",
  "flare-proto",
  "futures",
@@ -1595,7 +1595,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "flare-notify-rules"
+name = "flare-im-notify-rules"
 version = "0.1.0"
 
 [[package]]

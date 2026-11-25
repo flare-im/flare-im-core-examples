@@ -14,7 +14,7 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(1200, 800));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
-    await tester.pumpWidget(const ProviderScope(child: FlareImApp()));
+    await tester.pumpWidget(const ProviderScope(child: FlareImCoreApp()));
     await tester.pumpAndSettle();
 
     expect(find.byType(LoginScreen), findsOneWidget);

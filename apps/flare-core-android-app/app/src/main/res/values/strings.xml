@@ -2,7 +2,7 @@
 <resources>
     <!-- Language of the kit's own strings (KitStrings.kt); must match this resource set. -->
     <string name="flare_kit_language">en</string>
-    <string name="app_name">FlareIM</string>
+    <string name="app_name">FlareIM Core</string>
 
     <!-- Navigation / sections -->
     <string name="nav_messages">Messages</string>

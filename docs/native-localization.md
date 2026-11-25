@@ -6,7 +6,7 @@ Core 和 Social 都通过组件库的公开语言 API 接入文案。先在 Web 
 
 | 端 | 入口 | 规则 |
 | --- | --- | --- |
-| iOS | `Sources/FlareImApp/Core/DesignSystem/KitStrings.swift` | 跟随 Bundle 的实际语言；英文继承 `.english`，只覆盖产品措辞 |
+| iOS | `Sources/FlareImCoreApp/Core/DesignSystem/KitStrings.swift` | 跟随 Bundle 的实际语言；英文继承 `.english`，只覆盖产品措辞 |
 | Compose | `core/designsystem/KitStrings.kt` | 从 `flare_kit_language` 资源读取语言，`remember(language)` 缓存配置 |
 | Flutter | `lib/application/providers/locale_provider.dart` | `kitStringsFor` 与 `materialLocaleFor` 使用同一个 `FlareLocale` |
 

@@ -19,5 +19,5 @@ Future<void> main() async {
     EmojiPackI18n.ensureLoaded(),
     ComposerPackAssets.ensureLoaded(),
   ]);
-  runApp(const ProviderScope(child: FlareImApp()));
+  runApp(const ProviderScope(child: FlareImCoreApp()));
 }

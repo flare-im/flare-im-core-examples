@@ -34,7 +34,7 @@ ts_ddd_dirs=(
 )
 
 kotlin_ddd_dirs=(
-  "app/src/main/kotlin/com/flare/im/app"
+  "app/src/main/kotlin/com/flare/im/core/app"
   "app/src/main/kotlin/com/flare/im/application/bridge"
   "app/src/main/kotlin/com/flare/im/application/providers"
   "app/src/main/kotlin/com/flare/im/application/services"
@@ -58,27 +58,27 @@ kotlin_ddd_dirs=(
 )
 
 swift_ddd_dirs=(
-  "Sources/FlareImApp/App"
-  "Sources/FlareImApp/Application/Bridge"
-  "Sources/FlareImApp/Application/Providers"
-  "Sources/FlareImApp/Application/Services"
-  "Sources/FlareImApp/Domain/Entities"
-  "Sources/FlareImApp/Domain/Repositories"
-  "Sources/FlareImApp/Domain/ValueObjects"
-  "Sources/FlareImApp/Infrastructure/Sdk"
-  "Sources/FlareImApp/Infrastructure/Repositories"
-  "Sources/FlareImApp/Infrastructure/Mappers"
-  "Sources/FlareImApp/Infrastructure/Media"
-  "Sources/FlareImApp/Interface/Screens"
-  "Sources/FlareImApp/Interface/Theme"
-  "Sources/FlareImApp/Interface/Components"
-  "Sources/FlareImApp/Shared/Config"
-  "Sources/FlareImApp/Shared/Theme"
+  "Sources/FlareImCoreApp/App"
+  "Sources/FlareImCoreApp/Application/Bridge"
+  "Sources/FlareImCoreApp/Application/Providers"
+  "Sources/FlareImCoreApp/Application/Services"
+  "Sources/FlareImCoreApp/Domain/Entities"
+  "Sources/FlareImCoreApp/Domain/Repositories"
+  "Sources/FlareImCoreApp/Domain/ValueObjects"
+  "Sources/FlareImCoreApp/Infrastructure/Sdk"
+  "Sources/FlareImCoreApp/Infrastructure/Repositories"
+  "Sources/FlareImCoreApp/Infrastructure/Mappers"
+  "Sources/FlareImCoreApp/Infrastructure/Media"
+  "Sources/FlareImCoreApp/Interface/Screens"
+  "Sources/FlareImCoreApp/Interface/Theme"
+  "Sources/FlareImCoreApp/Interface/Components"
+  "Sources/FlareImCoreApp/Shared/Config"
+  "Sources/FlareImCoreApp/Shared/Theme"
   "Resources/Config"
   "Resources/Emoji"
   "Resources/Stickers"
   "scripts"
-  "Tests/FlareImAppTests"
+  "Tests/FlareImCoreAppTests"
 )
 
 arkts_ddd_dirs=(
@@ -495,8 +495,8 @@ EOF
 EOF
 )"
 
-  write_if_missing "$app_root/app/src/main/kotlin/com/flare/im/app/MainActivity.kt" "$(cat <<'EOF'
-package com.flare.im.app
+  write_if_missing "$app_root/app/src/main/kotlin/com/flare/im/core/app/MainActivity.kt" "$(cat <<'EOF'
+package com.flare.im.core.app
 
 import android.app.Activity
 import android.os.Bundle
@@ -554,37 +554,37 @@ EOF
 import PackageDescription
 
 let package = Package(
-    name: "FlareImApp",
+    name: "FlareImCoreApp",
     platforms: [.iOS(.v16), .macOS(.v13)],
     products: [
-        .library(name: "FlareImApp", targets: ["FlareImApp"]),
+        .library(name: "FlareImCoreApp", targets: ["FlareImCoreApp"]),
     ],
     dependencies: [
         .package(path: "../../../flare-im-core-sdk/packages/flare-core-apple-sdk"),
     ],
     targets: [
         .target(
-            name: "FlareImApp",
+            name: "FlareImCoreApp",
             dependencies: [
                 .product(name: "FlareCoreAppleSDK", package: "flare-core-apple-sdk"),
             ],
-            path: "Sources/FlareImApp"
+            path: "Sources/FlareImCoreApp"
         ),
         .testTarget(
-            name: "FlareImAppTests",
-            dependencies: ["FlareImApp"],
-            path: "Tests/FlareImAppTests"
+            name: "FlareImCoreAppTests",
+            dependencies: ["FlareImCoreApp"],
+            path: "Tests/FlareImCoreAppTests"
         ),
     ]
 )
 EOF
 )"
 
-  write_if_missing "$app_root/Sources/FlareImApp/App/FlareImApp.swift" "$(cat <<'EOF'
+  write_if_missing "$app_root/Sources/FlareImCoreApp/App/FlareImCoreApp.swift" "$(cat <<'EOF'
 import SwiftUI
 
 @main
-public struct FlareImApp: App {
+public struct FlareImCoreApp: App {
     public init() {}
 
     public var body: some Scene {
@@ -604,7 +604,7 @@ EOF
 ## 目录结构
 
 ```text
-Sources/FlareImApp/
+Sources/FlareImCoreApp/
 ├── App/
 ├── Application/
 ├── Domain/

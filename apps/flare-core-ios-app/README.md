@@ -35,7 +35,7 @@ contracts and intents form the visual boundary; do not import private renderers.
 swift build
 swift test
 xcodegen generate
-xcodebuild -project FlareImApp.xcodeproj -scheme FlareImExampleApp -destination 'generic/platform=iOS Simulator' ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build
+xcodebuild -project FlareImCoreApp.xcodeproj -scheme FlareImCoreExampleApp -destination 'generic/platform=iOS Simulator' ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build
 ```
 
 ## Demo Mode
@@ -65,7 +65,7 @@ settings in `project.yml`):
 APNs pushes arrive through `FlarePlatformPush` (a product of `flare-core-apple-sdk`), whose host is the core client
 (`CorePushHost`). Presentation, de-duplication and the badge are the module's and the core's; the app wires:
 
-- `FlareImAppDelegate`, installed by the runner with `@UIApplicationDelegateAdaptor`: starts the module before launch
+- `FlareImCoreAppDelegate`, installed by the runner with `@UIApplicationDelegateAdaptor`: starts the module before launch
   returns (so a tap that launched the app is not lost) and forwards the APNs token and silent-push callbacks. It also
   restores the saved session at launch, without any UI, on the process's one `FlareAppStore` (`FlareAppStore.shared`,
   holding the one client): a process that a background refresh or a silent push started cold has no UI, and the push
@@ -88,26 +88,26 @@ APNs pushes arrive through `FlarePlatformPush` (a product of `flare-core-apple-s
   devices, saved through `notification.updateSettings` (shown at once, rolled back and read again when a save fails).
 - `NotificationService`, an app extension subclassing `FlareNotificationServiceBase` (product
   `FlareNotificationService`): re-renders alert titles and sender names from the snapshot the engine writes into the
-  App Group `group.com.flare.im.example.app`, applies the local preview setting and records arrival receipts.
+  App Group `group.com.flare.im.core.example.app`, applies the local preview setting and records arrival receipts.
   `PushNotifications.configuration` gives the push module the same App Group, declares the extension (token
   registration then carries `serviceExtension`, so the server marks alerts `mutable-content`) and names the background
-  refresh task `com.flare.im.example.app.refresh`, which prefetches new messages at most every 15 minutes while signed
+  refresh task `com.flare.im.core.example.app.refresh`, which prefetches new messages at most every 15 minutes while signed
   in.
 
 To receive pushes:
 
 1. In the platform console, the application's APNs credential (team ID, key ID and the `.p8` auth key) lists this
-   app's bundle ID, `com.flare.im.example.app`, in its topics. A deployment without the console puts the same record
+   app's bundle ID, `com.flare.im.core.example.app`, in its topics. A deployment without the console puts the same record
    in the push worker's `flare.mobile-push-applications/v2` file (see `docs/offline-push-delivery.md` in
    `flare-im-core-server`). One key serves both APNs environments; each device registers its own.
 2. Sign with a team whose App ID has Push Notifications enabled, using a provisioning profile that includes it.
-   `Resources/FlareImApp.entitlements` (generated from `project.yml`) carries `aps-environment: development`, and
+   `Resources/FlareImCoreApp.entitlements` (generated from `project.yml`) carries `aps-environment: development`, and
    automatic signing adds the capability to the App ID. The module reads the environment from the embedded profile at
    run time: development-signed builds register as `sandbox`, App Store and TestFlight builds as `production`. A new
    `PRODUCT_BUNDLE_IDENTIFIER` has to be added to the credential's topics as well.
 3. Run on a device, or on a simulator on an Apple silicon Mac; simulator builds always register as `sandbox`.
-4. The extension (`com.flare.im.example.app.NotificationService`) is signed by the same team, and both App IDs need the
-   App Groups capability with `group.com.flare.im.example.app` (automatic signing registers it; with manual signing
+4. The extension (`com.flare.im.core.example.app.NotificationService`) is signed by the same team, and both App IDs need the
+   App Groups capability with `group.com.flare.im.core.example.app` (automatic signing registers it; with manual signing
    add the group to both profiles). Another bundle ID changes the App Group, the task identifier and the extension's
    bundle ID together, in `project.yml`, `PushNotifications.configuration` and
    `NotificationService/NotificationService.swift`. Without the App Group pushes still arrive, with the server's text

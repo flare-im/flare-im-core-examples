@@ -58,7 +58,7 @@ test/             # unit / widget / integration tests
 | Flutter  | `lib/`              | `lib/main.dart` |
 | Web / Electron / Tauri / RN / uni-app | `src/` | platform-specific bootstrap |
 | Android  | `app/src/main/kotlin/com/flare/im/` | `app/.../app/MainActivity.kt` |
-| iOS      | `Sources/FlareImApp/` | `Sources/FlareImApp/App/FlareImApp.swift` |
+| iOS      | `Sources/FlareImCoreApp/` | `Sources/FlareImCoreApp/App/FlareImCoreApp.swift` |
 | ArkTS    | `entry/src/main/ets/` | `entry/.../app/EntryAbility.ets` |
 | Cangjie  | `src/`              | `src/app/Main.cj` |
 

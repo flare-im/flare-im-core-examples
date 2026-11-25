@@ -16,7 +16,7 @@
 - 架构骨架（App 组合根 / Core / Features MVVM）已重构完成，**保留不动**。
 - `MessagingViewModel` 列表态与聊天态记忆中标注 interdependent——本轮**不强行拆 VM**，只抽领域逻辑（MessageBuilder）；VM 拆分留作后续可选项。
 - 改动需保持跨平台（iOS + macOS）条件编译正确；`Core/Platform/` 是唯一允许出现 `#if canImport` 的地方。
-- 构建依赖：JDK 无关；需先 `scripts/sync_ffi.sh` 再 `xcodegen generate`，sim 构建用 `xcodebuild -project FlareImApp.xcodeproj -scheme FlareImApp -destination 'platform=iOS Simulator,name=iPhone 17' build`。
+- 构建依赖：JDK 无关；需先 `scripts/sync_ffi.sh` 再 `xcodegen generate`，sim 构建用 `xcodebuild -project FlareImCoreApp.xcodeproj -scheme FlareImCoreApp -destination 'platform=iOS Simulator,name=iPhone 17' build`。
 
 ## Status: ✅ ALL DONE (P0–P4)
 Current focus: 全部完成。最终验证：swift build ✅ / 32 tests 4 skip ✅ / iOS sim BUILD SUCCEEDED ✅。
@@ -31,13 +31,13 @@ Current focus: 全部完成。最终验证：swift build ✅ / 32 tests 4 skip �
 - [x] Shell(RootWorkbenchView)：仅保留顶层路由 `store.isLoggedIn`（coordinator-level 合理例外，唯一残留）。
 - [x] 校验：**6 处 `store.(login|logout|dispose)` 直接调用 → 0**；全仓视图 `store.*` 仅剩 1 处(isLoggedIn)；swift build + 32 tests + iOS sim 全绿。
 注意：perl 替换中 `\(` 会丢反斜杠、`$var`/`$0` 会被当 perl 变量吞掉 —— 已修复 8 处。后续若再用 perl 改插值/绑定，务必 `\\(` 和 `\$`。
-P0 验证结果：`swift build` ✅ + `swift test` 30 passed / 4 skipped(需 FFI dylib) ✅ + iOS sim `xcodebuild` BUILD SUCCEEDED ✅，catalog 编译进 `FlareImExampleApp.app/{en,zh-Hans}.lproj/`（含 stringsdict 复数）。
+P0 验证结果：`swift build` ✅ + `swift test` 30 passed / 4 skipped(需 FFI dylib) ✅ + iOS sim `xcodebuild` BUILD SUCCEEDED ✅，catalog 编译进 `FlareImCoreExampleApp.app/{en,zh-Hans}.lproj/`（含 stringsdict 复数）。
 
 ## i18n 关键决策（盘点后新增，影响实现方式）
 - **现状是三套并存**：(1) `AppModels.PreviewCopy` 手搓 `isChinese ? 中:英` 运行时判断（绕过系统本地化，15 标签）；(2) `AppModels` 枚举 + `FlareFormatters` 纯中文硬编码（Core 层返回 String）；(3) 视图层中英混写硬编码。三套都要统一到 String Catalog。
-- **SPM 约束**：视图在 library target `FlareImApp`，SwiftUI `Text("k")` 默认查 `Bundle.main`，**找不到 library catalog**。必须：(a) `Package.swift` 加 `defaultLocalization: "en"`；(b) `Localizable.xcstrings` 作为 target resource；(c) 所有本地化点显式走 `.module` bundle。
+- **SPM 约束**：视图在 library target `FlareImCoreApp`，SwiftUI `Text("k")` 默认查 `Bundle.main`，**找不到 library catalog**。必须：(a) `Package.swift` 加 `defaultLocalization: "en"`；(b) `Localizable.xcstrings` 作为 target resource；(c) 所有本地化点显式走 `.module` bundle。
 - **Key 策略**：采用 **Apple 默认的"英文字面量即 key"**（开发语言=en），zh-Hans 译文放 catalog。理由：抽取最省、风险最低、对生产种子最惯用。
-- **方案修正（更优）**：把 `Localizable.xcstrings` 放进 **app runner target**（`Sources/FlareImAppRunner/`）→ 编译进 `Bundle.main`。这样 SwiftUI `Text("...")` 与 `String(localized:)` **默认就查 Bundle.main，自动解析，无需 `.module`、无需 helper**。代码改动塌缩为"仅替换中文硬编码点"。
+- **方案修正（更优）**：把 `Localizable.xcstrings` 放进 **app runner target**（`Sources/FlareImCoreAppRunner/`）→ 编译进 `Bundle.main`。这样 SwiftUI `Text("...")` 与 `String(localized:)` **默认就查 Bundle.main，自动解析，无需 `.module`、无需 helper**。代码改动塌缩为"仅替换中文硬编码点"。
   - Package.swift：加 `defaultLocalization: "en"` + executableTarget 加 `resources: [.process("Localizable.xcstrings")]`（避免 `swift build` 报 unknown resource）。
   - 英文字面量调用点：**零改动**（字面量已是 key）。
   - 中文视图字面量：替换为英文 key 文案。
@@ -52,7 +52,7 @@ P0 验证结果：`swift build` ✅ + `swift test` 30 passed / 4 skipped(需 FFI
 
 ### P0 — 国际化（优先，独立、低风险、价值最高）
 - [x] **盘点全部 UI 文案** — 完成。三套并存（见上方"i18n 关键决策"），清单见下方 Notes。
-- [x] **基础设施** — `Package.swift` 加 `defaultLocalization: "en"` + executableTarget `resources:`；catalog 落 `Sources/FlareImAppRunner/Localizable.xcstrings`（→ Bundle.main，免 helper）。
+- [x] **基础设施** — `Package.swift` 加 `defaultLocalization: "en"` + executableTarget `resources:`；catalog 落 `Sources/FlareImCoreAppRunner/Localizable.xcstrings`（→ Bundle.main，免 helper）。
 - [x] 模型层改造：`AppModels` 枚举标签 + 传输地址 label + `FlareFormatters` 错误 + 删除 `PreviewCopy.isChinese` → 全部 `String(localized:)`。
 - [x] 视图层改造：13 个文件全部完成（LoginView/RootWorkbenchView/ComposerForms/ComposerControls/ComposerView/ChatSearchSheet/MediaPreviewSheet/MessageMediaViews/MessageRichViews/ComposerAudioRecorder/ChatView/MessageBubbleViews/ConversationListView/MessageRowViews）。
 - [x] 复数/插值文案：`%lld reactions`、`%lld chats · %lld pinned · %@`、`%lld messages failed...` → catalog stringsdict。

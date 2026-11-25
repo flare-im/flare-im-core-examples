@@ -9,7 +9,7 @@
 JAVA_HOME    ?= $(shell /usr/libexec/java_home -v 17 2>/dev/null || echo /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home)
 ANDROID_HOME ?= $(HOME)/Library/Android/sdk
 AVD          ?= Pixel_9_API_35
-APP_ID       ?= com.flare.im.app
+APP_ID       ?= com.flare.im.core.app
 ACTIVITY     ?= $(APP_ID)/.MainActivity
 APK          := app/build/outputs/apk/direct/debug/app-direct-debug.apk
 

@@ -1471,7 +1471,7 @@ dependencies = [
  "flare-access-contract",
  "flare-core",
  "flare-grpc-proto",
- "flare-notify-rules",
+ "flare-im-notify-rules",
  "flare-plugin-protocol",
  "flare-proto",
  "futures",
@@ -1566,7 +1566,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "flare-notify-rules"
+name = "flare-im-notify-rules"
 version = "0.1.0"
 
 [[package]]

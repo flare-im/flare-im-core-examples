@@ -30,12 +30,12 @@ fun accessBuildSetting(name: String): String =
 val releasePreBuild = Regex("pre(Direct|Play)ReleaseBuild")
 
 android {
-    namespace = "com.flare.im.app"
+    namespace = "com.flare.im.core.app"
     compileSdk = 35
     ndkVersion = "28.2.13676358"
 
     defaultConfig {
-        applicationId = "com.flare.im.app"
+        applicationId = "com.flare.im.core.app"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

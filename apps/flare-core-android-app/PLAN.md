@@ -9,7 +9,7 @@
 - **核心发现：不需要改 core / SDK**。`flare-core-android-sdk` 已暴露完整 12 模块 API（MessagesApi 28 / ConversationsApi 18 / SessionApi 17 …），与 apple-sdk 1:1。本任务 100% 在 `apps/flare-core-android-app` 内写代码（flare-im-spec 层归属：product/UI → examples，干净满足）。
 - **反应式契约（唯一 correctness 敏感点）**：`AppSession` 唯一持有 `FlareImClient`，**只订阅一次** `client.events.onViewUpdated` → 路由给 `ViewDataRepository.apply()` → 暴露 `StateFlow`；绝不轮询。乐观发送立即返回 optimistic message，靠 view-update 流对账；`onMessageSendFailed` 标记失败。
 - **乐观/离线优先**：用户动作不等待网络（下一帧反映意图）。SDK 调用走 `Dispatchers.IO`/`viewModelScope`，UI 读 StateFlow。LazyColumn 虚拟化 + 稳定 key。
-- **构建**：gradlew 已提交（wrapper 在）；JDK17；快速门禁 `./gradlew :app:compileDebugKotlin`。现有包根 `com.flare.im.app.*`；空 DDD 脚手架 `com.flare.im.{interface,application,...}` 暂留/复用。
+- **构建**：gradlew 已提交（wrapper 在）；JDK17；快速门禁 `./gradlew :app:compileDebugKotlin`。现有包根 `com.flare.im.core.app.*`；空 DDD 脚手架 `com.flare.im.{interface,application,...}` 暂留/复用。
 
 - [x] **删除全部冗余文件夹**：旧 DDD 脚手架 `com/flare/im/{interface,application,domain,infrastructure,shared}`（15 个 .gitkeep）+ 空 `app/{application,infrastructure/repositories}`。现 `com/flare/im/` 仅 `app/`。
 - [x] 共享 UI 原子 `features/shell/SharedComposables.kt`(internal) 跨包复用；test `SdkModelMapperTest` 同步迁 `core/domain/`。
@@ -51,13 +51,13 @@ export JAVA_HOME=/opt/homebrew/Cellar/openjdk@17/17.0.19/libexec/openjdk.jdk/Con
 export ANDROID_HOME=/Users/hg/Library/Android/sdk
 ./gradlew :app:compileDebugKotlin --console=plain
 ```
-首跑 4m42s（含 gradle/依赖下载），增量更快。包根 `com.flare.im.app.*`（namespace 同名）；现有真实代码在 `com/flare/im/app/{domain,application,infrastructure}`，DDD 脚手架 `com/flare/im/{interface,...}` 为空。MainActivity 现用裸 `MaterialTheme{}`，**无 `res/values/strings.xml`**（硬编码中文如"聊天"）。
+首跑 4m42s（含 gradle/依赖下载），增量更快。包根 `com.flare.im.core.app.*`（namespace 同名）；现有真实代码在 `com/flare/im/core/app/{domain,application,infrastructure}`，DDD 脚手架 `com/flare/im/{interface,...}` 为空。MainActivity 现用裸 `MaterialTheme{}`，**无 `res/values/strings.xml`**（硬编码中文如"聊天"）。
 
 ## Steps
 
 ### Phase 0 — 基线 + 设计系统 + i18n 骨架
 - [x] **构建基线**：`:app:compileDebugKotlin` **BUILD SUCCESSFUL**（4m42s 首跑）。android-sdk + app 均编译；仅 WireCodec unchecked-cast 警告（pre-existing）。
-- [x] `core/designsystem/FlareTheme.kt`：`FlareColors`(light+dark，dynamic-color off)、`FlareTokens`(Spacing 2/4/8/12/16/20/24、Radius 6/8/12/16/pill)、`FlareType`(largeTitle..captionStrong+eyebrow)、`FlareTone`、`FlareAppTheme(dark:)`、`FlareTheme.{colors,tokens,type}` 访问器。包根定为 `com.flare.im.app.core.*` / `features.*`。
+- [x] `core/designsystem/FlareTheme.kt`：`FlareColors`(light+dark，dynamic-color off)、`FlareTokens`(Spacing 2/4/8/12/16/20/24、Radius 6/8/12/16/pill)、`FlareType`(largeTitle..captionStrong+eyebrow)、`FlareTone`、`FlareAppTheme(dark:)`、`FlareTheme.{colors,tokens,type}` 访问器。包根定为 `com.flare.im.core.app.core.*` / `features.*`。
 - [x] i18n：`res/values/strings.xml`(en) + `res/values-zh-rCN/strings.xml`(zh)，shell/nav/filter/common/conversation/chat/auth/settings/lab 起始集（按屏逐步扩充）。
 - [x] 门禁：`:app:compileDebugKotlin` **BUILD SUCCESSFUL in 6s**（增量）。
 - 包结构：随各 feature 文件落地自然形成（`core/{session,data,domain,platform,designsystem}` + `features/*`）。

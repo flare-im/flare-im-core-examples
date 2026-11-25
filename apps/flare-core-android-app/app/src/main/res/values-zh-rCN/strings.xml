@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="flare_kit_language">zh</string>
-    <string name="app_name">FlareIM</string>
+    <string name="app_name">FlareIM Core</string>
 
     <string name="nav_messages">消息</string>
     <string name="nav_search">搜索</string>

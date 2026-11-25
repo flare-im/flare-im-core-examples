@@ -92,7 +92,7 @@ export ANDROID_HOME=/path/to/android/sdk
 
 把你的 Firebase 项目的客户端配置放在 `app/google-services.json`（已加入 gitignore：每个部署自带）。
 只有这个文件存在时才套用 Google 服务插件。没有它应用照样构建运行，FCM 不启用，推送的其余部分照常。
-Firebase 里的 Android 应用按 `applicationId`（`com.flare.im.app`）登记，服务端的 FCM 凭据必须属于同一个
+Firebase 里的 Android 应用按 `applicationId`（`com.flare.im.core.app`）登记，服务端的 FCM 凭据必须属于同一个
 Firebase 项目。
 
 ### 个推（可选，面向中国大陆设备）

@@ -1,14 +1,14 @@
-# xcodegen spec — wraps the SwiftPM FlareImApp package into a runnable iOS app target.
+# xcodegen spec — wraps the SwiftPM FlareImCoreApp package into a runnable iOS app target.
 # Generate:  xcodegen generate   (after scripts/sync_ffi.sh)
-# Build sim: xcodebuild -project FlareImApp.xcodeproj -scheme FlareImExampleApp \
+# Build sim: xcodebuild -project FlareImCoreApp.xcodeproj -scheme FlareImCoreExampleApp \
 #              -destination 'platform=iOS Simulator,name=iPhone 17' build
 #
 # FFI: the iOS NativeLibraryLoader resolves the C-ABI via dlopen(nil), so the static
 # slice must be (1) force-loaded (kept past dead-strip) and (2) export_dynamic (in the
 # dynamic symbol table so dlsym finds it).
-name: FlareImApp
+name: FlareImCoreApp
 options:
-  bundleIdPrefix: com.flare.im.example
+  bundleIdPrefix: com.flare.im.core.example
   deploymentTarget:
     iOS: "16.0"
   createIntermediateGroups: true
@@ -22,31 +22,31 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
 
 packages:
-  FlareImApp:
+  FlareImCoreApp:
     path: .
   # The notification service extension links FlareNotificationService alone (no engine, no FFI).
   FlareCoreIOSPush:
     path: ../../../flare-im-client-runtime/packages/push/flare-core-ios-push
 
 targets:
-  FlareImExampleApp:
+  FlareImCoreExampleApp:
     type: application
     platform: iOS
     sources:
-      - path: Sources/FlareImAppRunner
+      - path: Sources/FlareImCoreAppRunner
     dependencies:
-      - package: FlareImApp
-        product: FlareImApp
+      - package: FlareImCoreApp
+        product: FlareImCoreApp
       - target: NotificationService
     # Push Notifications capability. The APNs environment is read at run time from the embedded provisioning profile
     # (development registers as sandbox; a distribution export rewrites this key to production). The App Group is
     # shared with NotificationService: the engine writes the notification snapshot there and the extension appends
     # arrival receipts (PushNotifications passes the same identifier to the push module).
     entitlements:
-      path: Resources/FlareImApp.entitlements
+      path: Resources/FlareImCoreApp.entitlements
       properties:
         aps-environment: development
-        com.apple.security.application-groups: [group.com.flare.im.example.app]
+        com.apple.security.application-groups: [group.com.flare.im.core.example.app]
     # "Save" writes pictures, videos and files to Documents/flare (the core's iOS download location). These two
     # keys put the app's Documents in the Files app (On My iPhone › FlareIM), where the person finds them. They
     # have no INFOPLIST_KEY_* build setting, so they live in this partial Info.plist; the generated one keeps the rest.
@@ -68,10 +68,10 @@ targets:
         # Silent pushes (`content-available`) run app code: the push module hands them to the core for a short wake.
         # `fetch` lets the push module's background refresh task (BGAppRefreshTask) prefetch new messages.
         UIBackgroundModes: [fetch, remote-notification]
-        BGTaskSchedulerPermittedIdentifiers: [com.flare.im.example.app.refresh]
+        BGTaskSchedulerPermittedIdentifiers: [com.flare.im.core.example.app.refresh]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.flare.im.example.app
+        PRODUCT_BUNDLE_IDENTIFIER: com.flare.im.core.example.app
         GENERATE_INFOPLIST_FILE: "YES"
         INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
         INFOPLIST_KEY_CFBundleDisplayName: FlareIM
@@ -114,7 +114,7 @@ targets:
     entitlements:
       path: Resources/NotificationService.entitlements
       properties:
-        com.apple.security.application-groups: [group.com.flare.im.example.app]
+        com.apple.security.application-groups: [group.com.flare.im.core.example.app]
     info:
       path: Resources/NotificationServiceInfo.plist
       properties:
@@ -124,7 +124,7 @@ targets:
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).NotificationService
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.flare.im.example.app.NotificationService
+        PRODUCT_BUNDLE_IDENTIFIER: com.flare.im.core.example.app.NotificationService
         GENERATE_INFOPLIST_FILE: "YES"
         ONLY_ACTIVE_ARCH: "YES"
         SWIFT_VERSION: "6.0"

@@ -66,7 +66,7 @@ const runtimeCards = computed(() => {
     },
     {
       label: "Core Contract",
-      value: String(ffi.version ?? "flare-im-ffi/v1"),
+      value: String(ffi.version ?? "flare-im-core-ffi/v1"),
       detail: String(sdkVersion.coreSdk ?? "flare-im-core-sdk"),
     },
     {
