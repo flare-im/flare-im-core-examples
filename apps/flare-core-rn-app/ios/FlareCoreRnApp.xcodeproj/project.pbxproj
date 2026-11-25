@@ -256,9 +256,9 @@
 			files = (
 			);
 			inputPaths = (
-				"$(SRCROOT)/../../../../flare-core-sdk/native/artifacts/ios/aarch64-apple-ios-sim/libflare_im_core_sdk_ffi.a",
-				"$(SRCROOT)/../../../../flare-core-sdk/native/artifacts/ios/x86_64-apple-ios/libflare_im_core_sdk_ffi.a",
-				"$(SRCROOT)/../../../../flare-core-sdk/native/artifacts/ios/aarch64-apple-ios/libflare_im_core_sdk_ffi.a",
+				"$(SRCROOT)/../../../../flare-im-core-sdk/native/artifacts/ios/aarch64-apple-ios-sim/libflare_im_core_sdk_ffi.a",
+				"$(SRCROOT)/../../../../flare-im-core-sdk/native/artifacts/ios/x86_64-apple-ios/libflare_im_core_sdk_ffi.a",
+				"$(SRCROOT)/../../../../flare-im-core-sdk/native/artifacts/ios/aarch64-apple-ios/libflare_im_core_sdk_ffi.a",
 			);
 			name = "Prepare Flare Core FFI staticlib";
 			outputPaths = (
@@ -266,7 +266,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -e\nOUT_DIR=\"$SRCROOT/build/flare-ffi\"\nOUT_LIB=\"$OUT_DIR/libflare_im_core_sdk_ffi.a\"\nARM64_SIM=\"$SRCROOT/../../../../flare-core-sdk/native/artifacts/ios/aarch64-apple-ios-sim/libflare_im_core_sdk_ffi.a\"\nX64_SIM=\"$SRCROOT/../../../../flare-core-sdk/native/artifacts/ios/x86_64-apple-ios/libflare_im_core_sdk_ffi.a\"\nARM64_DEVICE=\"$SRCROOT/../../../../flare-core-sdk/native/artifacts/ios/aarch64-apple-ios/libflare_im_core_sdk_ffi.a\"\nmkdir -p \"$OUT_DIR\"\nif [ \"$PLATFORM_NAME\" = \"iphonesimulator\" ]; then\n  if [ ! -f \"$ARM64_SIM\" ] || [ ! -f \"$X64_SIM\" ]; then\n    echo \"error: Missing Flare iOS simulator FFI staticlib. Run cargo xtask build ios-sim from flare-core-sdk-engine.\" >&2\n    exit 1\n  fi\n  xcrun lipo -create \"$ARM64_SIM\" \"$X64_SIM\" -output \"$OUT_LIB\"\nelse\n  if [ ! -f \"$ARM64_DEVICE\" ]; then\n    echo \"error: Missing Flare iOS device FFI staticlib. Run cargo xtask build ios-device from flare-core-sdk-engine.\" >&2\n    exit 1\n  fi\n  cp \"$ARM64_DEVICE\" \"$OUT_LIB\"\nfi\n";
+			shellScript = "set -e\nOUT_DIR=\"$SRCROOT/build/flare-ffi\"\nOUT_LIB=\"$OUT_DIR/libflare_im_core_sdk_ffi.a\"\nARM64_SIM=\"$SRCROOT/../../../../flare-im-core-sdk/native/artifacts/ios/aarch64-apple-ios-sim/libflare_im_core_sdk_ffi.a\"\nX64_SIM=\"$SRCROOT/../../../../flare-im-core-sdk/native/artifacts/ios/x86_64-apple-ios/libflare_im_core_sdk_ffi.a\"\nARM64_DEVICE=\"$SRCROOT/../../../../flare-im-core-sdk/native/artifacts/ios/aarch64-apple-ios/libflare_im_core_sdk_ffi.a\"\nmkdir -p \"$OUT_DIR\"\nif [ \"$PLATFORM_NAME\" = \"iphonesimulator\" ]; then\n  if [ ! -f \"$ARM64_SIM\" ] || [ ! -f \"$X64_SIM\" ]; then\n    echo \"error: Missing Flare iOS simulator FFI staticlib. Run cargo xtask build ios-sim from flare-im-core-engine.\" >&2\n    exit 1\n  fi\n  xcrun lipo -create \"$ARM64_SIM\" \"$X64_SIM\" -output \"$OUT_LIB\"\nelse\n  if [ ! -f \"$ARM64_DEVICE\" ]; then\n    echo \"error: Missing Flare iOS device FFI staticlib. Run cargo xtask build ios-device from flare-im-core-engine.\" >&2\n    exit 1\n  fi\n  cp \"$ARM64_DEVICE\" \"$OUT_LIB\"\nfi\n";
 		};
 		E235C05ADACE081382539298 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -311,7 +311,7 @@
 				ENABLE_BITCODE = NO;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/../../../../flare-core-sdk/native/abi",
+					"$(SRCROOT)/../../../../flare-im-core-sdk/native/abi",
 				);
 				INFOPLIST_FILE = FlareCoreRnApp/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
@@ -346,7 +346,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/../../../../flare-core-sdk/native/abi",
+					"$(SRCROOT)/../../../../flare-im-core-sdk/native/abi",
 				);
 				INFOPLIST_FILE = FlareCoreRnApp/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;

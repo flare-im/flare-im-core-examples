@@ -19,7 +19,7 @@
   "dependencies": {
     "@ant-design/icons-react-native": "^2.3.2",
     "@ant-design/react-native": "^5.4.3",
-    "@flare-im/sdk": "file:../../../flare-core-sdk/packages/flare-core-typescript-sdk",
+    "@flare-im/sdk": "file:../../../flare-im-core-sdk/packages/flare-core-typescript-sdk",
     "react": "19.2.7",
     "react-native": "0.86.0",
     "react-native-gesture-handler": "^3.0.2",

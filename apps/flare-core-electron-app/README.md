@@ -37,21 +37,21 @@ to an OPFS file, running in a Web Worker). No native module, no napi-rs.
 
 > The SQLite path needs the optional `wa-sqlite` dependency + Vite worker/WASM-asset config,
 > and should be certified in a packaged Electron run (OPFS is unavailable in Node/SSR).
-> See [runtime boundaries](../../../flare-core-sdk/docs/design/transport-storage-multiruntime.md).
+> See [runtime boundaries](../../../flare-im-core-sdk/docs/design/transport-storage-multiruntime.md).
 
 ## Run
 
 Build the WASM package first, the same as the web example:
 
 ```bash
-cd flare-core-sdk-engine
+cd flare-im-core-engine
 cargo xtask build wasm
 ```
 
 Install and run the Electron app:
 
 ```bash
-cd flare-core-examples/apps/flare-core-electron-app
+cd flare-im-core-examples/apps/flare-core-electron-app
 npm install
 npm run dev
 ```
@@ -62,7 +62,7 @@ access token through the core API (start the API gateway with
 
 Where to connect is the SDK `access` configuration (a signed seed, or development
 endpoints), never a sign-in setting; see the access section of
-`flare-core-examples/apps/flare-core-web-app/README.md`. This host mounts the current
+`flare-im-core-examples/apps/flare-core-web-app/README.md`. This host mounts the current
 application-owned workbench from `shared/vue-reference`, including access
 configuration and the SDK-owned connection lifecycle. The packaged Electron host
 injects OPFS/SQLite storage through the SDK's public web bridge.

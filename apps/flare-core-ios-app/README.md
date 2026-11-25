@@ -99,7 +99,7 @@ To receive pushes:
 1. In the platform console, the application's APNs credential (team ID, key ID and the `.p8` auth key) lists this
    app's bundle ID, `com.flare.im.example.app`, in its topics. A deployment without the console puts the same record
    in the push worker's `flare.mobile-push-applications/v2` file (see `docs/offline-push-delivery.md` in
-   `flare-core-server`). One key serves both APNs environments; each device registers its own.
+   `flare-im-core-server`). One key serves both APNs environments; each device registers its own.
 2. Sign with a team whose App ID has Push Notifications enabled, using a provisioning profile that includes it.
    `Resources/FlareImApp.entitlements` (generated from `project.yml`) carries `aps-environment: development`, and
    automatic signing adds the capability to the App ID. The module reads the environment from the embedded profile at

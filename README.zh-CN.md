@@ -6,7 +6,7 @@
 
 ## 本地运行
 
-将本仓与 `flare-core-sdk`、`flare-core-sdk-engine` 和 `flare-im-design` 并列检出。按照 [Core 快速开始](https://github.com/flare-im/flare-core-server/blob/main/docs/QUICKSTART.zh-CN.md) 启动本地消息服务。
+将本仓与 `flare-im-core-sdk`、`flare-im-core-engine` 和 `flare-im-design` 并列检出。按照 [Core 快速开始](https://github.com/flare-im/flare-im-core-server/blob/main/docs/QUICKSTART.zh-CN.md) 启动本地消息服务。
 
 | 平台 | 应用 |
 | --- | --- |

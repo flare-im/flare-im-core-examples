@@ -3,7 +3,7 @@
 The only native boundary is:
 
 ```text
-../flare-core-sdk-engine/bindings/c
+../flare-im-core-engine/bindings/c
 ```
 
 This workspace does not maintain a second native implementation.

@@ -183,7 +183,7 @@ EOF
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@flare-im/sdk": "file:../../../flare-core-sdk/packages/flare-core-typescript-sdk"
+    "@flare-im/sdk": "file:../../../flare-im-core-sdk/packages/flare-core-typescript-sdk"
   },
   "devDependencies": {
     "typescript": "~5.6.2"
@@ -380,7 +380,7 @@ scaffold_tauri_app() {
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@flare-im/sdk": "file:../../../flare-core-sdk/packages/flare-core-typescript-sdk"
+    "@flare-im/sdk": "file:../../../flare-im-core-sdk/packages/flare-core-typescript-sdk"
   },
   "devDependencies": {
     "typescript": "~5.6.2"
@@ -560,7 +560,7 @@ let package = Package(
         .library(name: "FlareImApp", targets: ["FlareImApp"]),
     ],
     dependencies: [
-        .package(path: "../../../flare-core-sdk/packages/flare-core-apple-sdk"),
+        .package(path: "../../../flare-im-core-sdk/packages/flare-core-apple-sdk"),
     ],
     targets: [
         .target(

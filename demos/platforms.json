@@ -4,7 +4,7 @@
       "android"
     ],
     "sources": [
-      "flare-core-sdk",
+      "flare-im-core-sdk",
       "flare-im-design"
     ]
   },
@@ -13,7 +13,7 @@
       "wasm"
     ],
     "sources": [
-      "flare-core-sdk",
+      "flare-im-core-sdk",
       "flare-im-design"
     ],
     "desktop": true
@@ -24,7 +24,7 @@
       "apple"
     ],
     "sources": [
-      "flare-core-sdk",
+      "flare-im-core-sdk",
       "flare-im-design"
     ]
   },
@@ -33,21 +33,21 @@
       "apple"
     ],
     "sources": [
-      "flare-core-sdk",
+      "flare-im-core-sdk",
       "flare-im-design"
     ]
   },
   "tauri": {
     "native": [],
     "sources": [
-      "flare-core-sdk",
-      "flare-core-sdk-engine",
+      "flare-im-core-sdk",
+      "flare-im-core-engine",
       "flare-im-design",
-      "flare-protocol",
-      "flare-protocol-grpc",
-      "flare-plugin-devkit",
-      "flare-notify-rules",
-      "flare-transport"
+      "flare-im-protocol",
+      "flare-im-protocol-grpc",
+      "flare-im-plugin-sdk",
+      "flare-im-notify-rules",
+      "flare-im-transport"
     ],
     "desktop": true
   },
@@ -56,7 +56,7 @@
       "wasm"
     ],
     "sources": [
-      "flare-core-sdk",
+      "flare-im-core-sdk",
       "flare-im-design"
     ],
     "desktop": true

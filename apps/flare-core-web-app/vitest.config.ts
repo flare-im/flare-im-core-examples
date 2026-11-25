@@ -6,7 +6,7 @@ import { defineConfig } from "vitest/config";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "../../..");
-const typeScriptSdkRoot = path.resolve(__dirname, "../../../flare-core-sdk/packages/flare-core-typescript-sdk/src");
+const typeScriptSdkRoot = path.resolve(__dirname, "../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src");
 const vueImUiRoot = path.resolve(__dirname, "../../../flare-im-design/packages/vue-im-ui/src");
 
 export default defineConfig({
@@ -95,7 +95,7 @@ export default defineConfig({
     include: [
       "src/**/*.test.ts",
       "../../shared/vue-reference/**/*.test.ts",
-      "../../../flare-core-sdk/packages/flare-core-typescript-sdk/src/**/*.test.ts",
+      "../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src/**/*.test.ts",
     ],
   },
 });

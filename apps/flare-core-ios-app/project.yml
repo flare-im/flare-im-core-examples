@@ -26,7 +26,7 @@ packages:
     path: .
   # The notification service extension links FlareNotificationService alone (no engine, no FFI).
   FlareCoreIOSPush:
-    path: ../../../flare-commercial-client-runtime/packages/push/flare-core-ios-push
+    path: ../../../flare-im-client-runtime/packages/push/flare-core-ios-push
 
 targets:
   FlareImExampleApp:

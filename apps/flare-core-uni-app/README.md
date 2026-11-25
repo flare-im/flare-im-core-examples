@@ -26,7 +26,7 @@ The uni-app adapter automatically splits by runtime (`configureReferenceApp` in 
 - Where to connect is the SDK `access` configuration (signed seed or development endpoints), not a sign-in setting.
 - The App side relies on a native plugin to expose `bindings/c` as `globalThis.__FLARE_IM_CORE_NATIVE__` (TurboModule).
 - The race algorithm and the SQLite engine belong to the Rust core. See
-  [runtime boundaries](../../../flare-core-sdk/docs/design/transport-storage-multiruntime.md) for details.
+  [runtime boundaries](../../../flare-im-core-sdk/docs/design/transport-storage-multiruntime.md) for details.
 - This host mounts the current application-owned reference workbench and its access configuration. Native uni-app bridge installation remains host-specific.
 
 ## Directory structure

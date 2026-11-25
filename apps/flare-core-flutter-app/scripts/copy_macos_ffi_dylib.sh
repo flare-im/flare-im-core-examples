@@ -5,7 +5,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 WORKSPACE_ROOT="$(cd "$APP_ROOT/../../.." && pwd)"
-SOURCE_LIB="${FLARE_CORE_FFI_DYLIB:-$WORKSPACE_ROOT/flare-core-sdk/native/artifacts/host/libflare_im_core_sdk_ffi.dylib}"
+SOURCE_LIB="${FLARE_CORE_FFI_DYLIB:-$WORKSPACE_ROOT/flare-im-core-sdk/native/artifacts/host/libflare_im_core_sdk_ffi.dylib}"
 
 if [[ ! -f "$SOURCE_LIB" ]]; then
   printf 'error: [macos-ffi] SDK host artifact missing: %s. Prepare the Core SDK native artifact or set FLARE_CORE_FFI_DYLIB.\n' "$SOURCE_LIB" >&2
@@ -17,13 +17,13 @@ for arch in ${ARCHS:-$(uname -m)}; do
 done
 
 # Validate the generated public C ABI before embedding a stale-but-loadable dylib.
-ABI_HEADER="$WORKSPACE_ROOT/flare-core-sdk/native/abi/flare_im_core_sdk_ffi.h"
+ABI_HEADER="$WORKSPACE_ROOT/flare-im-core-sdk/native/abi/flare_im_core_sdk_ffi.h"
 EXPORTED_SYMBOLS="$(nm -gU "$SOURCE_LIB" | awk '{print $NF}')"
 REQUIRED_SYMBOLS="$(sed -nE '/^[[:space:]]*[[:alnum:]_]/s/.*(flare_[[:alnum:]_]+)\(.*/\1/p' "$ABI_HEADER")"
 [[ -n "$REQUIRED_SYMBOLS" ]] || { printf 'error: [macos-ffi] No C ABI symbols found in SDK header.\n' >&2; exit 1; }
 for symbol in $REQUIRED_SYMBOLS; do
   if ! printf '%s\n' "$EXPORTED_SYMBOLS" | grep -x "_$symbol" >/dev/null; then
-    printf 'error: [macos-ffi] SDK host artifact is stale: missing %s. Rebuild the Core FFI and run make sync-host in flare-core-sdk.\n' "$symbol" >&2
+    printf 'error: [macos-ffi] SDK host artifact is stale: missing %s. Rebuild the Core FFI and run make sync-host in flare-im-core-sdk.\n' "$symbol" >&2
     exit 1
   fi
 done

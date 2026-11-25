@@ -175,7 +175,7 @@ the title and body it renders. vivo registers the channels by id and Chinese nam
 聊天消息 (`flare.messages`), 聊天中@我的消息 (`flare.mentions`), 紧急聊天消息
 (`flare.urgent`), 聊天消息静默更新 (`flare.quiet`). What to apply for, example
 templates and how to check the result are in the
-[vendor instant messaging category handbook](https://github.com/flare-im/flare-knowledge-base/blob/main/docs/operations/push-vendor-im-category.md)
+[vendor instant messaging category handbook](https://github.com/flare-im/flare-im-docs/blob/main/docs/operations/push-vendor-im-category.md)
 of the Flare knowledge base.
 
 ## Supported Features

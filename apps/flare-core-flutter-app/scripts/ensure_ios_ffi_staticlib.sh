@@ -6,7 +6,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 CLIENT_SDK_ROOT="$(cd "$APP_ROOT/../.." && pwd)"
 FLARE_IM_ROOT="$(cd "$CLIENT_SDK_ROOT/.." && pwd)"
-CORE_SDK_ROOT="$FLARE_IM_ROOT/flare-core-sdk-engine"
+CORE_SDK_ROOT="$FLARE_IM_ROOT/flare-im-core-engine"
 CORE_MANIFEST="$CORE_SDK_ROOT/Cargo.toml"
 FFI_PACKAGE="flare-im-core-sdk-ffi"
 STATIC_LIB="libflare_im_core_sdk_ffi.a"
@@ -175,12 +175,12 @@ rust_inputs_newer_than_archive() {
     "$CORE_SDK_ROOT/bindings/c/build.rs" \
     "$CORE_SDK_ROOT/bindings/shared/Cargo.toml" \
     "$CORE_SDK_ROOT/storage/sqlite/Cargo.toml" \
-    "$FLARE_IM_ROOT/flare-transport/Cargo.toml" \
-    "$FLARE_IM_ROOT/flare-protocol-grpc/crates/flare-proto/Cargo.toml" \
-    "$FLARE_IM_ROOT/flare-protocol-grpc/crates/flare-proto/build.rs" \
-    "$FLARE_IM_ROOT/flare-plugin-devkit/flare-plugin-protocol/Cargo.toml" \
-    "$FLARE_IM_ROOT/flare-notify-rules/Cargo.toml" \
-    "$FLARE_IM_ROOT/flare-protocol-grpc/Cargo.toml"; do
+    "$FLARE_IM_ROOT/flare-im-transport/Cargo.toml" \
+    "$FLARE_IM_ROOT/flare-im-protocol-grpc/crates/flare-proto/Cargo.toml" \
+    "$FLARE_IM_ROOT/flare-im-protocol-grpc/crates/flare-proto/build.rs" \
+    "$FLARE_IM_ROOT/flare-im-plugin-sdk/flare-plugin-protocol/Cargo.toml" \
+    "$FLARE_IM_ROOT/flare-im-notify-rules/Cargo.toml" \
+    "$FLARE_IM_ROOT/flare-im-protocol-grpc/Cargo.toml"; do
     [[ -e "$file" && "$file" -nt "$OUT_LIB" ]] && return 0
   done
 
@@ -191,13 +191,13 @@ rust_inputs_newer_than_archive() {
       "$CORE_SDK_ROOT/bindings/c/src" \
       "$CORE_SDK_ROOT/bindings/shared/src" \
       "$CORE_SDK_ROOT/storage/sqlite/src" \
-      "$FLARE_IM_ROOT/flare-transport/src" \
-      "$FLARE_IM_ROOT/flare-protocol-grpc/crates/flare-proto/src" \
-      "$FLARE_IM_ROOT/flare-protocol-grpc/crates/flare-proto/proto" \
-      "$FLARE_IM_ROOT/flare-protocol-grpc/proto" \
-      "$FLARE_IM_ROOT/flare-plugin-devkit/flare-plugin-protocol/src" \
-      "$FLARE_IM_ROOT/flare-notify-rules/src" \
-      "$FLARE_IM_ROOT/flare-protocol-grpc/src" \
+      "$FLARE_IM_ROOT/flare-im-transport/src" \
+      "$FLARE_IM_ROOT/flare-im-protocol-grpc/crates/flare-proto/src" \
+      "$FLARE_IM_ROOT/flare-im-protocol-grpc/crates/flare-proto/proto" \
+      "$FLARE_IM_ROOT/flare-im-protocol-grpc/proto" \
+      "$FLARE_IM_ROOT/flare-im-plugin-sdk/flare-plugin-protocol/src" \
+      "$FLARE_IM_ROOT/flare-im-notify-rules/src" \
+      "$FLARE_IM_ROOT/flare-im-protocol-grpc/src" \
       -type f \( -name '*.rs' -o -name '*.proto' \) \
       -newer "$OUT_LIB" \
       -print \

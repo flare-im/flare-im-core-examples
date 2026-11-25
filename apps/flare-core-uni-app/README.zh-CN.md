@@ -26,7 +26,7 @@ uni-app adapter 按运行时自动分流(`src/main.ts` 的 `configureProductionA
 - 连到哪里由 SDK 的 `access` 配置(签名清单或开发模式端点)决定,不是登录页设置。
 - App 端依赖原生插件把 `bindings/c` 暴露为 `globalThis.__FLARE_IM_CORE_NATIVE__`(TurboModule)。
 - 竞速算法与 SQLite 引擎归 Rust core。详见
-  [runtime boundaries](../../../flare-core-sdk/docs/design/transport-storage-multiruntime.md)。
+  [runtime boundaries](../../../flare-im-core-sdk/docs/design/transport-storage-multiruntime.md)。
 - 本脚手架复用当前独立示例仓的工作台与接入配置；原生 uni-app 的 FFI 插件仍需宿主安装。
 
 ## 目录结构

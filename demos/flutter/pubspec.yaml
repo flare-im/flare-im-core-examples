@@ -10,7 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   flare_core_flutter_sdk:
-    path: .flare/sources/flare-core-sdk/packages/flare-core-flutter-sdk
+    path: .flare/sources/flare-im-core-sdk/packages/flare-core-flutter-sdk
   flare_im_ui:
     path: .flare/sources/flare-im-design/packages/flutter-im-ui
   path_provider: ^2.1.5

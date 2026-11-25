@@ -4,7 +4,7 @@ options:
     iOS: "15.0"
 packages:
   FlareCoreAppleSDK:
-    path: .flare/sources/flare-core-sdk/packages/flare-core-apple-sdk
+    path: .flare/sources/flare-im-core-sdk/packages/flare-core-apple-sdk
   FlareIMDesign:
     path: .flare/sources/flare-im-design/packages/ios-im-ui
 targets:

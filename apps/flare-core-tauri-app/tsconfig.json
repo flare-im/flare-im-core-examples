@@ -21,13 +21,13 @@
     // { version, path } 双写是同一个思路：让解析顺序表达优先级，
     // 而不是维护两套清单或切换脚本。
     "paths": {
-      "@flare-im/core-web-update": ["../../../flare-commercial-client-runtime/packages/update/flare-core-web-update/src/index.ts"],
+      "@flare-im/core-web-update": ["../../../flare-im-client-runtime/packages/update/flare-core-web-update/src/index.ts"],
       "@vicons/ionicons5": ["../../../flare-im-design/node_modules/@vicons/ionicons5"],
-      "@flare-im/sdk": ["../../../flare-core-sdk/packages/flare-core-typescript-sdk/src/index.ts"],
-      "@flare-im/sdk/web": ["../../../flare-core-sdk/packages/flare-core-typescript-sdk/src/adapters/web/index.ts"],
-      "@flare-im/sdk/transport": ["../../../flare-core-sdk/packages/flare-core-typescript-sdk/src/adapters/_shared/transportProfile.ts"],
-      "@flare-im/sdk/tauri": ["../../../flare-core-sdk/packages/flare-core-typescript-sdk/src/adapters/tauri/index.ts"],
-      "@flare-im/sdk/*": ["../../../flare-core-sdk/packages/flare-core-typescript-sdk/src/*"],
+      "@flare-im/sdk": ["../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src/index.ts"],
+      "@flare-im/sdk/web": ["../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src/adapters/web/index.ts"],
+      "@flare-im/sdk/transport": ["../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src/adapters/_shared/transportProfile.ts"],
+      "@flare-im/sdk/tauri": ["../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src/adapters/tauri/index.ts"],
+      "@flare-im/sdk/*": ["../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src/*"],
       "@flare-im/vue-ui": ["../../../flare-im-design/packages/vue-im-ui/src/index.ts"],
       "@flare-im/vue-ui/style.css": ["../../../flare-im-design/packages/vue-im-ui/src/design-system/styles/index.css"],
       "@flare-im/vue-ui/theme": ["../../../flare-im-design/packages/vue-im-ui/src/design-system/theme/index.ts"],

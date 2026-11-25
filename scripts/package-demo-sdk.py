@@ -51,7 +51,7 @@ def apple_files(dist, stage):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--engine", type=Path, default=ROOT.parent / "flare-core-sdk-engine")
+    parser.add_argument("--engine", type=Path, default=ROOT.parent / "flare-im-core-engine")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--tag", required=True)
     parser.add_argument("--platform", action="append", choices=("wasm", "android", "apple"))
@@ -68,7 +68,7 @@ def main():
     release_lock = args.out / "dependencies.lock.json"
     lock = json.loads((release_lock if release_lock.is_file() else ROOT / "demos/dependencies.lock.json").read_text())
     engine_revision = subprocess.check_output(["git", "-C", args.engine, "rev-parse", "HEAD"], text=True).strip()
-    if engine_revision != lock["repositories"]["flare-core-sdk-engine"]:
+    if engine_revision != lock["repositories"]["flare-im-core-engine"]:
         raise SystemExit("Engine checkout does not match the public dependency lock")
     if subprocess.check_output(["git", "-C", args.engine, "status", "--porcelain"], text=True).strip():
         raise SystemExit("Engine build must use a clean checkout")

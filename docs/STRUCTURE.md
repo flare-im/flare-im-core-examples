@@ -21,13 +21,13 @@ flare-core-{platform}-app
 | Electron   | `flare-core-electron-app` | `packages/flare-core-typescript-sdk` (`web` target) |
 | Tauri      | `flare-core-tauri-app`    | `packages/flare-core-typescript-sdk` (`tauri` target) |
 
-Package paths in the table are relative to the sibling `flare-core-sdk`; they follow `flare-core-sdk/sdk-spec/platforms/targets.json`; the TypeScript package
+Package paths in the table are relative to the sibling `flare-im-core-sdk`; they follow `flare-im-core-sdk/sdk-spec/platforms/targets.json`; the TypeScript package
 publishes as `@flare-im/sdk` with one entry per target.
 
 ## Checkout
 
-All ten app roots are tracked by `flare-core-examples`; clone the sibling
-`flare-core-sdk`, `flare-core-sdk-engine`, and `flare-im-design` repositories
+All ten app roots are tracked by `flare-im-core-examples`; clone the sibling
+`flare-im-core-sdk`, `flare-im-core-engine`, and `flare-im-design` repositories
 for local SDK, native artifact and UI dependencies. There are no nested app
 repositories. The SDK retains conformance fixtures and an external checkout helper.
 

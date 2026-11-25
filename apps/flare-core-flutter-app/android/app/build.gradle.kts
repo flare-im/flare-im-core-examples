@@ -77,7 +77,7 @@ dependencies {
 }
 
 val verifyRustFfiAndroid by tasks.registering(Exec::class) {
-    workingDir = rootProject.file("../../../../flare-core-sdk")
+    workingDir = rootProject.file("../../../../flare-im-core-sdk")
     commandLine("cargo", "xtask", "build", "android-verify")
     environment("FLUTTER_EXAMPLE_DIR", rootProject.projectDir.parentFile.absolutePath)
 }

@@ -70,7 +70,7 @@ def main():
         if not re.fullmatch(r"[a-z0-9-]+\.tar\.gz", filename) or not re.fullmatch(r"[0-9a-f]{64}", checksum):
             raise ValueError(f"Invalid filename or checksum for {platform}")
         source = args.artifact_directory / filename if args.artifact_directory else (
-            f"{PUBLIC_ORG}/flare-core-sdk/releases/download/{tag}/{filename}"
+            f"{PUBLIC_ORG}/flare-im-core-sdk/releases/download/{tag}/{filename}"
         )
         restore(ROOT / ".flare/artifacts" / platform, checksum, source, checksum=checksum)
         print(f"{platform} SDK artifacts at {tag}")
@@ -78,10 +78,10 @@ def main():
         tokens = ROOT / ".flare/sources/flare-im-design/tokens"
         subprocess.run(["node", "build.mjs"], cwd=tokens, check=True)
     if lock["platform"] == "android":
-        native = ROOT / ".flare/sources/flare-core-sdk/native/artifacts/android"
+        native = ROOT / ".flare/sources/flare-im-core-sdk/native/artifacts/android"
         artifacts = ROOT / ".flare/artifacts/android"
         shutil.copytree(artifacts, native, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".flare-version"))
-        jni_libraries = ROOT / ".flare/sources/flare-core-sdk/packages/flare-core-android-sdk/src/main/jniLibs"
+        jni_libraries = ROOT / ".flare/sources/flare-im-core-sdk/packages/flare-core-android-sdk/src/main/jniLibs"
         shutil.copytree(artifacts, jni_libraries, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".flare-version"))
 
 

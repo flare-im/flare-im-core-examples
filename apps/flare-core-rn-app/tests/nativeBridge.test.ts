@@ -40,7 +40,7 @@ test('React Native app exposes FlareImCoreSdk native module on Android and iOS',
   const androidBuild = read('android/app/build.gradle');
   assert.match(androidBuild, /implementation\(project\(":flare-core-android-sdk"\)\)/);
 
-  const androidSdkBuild = read('../../../flare-core-sdk/packages/flare-core-android-sdk/build.gradle.kts');
+  const androidSdkBuild = read('../../../flare-im-core-sdk/packages/flare-core-android-sdk/build.gradle.kts');
   assert.match(androidSdkBuild, /FLARE_SDK_PRODUCT_DIST/);
   assert.match(androidSdkBuild, /resolve\("android"\)/);
   assert.doesNotMatch(androidSdkBuild, /abiFilters \+= "arm64-v8a"/);
@@ -56,8 +56,8 @@ test('React Native app exposes FlareImCoreSdk native module on Android and iOS',
 });
 
 test('TypeScript native host passes the generated descriptor to React Native modules', () => {
-  const sdkBridge = read('../../../flare-core-sdk/packages/flare-core-typescript-sdk/src/bridge/ffiNativeBridge.ts');
-  const sdkBridgeTemplate = read('../../../flare-core-sdk-engine/xtask/templates/bridge/typescript/bridge/ffiNativeBridge.ts');
+  const sdkBridge = read('../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src/bridge/ffiNativeBridge.ts');
+  const sdkBridgeTemplate = read('../../../flare-im-core-engine/xtask/templates/bridge/typescript/bridge/ffiNativeBridge.ts');
 
   for (const source of [sdkBridge, sdkBridgeTemplate]) {
     assert.match(source, /invoke\(operation: string, requestJson: string, descriptorJson\?: string\)/);

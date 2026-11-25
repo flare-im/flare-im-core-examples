@@ -21,10 +21,10 @@ let package = Package(
         .executable(name: "FlareImAppRunner", targets: ["FlareImAppRunner"]),
     ],
     dependencies: [
-        .package(path: "../../../flare-commercial-client-runtime/packages/keepalive/flare-core-ios-keepalive"),
-        .package(path: "../../../flare-core-sdk/packages/flare-core-apple-sdk"),
-        .package(path: "../../../flare-commercial-client-runtime/packages/update/flare-core-apple-update"),
-        .package(path: "../../../flare-commercial-client-runtime/packages/push/flare-core-ios-push"),
+        .package(path: "../../../flare-im-client-runtime/packages/keepalive/flare-core-ios-keepalive"),
+        .package(path: "../../../flare-im-core-sdk/packages/flare-core-apple-sdk"),
+        .package(path: "../../../flare-im-client-runtime/packages/update/flare-core-apple-update"),
+        .package(path: "../../../flare-im-client-runtime/packages/push/flare-core-ios-push"),
         kitDependency,
     ],
     targets: [

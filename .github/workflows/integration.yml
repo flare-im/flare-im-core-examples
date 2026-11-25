@@ -16,7 +16,7 @@ jobs:
           node-version: 22
       - name: Check out public SDK and design sources
         run: |
-          for repository in flare-core-sdk flare-core-sdk-engine flare-im-design; do
+          for repository in flare-im-core-sdk flare-im-core-engine flare-im-design; do
             git clone --depth 1 --branch dev "https://github.com/flare-im/$repository.git" "../$repository"
           done
       - name: Verify app transport and composition contracts
@@ -25,7 +25,7 @@ jobs:
             node --test "apps/flare-core-$platform-app/tests/"*.test.mjs
           done
       - name: Compile the Vue application sources
-        working-directory: ../flare-core-sdk
+        working-directory: ../flare-im-core-sdk
         run: |
           npm install --no-save @vue/compiler-sfc
           node packages/flare-core-typescript-sdk/scripts/check-sfc.mjs

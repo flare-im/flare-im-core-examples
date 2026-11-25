@@ -127,7 +127,7 @@ Firebase 项目。
 模板用 `title`、`content` 两个变量，由服务端填入它渲染好的标题与正文。vivo 按渠道 id 与中文名称备案：聊天消息
 （`flare.messages`）、聊天中@我的消息（`flare.mentions`）、紧急聊天消息（`flare.urgent`）、聊天消息静默更新
 （`flare.quiet`）。要申请什么、模板示例与怎样确认生效，见 Flare 知识库的
-[厂商即时通讯类目申请手册](https://github.com/flare-im/flare-knowledge-base/blob/main/docs/operations/push-vendor-im-category.md)。
+[厂商即时通讯类目申请手册](https://github.com/flare-im/flare-im-docs/blob/main/docs/operations/push-vendor-im-category.md)。
 
 ## 支持的功能
 

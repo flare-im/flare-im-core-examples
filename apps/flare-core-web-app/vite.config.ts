@@ -9,7 +9,7 @@ import { build, defineConfig, loadEnv, type UserConfig } from "vite";
 import type { OutputOptions } from "rollup";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const typeScriptSdkRoot = path.resolve(__dirname, "../../../flare-core-sdk/packages/flare-core-typescript-sdk/src");
+const typeScriptSdkRoot = path.resolve(__dirname, "../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src");
 
 export default createFlareCoreWebAppViteConfig({
   appDir: __dirname,
@@ -52,8 +52,8 @@ export default createFlareCoreWebAppViteConfig({
     }),
   ],
   extraAliases: [
-    { find: /^@flare-im\/core-web-update$/, replacement: path.resolve(__dirname, "../../../flare-commercial-client-runtime/packages/update/flare-core-web-update/src/index.ts") },
-    { find: /^@flare-im\/core-web-update\/service-worker$/, replacement: path.resolve(__dirname, "../../../flare-commercial-client-runtime/packages/update/flare-core-web-update/src/service-worker.ts") },
+    { find: /^@flare-im\/core-web-update$/, replacement: path.resolve(__dirname, "../../../flare-im-client-runtime/packages/update/flare-core-web-update/src/index.ts") },
+    { find: /^@flare-im\/core-web-update\/service-worker$/, replacement: path.resolve(__dirname, "../../../flare-im-client-runtime/packages/update/flare-core-web-update/src/service-worker.ts") },
     ...(process.env.FLARE_USE_PUBLISHED_KIT !== "true" && existsSync(path.resolve(__dirname, "../../../flare-im-design/tokens/dist/tokens.js")) ? [
       { find: "@flare-im/tokens/tokens.css", replacement: path.resolve(__dirname, "../../../flare-im-design/tokens/dist/tokens.css") },
       { find: "@flare-im/tokens/theme", replacement: path.resolve(__dirname, "../../../flare-im-design/tokens/theme.js") },

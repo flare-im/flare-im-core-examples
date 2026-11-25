@@ -16,10 +16,10 @@
       "@ui/*": ["src/*"],
       "@shared/*": ["src/shared/*"],
       "@business/*": ["src/business/*"],
-      "@flare-im/sdk": ["../../../flare-core-sdk/packages/flare-core-typescript-sdk/src/index.ts"],
-      "@flare-im/sdk/*": ["../../../flare-core-sdk/packages/flare-core-typescript-sdk/src/*"],
+      "@flare-im/sdk": ["../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src/index.ts"],
+      "@flare-im/sdk/*": ["../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src/*"],
       "@flare-im/sdk/react-native": [
-        "../../../flare-core-sdk/packages/flare-core-typescript-sdk/src/adapters/react-native/index.ts"
+        "../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src/adapters/react-native/index.ts"
       ]
     }
   },

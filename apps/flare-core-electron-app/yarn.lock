@@ -286,13 +286,13 @@
   resolved "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.25.12.tgz"
   integrity sha512-alJC0uCZpTFrSL0CCDjcgleBXPnCrEAhTBILpeAp7M/OFgoqtAetfBzX0xM00MUsVVPpVjlPuMbREqnZCXaTnA==
 
-"@flare-im/core-web-update@file:../../../flare-commercial-client-runtime/packages/update/flare-core-web-update":
+"@flare-im/core-web-update@file:../../../flare-im-client-runtime/packages/update/flare-core-web-update":
   version "0.1.0"
-  resolved "file:../../../flare-commercial-client-runtime/packages/update/flare-core-web-update"
+  resolved "file:../../../flare-im-client-runtime/packages/update/flare-core-web-update"
 
-"@flare-im/sdk@file:../../../flare-core-sdk/packages/flare-core-typescript-sdk":
+"@flare-im/sdk@file:../../../flare-im-core-sdk/packages/flare-core-typescript-sdk":
   version "1.0.6"
-  resolved "file:../../../flare-core-sdk/packages/flare-core-typescript-sdk"
+  resolved "file:../../../flare-im-core-sdk/packages/flare-core-typescript-sdk"
   dependencies:
     protobufjs "^8.6.5"
 

@@ -754,7 +754,7 @@ export const flareMessages: Record<FlareLocale, FlareMessageTree> = {
       disconnected: "已断开",
       failed: "登录失败",
       runtimeUnavailable: "WASM 运行时不可用",
-      runtimeUnavailableHint: "请先构建 flare-core-sdk-engine/bindings/wasm，并确认浏览器可访问 WASM 资源。",
+      runtimeUnavailableHint: "请先构建 flare-im-core-engine/bindings/wasm，并确认浏览器可访问 WASM 资源。",
     },
     profileEditor: {
       nickname: "昵称",
@@ -1885,7 +1885,7 @@ export const flareMessages: Record<FlareLocale, FlareMessageTree> = {
       disconnected: "Disconnected",
       failed: "Sign in failed",
       runtimeUnavailable: "WASM runtime unavailable",
-      runtimeUnavailableHint: "Build flare-core-sdk-engine/bindings/wasm first and ensure the browser can load the WASM asset.",
+      runtimeUnavailableHint: "Build flare-im-core-engine/bindings/wasm first and ensure the browser can load the WASM asset.",
     },
     profileEditor: {
       nickname: "Nickname",

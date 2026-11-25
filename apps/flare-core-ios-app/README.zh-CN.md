@@ -83,7 +83,7 @@ APNs 推送经 `FlarePlatformPush`（`flare-core-apple-sdk` 的一个 product）
 
 1. 在平台控制台里，应用的 APNs 凭据（Team ID、Key ID 与 `.p8` 认证密钥）的 topics 要列出本应用的
    包名 `com.flare.im.example.app`。没有控制台的部署把同样的记录写进推送 worker 的
-   `flare.mobile-push-applications/v2` 文件（见 `flare-core-server` 的 `docs/offline-push-delivery.md`）。
+   `flare.mobile-push-applications/v2` 文件（见 `flare-im-core-server` 的 `docs/offline-push-delivery.md`）。
    一个密钥同时适用于 APNs 的两个环境，每台设备登记自己的环境。
 2. 用 App ID 已开通 Push Notifications 的团队签名，描述文件要包含这项能力。
    `Resources/FlareImApp.entitlements`（由 `project.yml` 生成）带 `aps-environment: development`，

@@ -15,7 +15,7 @@ PLATFORMS = json.loads((DEMOS / "platforms.json").read_text())
 DESKTOP_ROOTS = {"src", "assets", "public", "electron", "src-tauri"}
 DESKTOP_FILES = {"index.html", "tsconfig.electron.json"}
 SDK_SOURCES = ".flare/sources"
-COMMERCIAL = re.compile(r"flare-commercial-client-runtime|flare-plugins-commercial|@flare-im/core-web-update")
+COMMERCIAL = re.compile(r"flare-im-client-runtime|flare-im-plugins-commercial|@flare-im/core-web-update")
 TEXT = {".ts", ".mts", ".mjs", ".vue", ".json", ".kt", ".swift", ".dart", ".toml", ".yaml", ".kts", ".rs"}
 
 
@@ -69,7 +69,7 @@ def desktop_sources(files, platform, target):
     for name in ("@flare-im/core-web-update", "@tauri-apps/plugin-updater", "@tauri-apps/plugin-process"):
         dependencies.pop(name, None)
     dependencies.update({
-        "@flare-im/sdk": f"file:{SDK_SOURCES}/flare-core-sdk/packages/flare-core-typescript-sdk",
+        "@flare-im/sdk": f"file:{SDK_SOURCES}/flare-im-core-sdk/packages/flare-core-typescript-sdk",
         "@flare-im/vue-ui": f"file:{SDK_SOURCES}/flare-im-design/packages/vue-im-ui",
         "@flare-im/tokens": f"file:{SDK_SOURCES}/flare-im-design/tokens",
         "vue": "^3.5.42",

@@ -7,7 +7,7 @@ dependencyResolutionManagement {
 }
 rootProject.name = "flare-core-android-demo"
 include(":app", ":flare-core-android-sdk", ":flare-core-android-lifecycle")
-val sdk = file(".flare/sources/flare-core-sdk/packages/flare-core-android-sdk")
+val sdk = file(".flare/sources/flare-im-core-sdk/packages/flare-core-android-sdk")
 check(sdk.isDirectory) { "Run python3 scripts/bootstrap.py before opening this project." }
 project(":flare-core-android-sdk").projectDir = sdk
 project(":flare-core-android-lifecycle").projectDir = sdk.resolve("platform-lifecycle")

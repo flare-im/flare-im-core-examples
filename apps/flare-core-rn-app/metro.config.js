@@ -6,7 +6,7 @@ const config = {
     nodeModulesPaths: [path.resolve(__dirname, 'node_modules')],
   },
   watchFolders: [
-    path.resolve(__dirname, '../../../flare-core-sdk/packages/flare-core-typescript-sdk'),
+    path.resolve(__dirname, '../../../flare-im-core-sdk/packages/flare-core-typescript-sdk'),
   ],
 };
 

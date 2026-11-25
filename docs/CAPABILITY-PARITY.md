@@ -1,6 +1,6 @@
 # 示例应用能力覆盖
 
-> 迁移说明（2026-11-11）：应用现位于本仓 `apps/`，共享 Vue 组合位于 `shared/vue-reference`；契约真源位于同级 `flare-core-sdk/sdk-spec`。下文数量是历史静态盘点，本次目录收敛没有重新证明每项运行覆盖。
+> 迁移说明（2026-11-11）：应用现位于本仓 `apps/`，共享 Vue 组合位于 `shared/vue-reference`；契约真源位于同级 `flare-im-core-sdk/sdk-spec`。下文数量是历史静态盘点，本次目录收敛没有重新证明每项运行覆盖。
 
 契约真源是 `sdk-spec/modules/*.json`——12 个模块、112 个操作。本文记录各示例应用对这些操作的覆盖情况，用于发现示例的功能盲区。`flare-core-flutter-app` 是覆盖最完整的基准实现。
 

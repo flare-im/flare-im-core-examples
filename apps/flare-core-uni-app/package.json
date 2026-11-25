@@ -5,13 +5,13 @@
   "description": "Production-oriented IM app template for @flare-im/sdk (uni-app).",
   "scripts": {
     "typecheck": "vue-tsc --noEmit -p tsconfig.json",
-    "check:sfc": "node ../../../flare-core-sdk/packages/flare-core-typescript-sdk/scripts/check-sfc.mjs",
+    "check:sfc": "node ../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/scripts/check-sfc.mjs",
     "test": "node --test tests/*.test.mjs",
     "verify": "npm run typecheck && npm run check:sfc && npm run test"
   },
   "dependencies": {
-    "@flare-im/core-web-update": "file:../../../flare-commercial-client-runtime/packages/update/flare-core-web-update",
-    "@flare-im/sdk": "file:../../../flare-core-sdk/packages/flare-core-typescript-sdk",
+    "@flare-im/core-web-update": "file:../../../flare-im-client-runtime/packages/update/flare-core-web-update",
+    "@flare-im/sdk": "file:../../../flare-im-core-sdk/packages/flare-core-typescript-sdk",
     "@flare-im/vue-ui": "file:../../../flare-im-design/packages/vue-im-ui",
     "markdown-it": "^14.2.0",
     "naive-ui": "^2.44.1",

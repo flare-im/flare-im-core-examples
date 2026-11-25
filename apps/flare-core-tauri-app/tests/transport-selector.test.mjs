@@ -37,7 +37,7 @@ test("tauri renderer vite config is ESM and carries the development CA path", ()
 
   assert.equal(packageJson.type, "module");
   assert.match(viteConfig, /@flare-im\/sdk\/devtools\/vite/);
-  assert.match(viteConfig, /flare-core-server\/certs\/server\.crt/);
+  assert.match(viteConfig, /flare-im-core-server\/certs\/server\.crt/);
   assert.match(viteConfig, /defineFlareTauriConfig/);
   assert.equal(existsSync(join(appRoot, "src-tauri/certs/server.crt")), false);
 });
@@ -54,8 +54,8 @@ test("tauri consumes the latest public Vue UI package", () => {
 
 test("tauri native SDK enables the QUIC cargo feature chain", () => {
   const tauriCargo = readFromApp("src-tauri/Cargo.toml");
-  const tauriBindingCargo = readFromMonorepo("flare-core-sdk-engine/bindings/tauri/Cargo.toml");
-  const sdkCargo = readFromMonorepo("flare-core-sdk-engine/Cargo.toml");
+  const tauriBindingCargo = readFromMonorepo("flare-im-core-engine/bindings/tauri/Cargo.toml");
+  const sdkCargo = readFromMonorepo("flare-im-core-engine/Cargo.toml");
 
   assert.match(tauriCargo, /flare-im-core-sdk-tauri\s*=\s*\{[^}]*features\s*=\s*\[[^\]]*"quic"/s);
   assert.match(tauriBindingCargo, /quic\s*=\s*\[[^\]]*"flare-im-core-sdk\/quic"/s);
