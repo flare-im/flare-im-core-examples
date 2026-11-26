@@ -18,6 +18,14 @@ export default defineConfig({
         replacement: path.join(typeScriptSdkRoot, "adapters/web/index.ts"),
       },
       {
+        find: /^@flare-im\/sdk\/(api|listener|model|callback)$/,
+        replacement: path.join(typeScriptSdkRoot, "generated/$1/index.ts"),
+      },
+      {
+        find: /^@flare-im\/sdk\/(adapter|bridge)\/(.+)$/,
+        replacement: path.join(typeScriptSdkRoot, "generated/$1/$2.ts"),
+      },
+      {
         find: /^@flare-im\/sdk\/(.+)$/,
         replacement: path.join(typeScriptSdkRoot, "$1"),
       },

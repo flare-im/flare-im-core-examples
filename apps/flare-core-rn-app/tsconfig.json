@@ -17,6 +17,12 @@
       "@shared/*": ["src/shared/*"],
       "@business/*": ["src/business/*"],
       "@flare-im/sdk": ["../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src/index.ts"],
+      "@flare-im/sdk/api": ["../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src/generated/api/index.ts"],
+      "@flare-im/sdk/listener": ["../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src/generated/listener/index.ts"],
+      "@flare-im/sdk/model": ["../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src/generated/model/index.ts"],
+      "@flare-im/sdk/callback": ["../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src/generated/callback/index.ts"],
+      "@flare-im/sdk/adapter/*": ["../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src/generated/adapter/*"],
+      "@flare-im/sdk/bridge/*": ["../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src/generated/bridge/*"],
       "@flare-im/sdk/*": ["../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src/*"],
       "@flare-im/sdk/react-native": [
         "../../../flare-im-core-sdk/packages/flare-core-typescript-sdk/src/adapters/react-native/index.ts"
