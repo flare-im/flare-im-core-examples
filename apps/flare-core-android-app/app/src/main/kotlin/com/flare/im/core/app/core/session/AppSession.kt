@@ -8,6 +8,7 @@ import com.flare.im.model.entity.ConnectionStatus
 import com.flare.im.model.entity.NotificationClearEvent
 import com.flare.im.model.entity.NotificationPresentation
 import com.flare.im.model.entity.ViewUpdate
+import com.flare.im.model.event.ExtensionEvent
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -54,6 +55,9 @@ class AppSession(
     /** 引擎交来的应用内提醒（`notification.present`、`notification.clear`），交给应用内横幅。 */
     var onNotificationPresent: ((NotificationPresentation) -> Unit)? = null
     var onNotificationClear: ((NotificationClearEvent) -> Unit)? = null
+
+    /** Events extensions publish on the core stream (the update center's `update.state` among them). */
+    var onExtensionEvent: ((ExtensionEvent) -> Unit)? = null
 
     private val subscriptions = mutableListOf<EventSubscription>()
     private var lastDraft: LoginDraft? = null
@@ -284,6 +288,7 @@ class AppSession(
         // 标题与正文是消息预览，不进事件记录。
         subscriptions += sdk.events.onNotificationPresent { presentation -> onNotificationPresent?.invoke(presentation) }
         subscriptions += sdk.events.onNotificationClear { event -> onNotificationClear?.invoke(event) }
+        subscriptions += sdk.events.onExtensionEvent { event -> onExtensionEvent?.invoke(event) }
     }
 
     private suspend fun subscribeNativeEvents(sdk: FlareImClient) {

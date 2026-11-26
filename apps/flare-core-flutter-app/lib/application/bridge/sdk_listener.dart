@@ -235,6 +235,10 @@ final class _AppSdkEventListener extends core.FlareImEventListener {
   @override
   void onPluginBundleEvent(core.PluginBundleEvent event) {}
 
+  /// The update center reads `update.state` on its own subscription.
+  @override
+  void onExtensionEvent(core.ExtensionEvent event) {}
+
   /// Title and body are message previews: not logged.
   @override
   void onNotificationPresent(core.NotificationPresentation event) {

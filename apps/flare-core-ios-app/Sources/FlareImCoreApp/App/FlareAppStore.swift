@@ -26,8 +26,6 @@ final class FlareAppStore: ObservableObject, AppLifecycle {
     let notifications: PushNotifications
     /// 应用内横幅、提示音与屏幕上的会话：登录或恢复会话后报给新客户端，登出、释放前收走。
     let alerts: MessageAlerts
-    // shortcut: the Core Apple SDK hands no `extension.event` (where `update.state` arrives) to its listeners
-    // yet, so nothing calls updateEngine.receive and the controller follows the state through its own reads.
     private lazy var updateEngine = ClientUpdateEngine { @MainActor [unowned self] in
         let client = try await self.session.accessClient(draft: self.environment.loginDraft, dataURL: self.dataURL())
         guard let client = client as? DefaultFlareImClient else { throw FlareUpdateWireError(field: "bridge") }
@@ -71,6 +69,7 @@ final class FlareAppStore: ObservableObject, AppLifecycle {
         notifications.onError = { [weak environment] detail in environment?.appendLab("push", status: "warn", detail: detail) }
         session.onNotificationPresent = { [weak alerts] presentation in alerts?.present(presentation) }
         session.onNotificationClear = { [weak alerts] event in alerts?.clear(event) }
+        session.onExtensionEvent = { [weak self] event in self?.updateEngine.receive(event) }
         for publisher in [session.objectWillChange, repository.objectWillChange, environment.objectWillChange] {
             publisher.sink { [weak self] in self?.objectWillChange.send() }.store(in: &cancellables)
         }

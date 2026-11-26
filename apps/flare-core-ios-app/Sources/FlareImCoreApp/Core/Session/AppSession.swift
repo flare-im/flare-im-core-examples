@@ -28,6 +28,8 @@ final class AppSession: ObservableObject {
     /// 引擎交来的应用内提醒（`notification.present`、`notification.clear`），交给 ``MessageAlerts``。
     var onNotificationPresent: (@MainActor (NotificationPresentation) -> Void)?
     var onNotificationClear: (@MainActor (NotificationClearEvent) -> Void)?
+    /// Events extensions publish on the core stream (the update center's `update.state` among them).
+    var onExtensionEvent: (@MainActor (ExtensionEvent) -> Void)?
 
     private let clientFactory: SdkClientFactory
     private let access: AppEndpoints
@@ -288,6 +290,9 @@ final class AppSession: ObservableObject {
             },
             client.events.onNotificationClear { [weak self] event in
                 Task { @MainActor in self?.onNotificationClear?(event) }
+            },
+            client.events.onExtensionEvent { [weak self] event in
+                Task { @MainActor in self?.onExtensionEvent?(event) }
             }
         ]
     }

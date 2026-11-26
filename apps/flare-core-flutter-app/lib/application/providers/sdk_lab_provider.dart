@@ -1514,6 +1514,11 @@ final class _SdkLabEventListener extends core.FlareImEventListener {
     });
   }
 
+  @override
+  void onExtensionEvent(core.ExtensionEvent event) {
+    record('extension', event.eventType, {'source': event.source});
+  }
+
   /// Title and body are message previews: only the identity and the decision
   /// are recorded.
   @override
