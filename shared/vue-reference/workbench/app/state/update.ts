@@ -1,5 +1,5 @@
 /**
- * The update center as this app's Vue state: `FlareUpdateController` on `client.update`. What to show, when and in which
+ * The update center as this app's Vue state: `FlareUpdateController` on the update runtime's `update.*` routes. What to show, when and in which
  * form is the core's and the controller's; here it only becomes refs and callbacks that cannot reject.
  *
  * Where to connect is the build's, so the sign-in page initializes the SDK and starts the controller; a saved session
@@ -7,7 +7,7 @@
  */
 import { computed, inject, provide, ref, shallowRef, type InjectionKey } from "vue";
 import type { FlareImClient } from "@flare-im/sdk/api";
-import type { UpdateProgress, UpdateResourcePack, UpdateStatus } from "@flare-im/sdk/model";
+import type { UpdateProgress, UpdateResourcePack, UpdateStatus } from "@flare-im/core-web-update";
 import { applyFlareResourceOverlay } from "@flare-im/vue-ui/i18n";
 import { productionAppHost } from "../infrastructure/sdk/createProductionAppClient";
 

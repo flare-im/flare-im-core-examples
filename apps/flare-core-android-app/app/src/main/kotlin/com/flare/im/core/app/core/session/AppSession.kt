@@ -7,7 +7,6 @@ import com.flare.im.listener.EventSubscription
 import com.flare.im.model.entity.ConnectionStatus
 import com.flare.im.model.entity.NotificationClearEvent
 import com.flare.im.model.entity.NotificationPresentation
-import com.flare.im.model.entity.UpdateStatus
 import com.flare.im.model.entity.ViewUpdate
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -51,7 +50,6 @@ class AppSession(
     var onViewUpdate: ((ViewUpdate) -> Unit)? = null
     var onMessageReceived: ((String) -> Unit)? = null
     var onMessageSendFailed: ((String) -> Unit)? = null
-    var onUpdateState: ((UpdateStatus) -> Unit)? = null
 
     /** 引擎交来的应用内提醒（`notification.present`、`notification.clear`），交给应用内横幅。 */
     var onNotificationPresent: ((NotificationPresentation) -> Unit)? = null
@@ -283,7 +281,6 @@ class AppSession(
         subscriptions += sdk.events.onLoginSucceeded { event ->
             appendEvent("lifecycle", event.name.name, event.operation)
         }
-        subscriptions += sdk.events.onUpdateState { status -> onUpdateState?.invoke(status) }
         // 标题与正文是消息预览，不进事件记录。
         subscriptions += sdk.events.onNotificationPresent { presentation -> onNotificationPresent?.invoke(presentation) }
         subscriptions += sdk.events.onNotificationClear { event -> onNotificationClear?.invoke(event) }

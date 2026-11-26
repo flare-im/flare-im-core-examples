@@ -241,8 +241,8 @@ final class SdkWrapper {
   /// The connection notice's "retry now": the core starts a round at once.
   Future<void> reconnectNow() => _client.connection.reconnectNow();
 
-  /// The update center's routes; the update controller is what calls them.
-  core.UpdateApi get update => _client.update;
+  /// The core bridge the update runtime's `update.*` routes and states use.
+  core.NativeBridge get bridge => (_client as core.DefaultFlareImClient).bridge;
 
   /// 系统推送的宿主：令牌、权限、远程推送、点击与角标都交给这个客户端。
   FlarePushHost pushHost() => CorePushHost(_client);

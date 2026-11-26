@@ -90,10 +90,6 @@ final class _AppSdkEventListener extends core.FlareImEventListener {
     imEventBus.fire(ConnectionStatusChangedEvent(event));
   }
 
-  /// The update center takes `update://state` through its own engine.
-  @override
-  void onUpdateState(core.UpdateStatus event) {}
-
   @override
   void onMessageReceived(core.MessageReceivedEvent event) {
     final message = SdkModelMapper.messageFromCore(event.message);

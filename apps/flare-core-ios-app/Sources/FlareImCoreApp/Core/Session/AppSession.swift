@@ -25,7 +25,6 @@ final class AppSession: ObservableObject {
     /// 事件路由钩子(由数据层/聊天层注入)。@MainActor 闭包:回调里可直接调 @MainActor 状态。
     var onViewUpdate: (@MainActor (ViewUpdate) -> Void)?
     var onMessageSendFailed: (@MainActor (String) -> Void)?
-    var onUpdateState: (@MainActor (UpdateStatus) -> Void)?
     /// 引擎交来的应用内提醒（`notification.present`、`notification.clear`），交给 ``MessageAlerts``。
     var onNotificationPresent: (@MainActor (NotificationPresentation) -> Void)?
     var onNotificationClear: (@MainActor (NotificationClearEvent) -> Void)?
@@ -246,9 +245,6 @@ final class AppSession: ObservableObject {
                     self.appendEvent("connection", name: status.phase.rawValue,
                                      detail: [status.reason, status.protocol].compactMap { $0 }.joined(separator: " "))
                 }
-            },
-            client.events.onUpdateState { [weak self] status in
-                Task { @MainActor in self?.onUpdateState?(status) }
             },
             client.events.onInitialized { [weak self] event in
                 Task { @MainActor in self?.appendEvent("lifecycle", name: event.name.rawValue, detail: event.operation) }

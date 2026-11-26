@@ -1344,14 +1344,6 @@ final class _SdkLabEventListener extends core.FlareImEventListener {
   );
 
   @override
-  void onUpdateState(core.UpdateStatus event) => record('update', 'state', {
-    'state': event.state,
-    'prompt': event.prompt,
-    'blockUi': event.blockUi,
-    'readOnly': event.readOnly,
-  });
-
-  @override
   void onMessageReceived(core.MessageReceivedEvent event) {
     record('message', 'received', {
       'message': SdkModelMapper.messageJsonFromCore(event.message),

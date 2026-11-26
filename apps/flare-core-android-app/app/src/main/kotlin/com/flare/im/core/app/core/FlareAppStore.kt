@@ -16,6 +16,7 @@ import com.flare.im.core.app.features.search.SearchViewModel
 import com.flare.im.core.app.features.sdklab.SdkLabViewModel
 import com.flare.im.core.app.features.settings.SettingsViewModel
 import com.flare.im.push.CorePushHost
+import com.flare.im.adapter.DefaultFlareImClient
 import com.flare.im.update.ClientUpdateEngine
 import com.flare.im.update.FlareUpdateController
 import com.flare.im.update.FlareUpdateInstaller
@@ -53,7 +54,11 @@ class FlareAppStore(
     /** 应用内横幅、提示音与屏幕上的会话：登录或恢复会话后报给新客户端，登出、释放前收走。 */
     val alerts = MessageAlerts(session, scope)
 
-    private val updateEngine = ClientUpdateEngine { session.accessClient(environment.loginDraft.value, dataDir) }
+    // shortcut: the Core Android SDK hands no `extension.event` to its listeners yet, so nothing feeds
+    // updateEngine.receive and the controller follows the state through its own reads; wire it once it does.
+    private val updateEngine = ClientUpdateEngine {
+        (session.accessClient(environment.loginDraft.value, dataDir) as DefaultFlareImClient).bridge
+    }
 
     /** The update center. `update.*` needs no session: a build too old to sign in has to hear about it first. */
     val updateCenter = FlareUpdateController(updateEngine, updateInstaller)
@@ -64,7 +69,6 @@ class FlareAppStore(
             scope.launch { session.client?.let { repository.apply(it, update) } }
         }
         session.onMessageSendFailed = { key -> messagingViewModel.markSendFailed(key) }
-        session.onUpdateState = updateEngine::receive
         session.onNotificationPresent = alerts::present
         session.onNotificationClear = alerts::clear
         repository.onLog = { operation, detail -> environment.appendLab(operation, "ok", detail) }

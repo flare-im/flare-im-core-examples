@@ -1,7 +1,13 @@
 import 'dart:async';
 
+import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart'
+    show NativeBridge;
 import 'package:flare_core_flutter_update/flare_core_flutter_update.dart'
-    show FlareClientUpdateEngine, FlareUpdateController, flutterUpdateController;
+    show
+        FlareClientUpdateEngine,
+        FlareUpdateController,
+        coreUpdateStateEvents,
+        flutterUpdateController;
 import 'package:flare_im/application/providers/auth_state_provider.dart';
 import 'package:flare_im/application/providers/locale_provider.dart';
 import 'package:flare_im/application/providers/sdk_provider.dart';
@@ -15,13 +21,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 final updateControllerProvider = Provider<FlareUpdateController>((ref) {
   final sdk = ref.watch(sdkWrapperProvider);
   final ready = ref.watch(sdkReadyProvider);
+  Future<NativeBridge> bridge() async {
+    await ready();
+    return sdk.bridge;
+  }
+
   final controller = flutterUpdateController(
     FlareClientUpdateEngine(
-      update: () async {
-        await ready();
-        return sdk.update;
-      },
-      addEventListener: sdk.addEventListener,
+      bridge: bridge,
+      stateEvents: () => coreUpdateStateEvents(bridge),
     ),
     onError: (error, _) => debugPrint('[update] ${error.runtimeType}'),
   );
