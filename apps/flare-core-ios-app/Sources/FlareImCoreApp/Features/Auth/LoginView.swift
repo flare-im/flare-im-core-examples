@@ -1,7 +1,7 @@
 import SwiftUI
 import FlareIMUI
 
-/// The account entry composes the same branded shell as the Social client.
+/// The account entry composes the same branded shell as the IM client.
 /// Access configuration and tokens remain owned by AppEndpoints and the SDK.
 struct LoginView: View {
     @EnvironmentObject private var auth: AuthViewModel

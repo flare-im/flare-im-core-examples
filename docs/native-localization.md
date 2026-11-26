@@ -1,6 +1,6 @@
 # 原生示例文案接入
 
-Core 和 Social 都通过组件库的公开语言 API 接入文案。先在 Web 验证产品措辞，再同步原生生成资源；不要在页面中复制整个 Kit 语言表。
+Core 和 IM 应用都通过组件库的公开语言 API 接入文案。先在 Web 验证产品措辞，再同步原生生成资源；不要在页面中复制整个 Kit 语言表。
 
 ## 接入位置
 
@@ -43,10 +43,10 @@ Flutter 使用 `flareStringsEnglish.copyWith(send: 'Send')`，在根部通过 `F
 ## 生成与验证
 
 在 `flare-im-design` 运行 `node strings/build.mjs`、`node strings/build.mjs --check`，同步组件库各端语言资源。
-在 `flare-im-examples` 运行 `node apps/scripts/generate-app-strings.mjs`、`node apps/scripts/generate-app-strings.mjs --check` 和 `node apps/scripts/check-app-strings.mjs`，同步 Social 应用资源。
+在 `flare-im-examples` 运行 `node apps/scripts/generate-app-strings.mjs`、`node apps/scripts/generate-app-strings.mjs --check` 和 `node apps/scripts/check-app-strings.mjs`，同步 IM 应用资源。
 修改源 JSON / 生成器，不能只修改生成的 Swift、Kotlin 或 Dart 文件。
 
-Core 应用自身的文案目前分别由 String Catalog、Android resources 和 Flutter `FlareMessages` 维护；它们不是 Social 的 `AppStrings` 生成产物。组件内部的通用文案统一从 Kit 生成语言表继承。
+Core 应用自身的文案目前分别由 String Catalog、Android resources 和 Flutter `FlareMessages` 维护；它们不是 IM 应用的 `AppStrings` 生成产物。组件内部的通用文案统一从 Kit 生成语言表继承。
 
 逐项运行各应用 README 的构建与测试命令。Swift Package 主机测试不能代替 iOS Simulator 应用构建；Android 需要 `ANDROID_HOME` 指向已安装 SDK。
 iOS 构建前准备 `FFI/ios/aarch64-apple-ios-sim/libflare_im_core_sdk_ffi.a`；macOS Flutter 使用 SDK 的 `native/artifacts/host` 动态库（参见 [SDK 原生边界](../../flare-im-core-sdk/native/README.md)），不从示例应用调用工作区 xtask。

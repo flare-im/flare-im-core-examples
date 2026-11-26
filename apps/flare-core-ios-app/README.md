@@ -119,7 +119,7 @@ Conversation/message flows are the Core scope: session initialization, list,
 opening a conversation, timeline, composer, send/retry, message actions, search,
 media and SDK diagnostics. Integration and canonical-renderer coverage differ by
 platform. See the [UI reuse policy](https://github.com/flare-im/flare-im-design/blob/main/docs/ui-component-reuse-policy.md) for component ownership.
-Contact-directory, group-directory and relationship navigation require a Social
+Contact-directory, group-directory and relationship navigation require an IM
 adapter. Group conversations are messaging targets, not group administration.
 
 ## Platform-Specific Integration

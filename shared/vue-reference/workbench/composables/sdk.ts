@@ -5,7 +5,7 @@
 // `peerDependenciesMeta.optional` —— 要让这个声明成立，**不装 SDK 的消费方
 // 必须能用组件库**。而 `src/index.ts` 里有 `export * from "./composables"`，
 // 一旦 SDK 绑定挂在那个 barrel 上，任何 `from "@flare-im/vue-ui"` 都会把
-// SDK 拖进构建图：flare-im 各端（用 social wasm 核，压根不装 IM 的 TS SDK）
+// SDK 拖进构建图：flare-im 各端（用 IM wasm 核，压根不装 IM 的 TS SDK）
 // 直接构建失败，报 `__vite-optional-peer-dep:@flare-im/sdk`。
 //
 // 本地开发看不出来：示例 app 的 vite alias 把 `@flare-im/sdk` 指向同级仓源码。

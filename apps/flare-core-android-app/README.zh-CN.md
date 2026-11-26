@@ -134,7 +134,7 @@ Firebase 项目。
 会话／消息流程是 Core 的范围：会话初始化、列表、打开会话、时间线、输入区、发送／重试、消息操作、搜索、
 媒体与 SDK 诊断。各平台的接入程度和规范渲染器覆盖面不同。组件归属见
 [UI 复用规则](https://github.com/flare-im/flare-im-design/blob/main/docs/ui-component-reuse-policy.md)。
-通讯录、群目录与关系导航需要 Social 适配层。群会话是消息目标，不是群管理。
+通讯录、群目录与关系导航需要 IM 适配层。群会话是消息目标，不是群管理。
 
 ## 平台集成
 

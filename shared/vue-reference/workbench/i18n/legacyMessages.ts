@@ -20,7 +20,7 @@ export const flareMessages: Record<FlareLocale, FlareMessageTree> = {
       details: "消息详情",
     },
     input: { clear: "清空输入" },
-    // Client-side fallback for core social system events whose stored preview token lacks a `fb`
+    // Client-side fallback for core IM system events whose stored preview token lacks a `fb`
     // string (e.g. group.member_kicked). Keyed by the event key (`ek`), e.g. `systemEvent.group.member_kicked`.
     // 核心用 FlareError::localized 抛出的是 i18n key（如
     // sdk.message.card.avatar.invalid_url），由客户端翻译。缺这一族时
