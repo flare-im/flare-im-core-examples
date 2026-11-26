@@ -35,7 +35,7 @@ const status =(overrides: Partial<UpdateStatus> = {}): UpdateStatus => ({
 
 function fakeClient(initial: UpdateStatus) {
   let current = initial;
-  const listeners: Array<(status: UpdateStatus) => void> = [];
+  const listeners: Array<(event: { source: string; eventType: string; payload: unknown }) => void> = [];
   const answer = async () => current;
   const update = {
     getState: vi.fn(answer),
@@ -50,17 +50,25 @@ function fakeClient(initial: UpdateStatus) {
     getResources: vi.fn(async (): Promise<unknown> => ({ packs: [pack] })),
   };
   const events = {
-    onUpdateState: vi.fn((listener: (status: UpdateStatus) => void) => {
+    // `update.state` reaches a Core-only host as an extension event (`coreUpdateStates`).
+    onExtensionEvent: vi.fn((listener: (typeof listeners)[number]) => {
       listeners.push(listener);
       return { unsubscribe: () => undefined };
     }),
     onLoginSucceeded: vi.fn(() => ({ unsubscribe: () => undefined })),
   };
+  // `update.*` reaches the update runtime through the core bridge (`UpdateUpdateApi`), keyed by method.
+  const bridge = {
+    invoke: (descriptor: { method: keyof typeof update }, request: unknown) =>
+      (update[descriptor.method] as (request: unknown) => Promise<unknown>)(request),
+  };
   return {
-    client: { update, events } as never,
+    client: { bridge, events } as never,
     update,
     set: (next: UpdateStatus) => { current = next; },
-    emit: (next: UpdateStatus) => { for (const listener of listeners) listener(next); },
+    emit: (next: UpdateStatus) => {
+      for (const listener of listeners) listener({ source: "update", eventType: "update.state", payload: next });
+    },
   };
 }
 
