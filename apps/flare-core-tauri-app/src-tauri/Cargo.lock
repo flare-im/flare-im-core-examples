@@ -1472,7 +1472,7 @@ dependencies = [
  "flare-core",
  "flare-grpc-proto",
  "flare-im-notify-rules",
- "flare-plugin-protocol",
+ "flare-im-plugin-protocol",
  "flare-proto",
  "futures",
  "futures-util",
@@ -1523,7 +1523,7 @@ dependencies = [
  "chrono",
  "flare-im-core-sdk",
  "flare-im-core-sdk-storage-sqlite",
- "flare-plugin-protocol",
+ "flare-im-plugin-protocol",
  "flare-proto",
  "hex",
  "prost",
@@ -1570,7 +1570,7 @@ name = "flare-im-notify-rules"
 version = "0.1.0"
 
 [[package]]
-name = "flare-plugin-protocol"
+name = "flare-im-plugin-protocol"
 version = "0.2.0"
 dependencies = [
  "base64 0.22.1",
