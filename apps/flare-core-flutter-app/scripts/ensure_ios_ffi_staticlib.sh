@@ -193,7 +193,7 @@ rust_inputs_newer_than_archive() {
       "$CORE_SDK_ROOT/storage/sqlite/src" \
       "$FLARE_IM_ROOT/flare-im-transport/src" \
       "$FLARE_IM_ROOT/flare-im-protocol-grpc/crates/flare-proto/src" \
-      "$FLARE_IM_ROOT/flare-im-protocol-grpc/crates/flare-proto/proto" \
+      "$FLARE_IM_ROOT/flare-im-protocol-grpc/crates/flare-proto/generated/proto" \
       "$FLARE_IM_ROOT/flare-im-protocol-grpc/proto" \
       "$FLARE_IM_ROOT/flare-im-plugin-sdk/flare-im-plugin-protocol/src" \
       "$FLARE_IM_ROOT/flare-im-notify-rules/src" \
