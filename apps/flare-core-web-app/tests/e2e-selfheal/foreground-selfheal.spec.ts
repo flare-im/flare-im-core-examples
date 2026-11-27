@@ -2,7 +2,7 @@ import { expect, test, type Browser, type BrowserContext, type Page } from "@pla
 
 // 忠实验证「前台恢复自愈」：
 // 半开死连（浏览器侧 WS 仍 OPEN、服务端帧被丢弃 → 无 PONG、onclose 不触发）下，
-// 触发 visibility→visible 应让 flare-core 心跳层做一次即时验活（probe），
+// 触发 visibility→visible 应让 flare-im-transport 心跳层做一次即时验活（probe），
 // 8s 窗口内无 PONG 即主动断开 → 重连 → 恢复收发。
 //
 // 用 page.routeWebSocket 拦截 alice 的网关 WS：置「dead」后双向丢帧但不关 socket，
@@ -103,7 +103,7 @@ test.describe("Flare Core web 前台恢复自愈", () => {
     await a.page.waitForTimeout(3_000);
 
     // —— 用户回到前台：visibility→visible → SDK 平台生命周期上报 lifecycle.setAppState(foreground)
-    //    → flare-core 心跳即时 probe：8s 窗口无 PONG → 主动 close → 重连 ——
+    //    → flare-im-transport 心跳即时 probe：8s 窗口无 PONG → 主动 close → 重连 ——
     await setVisibility(a.page, "visible");
 
     // 自愈判据①：probe 戳穿死连后触发重连，必然新建一个 socket（count 增长）。

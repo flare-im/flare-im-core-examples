@@ -1437,7 +1437,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "flare-core"
+name = "flare-im-transport"
 version = "2.0.0"
 dependencies = [
  "aes-gcm",
@@ -1484,7 +1484,7 @@ dependencies = [
 name = "flare-core-tauri-demo"
 version = "0.1.0"
 dependencies = [
- "flare-im-core-sdk-tauri",
+ "flare-im-core-engine-tauri",
  "serde_json",
  "tauri",
  "tauri-build",
@@ -1508,7 +1508,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "flare-im-core-sdk"
+name = "flare-im-core-engine"
 version = "1.2.0"
 dependencies = [
  "anyhow",
@@ -1519,9 +1519,9 @@ dependencies = [
  "chrono",
  "dirs 5.0.1",
  "flare-access-contract",
- "flare-core",
+ "flare-im-transport",
  "flare-grpc-proto",
- "flare-im-core-sdk-storage-sqlite",
+ "flare-im-core-engine-storage-sqlite",
  "flare-im-notify-rules",
  "flare-im-plugin-protocol",
  "flare-proto",
@@ -1554,10 +1554,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "flare-im-core-sdk-bindings-runtime"
+name = "flare-im-core-engine-bindings-runtime"
 version = "1.0.3"
 dependencies = [
- "flare-im-core-sdk",
+ "flare-im-core-engine",
  "js-sys",
  "serde",
  "serde-wasm-bindgen",
@@ -1566,7 +1566,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "flare-im-core-sdk-storage-sqlite"
+name = "flare-im-core-engine-storage-sqlite"
 version = "1.1.0"
 dependencies = [
  "anyhow",
@@ -1578,13 +1578,13 @@ dependencies = [
 ]
 
 [[package]]
-name = "flare-im-core-sdk-tauri"
+name = "flare-im-core-engine-tauri"
 version = "1.0.3"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
- "flare-im-core-sdk",
- "flare-im-core-sdk-bindings-runtime",
+ "flare-im-core-engine",
+ "flare-im-core-engine-bindings-runtime",
  "flare-proto",
  "serde",
  "serde_json",

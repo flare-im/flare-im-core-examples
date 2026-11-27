@@ -18,7 +18,7 @@ void main() {
     ).readAsStringSync();
 
     expect(script, contains(r'-p "$FFI_PACKAGE"'));
-    expect(script, contains('flare-im-core-sdk-ffi'));
+    expect(script, contains('flare-im-core-engine-ffi'));
     expect(script, contains('FLARE_IOS_SKIP_RUST_BUILD'));
     expect(script, isNot(contains('cargo xtask')));
   });

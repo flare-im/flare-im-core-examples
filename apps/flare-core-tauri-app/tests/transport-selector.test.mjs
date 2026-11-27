@@ -59,7 +59,7 @@ test("tauri native SDK enables the QUIC cargo feature chain", () => {
 
   assert.match(tauriCargo, /flare-im-core-sdk-tauri\s*=\s*\{[^}]*features\s*=\s*\[[^\]]*"quic"/s);
   assert.match(tauriBindingCargo, /quic\s*=\s*\[[^\]]*"flare-im-core-sdk\/quic"/s);
-  assert.match(sdkCargo, /quic\s*=\s*\[[^\]]*"flare-core\/quic"/s);
+  assert.match(sdkCargo, /quic\s*=\s*\[[^\]]*"flare-im-transport\/quic"/s);
 });
 
 test("tauri shows the engine's notifications, banner and badge", () => {

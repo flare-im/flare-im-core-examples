@@ -8,7 +8,7 @@ import XCTest
 /// 跨端互通用例两端都跑在 Rust 核心上，覆盖不到各端各自的绑定。
 ///
 /// 需要本机有 FFI 产物（SIP 会剥掉 DYLD_LIBRARY_PATH，只能放进 Frameworks/）：
-///   cargo build --release -p flare-im-core-sdk-ffi
+///   cargo build --release -p flare-im-core-engine-ffi
 ///   cp target/release/libflare_im_core_sdk_ffi.dylib apps/flare-core-ios-app/Frameworks/
 ///
 /// 默认跳过。要跑：

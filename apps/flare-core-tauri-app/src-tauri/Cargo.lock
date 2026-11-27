@@ -1385,7 +1385,164 @@ dependencies = [
 ]
 
 [[package]]
-name = "flare-core"
+name = "flare-core-tauri-app"
+version = "0.1.0"
+dependencies = [
+ "flare-im-core-engine-tauri",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-dialog",
+ "tauri-plugin-notification",
+ "tauri-plugin-opener",
+ "tauri-plugin-process",
+ "tauri-plugin-single-instance",
+ "tauri-plugin-updater",
+]
+
+[[package]]
+name = "flare-grpc-proto"
+version = "2.3.0"
+dependencies = [
+ "flare-proto",
+ "prost",
+ "prost-types",
+ "serde",
+ "tonic",
+ "tonic-prost",
+ "tonic-prost-build",
+]
+
+[[package]]
+name = "flare-im-core-engine"
+version = "1.2.0"
+dependencies = [
+ "anyhow",
+ "arc-swap",
+ "async-trait",
+ "base64 0.22.1",
+ "bytes",
+ "chrono",
+ "dirs 5.0.1",
+ "flare-access-contract",
+ "flare-grpc-proto",
+ "flare-im-notify-rules",
+ "flare-im-plugin-protocol",
+ "flare-im-transport",
+ "flare-proto",
+ "futures",
+ "futures-util",
+ "hex",
+ "hmac",
+ "js-sys",
+ "prost",
+ "prost-types",
+ "pulldown-cmark 0.12.2",
+ "rand 0.8.6",
+ "reqwest 0.12.28",
+ "schemars 1.2.1",
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror 2.0.18",
+ "tokio",
+ "tokio-util",
+ "tonic",
+ "tracing",
+ "unicode-normalization",
+ "url",
+ "uuid",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+]
+
+[[package]]
+name = "flare-im-core-engine-bindings-runtime"
+version = "1.0.3"
+dependencies = [
+ "async-trait",
+ "flare-im-core-engine",
+ "js-sys",
+ "serde",
+ "serde-wasm-bindgen",
+ "tokio",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "flare-im-core-engine-storage-sqlite"
+version = "1.1.0"
+dependencies = [
+ "anyhow",
+ "log",
+ "once_cell",
+ "sqlx",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "flare-im-core-engine-storage-sqlite-im"
+version = "1.0.0"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "base64 0.22.1",
+ "chrono",
+ "flare-im-core-engine",
+ "flare-im-core-engine-storage-sqlite",
+ "flare-im-plugin-protocol",
+ "flare-proto",
+ "hex",
+ "prost",
+ "serde_json",
+ "sha2",
+ "sqlx",
+ "tokio",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "flare-im-core-engine-tauri"
+version = "1.0.3"
+dependencies = [
+ "anyhow",
+ "base64 0.22.1",
+ "flare-im-core-engine",
+ "flare-im-core-engine-bindings-runtime",
+ "flare-im-core-engine-storage-sqlite-im",
+ "flare-proto",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tokio",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "flare-im-notify-rules"
+version = "0.1.0"
+
+[[package]]
+name = "flare-im-plugin-protocol"
+version = "0.3.0"
+dependencies = [
+ "base64 0.22.1",
+ "ed25519-dalek",
+ "schemars 1.2.1",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror 2.0.18",
+ "zip",
+]
+
+[[package]]
+name = "flare-im-transport"
 version = "2.0.0"
 dependencies = [
  "aes-gcm",
@@ -1426,162 +1583,6 @@ dependencies = [
  "web-time",
  "webpki-roots 0.26.11",
  "x509-parser 0.17.0",
-]
-
-[[package]]
-name = "flare-core-tauri-app"
-version = "0.1.0"
-dependencies = [
- "flare-im-core-sdk-tauri",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-plugin-dialog",
- "tauri-plugin-notification",
- "tauri-plugin-opener",
- "tauri-plugin-process",
- "tauri-plugin-single-instance",
- "tauri-plugin-updater",
-]
-
-[[package]]
-name = "flare-grpc-proto"
-version = "2.3.0"
-dependencies = [
- "flare-proto",
- "prost",
- "prost-types",
- "serde",
- "tonic",
- "tonic-prost",
- "tonic-prost-build",
-]
-
-[[package]]
-name = "flare-im-core-sdk"
-version = "1.2.0"
-dependencies = [
- "anyhow",
- "arc-swap",
- "async-trait",
- "base64 0.22.1",
- "bytes",
- "chrono",
- "dirs 5.0.1",
- "flare-access-contract",
- "flare-core",
- "flare-grpc-proto",
- "flare-im-notify-rules",
- "flare-im-plugin-protocol",
- "flare-proto",
- "futures",
- "futures-util",
- "hex",
- "hmac",
- "js-sys",
- "prost",
- "prost-types",
- "pulldown-cmark 0.12.2",
- "rand 0.8.6",
- "reqwest 0.12.28",
- "schemars 1.2.1",
- "serde",
- "serde_json",
- "sha2",
- "thiserror 2.0.18",
- "tokio",
- "tokio-util",
- "tonic",
- "tracing",
- "unicode-normalization",
- "url",
- "uuid",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "web-sys",
-]
-
-[[package]]
-name = "flare-im-core-sdk-bindings-runtime"
-version = "1.0.3"
-dependencies = [
- "flare-im-core-sdk",
- "js-sys",
- "serde",
- "serde-wasm-bindgen",
- "tokio",
- "wasm-bindgen",
-]
-
-[[package]]
-name = "flare-im-core-sdk-sqlite-im"
-version = "1.0.0"
-dependencies = [
- "anyhow",
- "async-trait",
- "base64 0.22.1",
- "chrono",
- "flare-im-core-sdk",
- "flare-im-core-sdk-storage-sqlite",
- "flare-im-plugin-protocol",
- "flare-proto",
- "hex",
- "prost",
- "serde_json",
- "sha2",
- "sqlx",
- "tokio",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "flare-im-core-sdk-storage-sqlite"
-version = "1.1.0"
-dependencies = [
- "anyhow",
- "log",
- "once_cell",
- "sqlx",
- "tokio",
- "url",
-]
-
-[[package]]
-name = "flare-im-core-sdk-tauri"
-version = "1.0.3"
-dependencies = [
- "anyhow",
- "base64 0.22.1",
- "flare-im-core-sdk",
- "flare-im-core-sdk-bindings-runtime",
- "flare-im-core-sdk-sqlite-im",
- "flare-proto",
- "serde",
- "serde_json",
- "tauri",
- "tokio",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "flare-im-notify-rules"
-version = "0.1.0"
-
-[[package]]
-name = "flare-im-plugin-protocol"
-version = "0.3.0"
-dependencies = [
- "base64 0.22.1",
- "ed25519-dalek",
- "schemars 1.2.1",
- "semver",
- "serde",
- "serde_json",
- "sha2",
- "thiserror 2.0.18",
- "zip",
 ]
 
 [[package]]

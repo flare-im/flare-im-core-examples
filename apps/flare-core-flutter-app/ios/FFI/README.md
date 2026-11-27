@@ -9,7 +9,7 @@
 
 ## 本示例已做的集成
 
-1. **Rust 静态库由独立脚本同步**：Xcode 和 `./scripts/setup_ios.sh` 都会调用 **`scripts/ensure_ios_ffi_staticlib.sh`**，直接构建 **`flare-im-core-sdk-ffi`** 并将 **`libflare_im_core_sdk_ffi.a`** 放到 **`ios/FFI/build/`**，不依赖 `xtask` 编译通过。
+1. **Rust 静态库由独立脚本同步**：Xcode 和 `./scripts/setup_ios.sh` 都会调用 **`scripts/ensure_ios_ffi_staticlib.sh`**，直接构建 **`flare-im-core-engine-ffi`** 并将 **`libflare_im_core_sdk_ffi.a`** 放到 **`ios/FFI/build/`**，不依赖 `xtask` 编译通过。
 2. **`ios/Flutter/Debug.xcconfig` / `Release.xcconfig`**：  
    `-Wl,-force_load,$(SRCROOT)/FFI/build/libflare_im_core_sdk_ffi.a -lc++`
 

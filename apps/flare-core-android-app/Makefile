@@ -13,7 +13,7 @@ APP_ID       ?= com.flare.im.core.app
 ACTIVITY     ?= $(APP_ID)/.MainActivity
 APK          := app/build/outputs/apk/direct/debug/app-direct-debug.apk
 
-# 后端联调用 flare_chat_server(flare-core 示例),默认空闲端口 60099
+# 后端联调用 flare_chat_server(flare-im-transport 示例),默认空闲端口 60099
 CHAT_PORT    ?= 60099
 CHAT_BIN     ?= $(abspath ../../../../target/debug/examples/flare_chat_server)
 CHAT_SRC     ?= $(abspath ../../../../flare-im-transport)
@@ -102,7 +102,7 @@ reverse: ## adb reverse 端口(绕过宿主 NAT/VPN, 配合 ws://127.0.0.1:$(CHA
 	@echo "已映射 模拟器 127.0.0.1:$(CHAT_PORT) -> 宿主 $(CHAT_PORT)"
 
 # ---- 联调后端: flare_chat_server -----------------------------------------
-chat-build: ## 编译 flare_chat_server 示例(flare-core)
+chat-build: ## 编译 flare_chat_server 示例(flare-im-transport)
 	cd $(CHAT_SRC) && cargo build --example flare_chat_server
 
 chat-server: ## 启动 flare_chat_server(WS-only, None 加密, 双栈), 端口 $(CHAT_PORT)
