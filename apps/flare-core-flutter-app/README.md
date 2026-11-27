@@ -192,7 +192,7 @@ FFI artifact loading, Riverpod lifecycle, GoRouter navigation, file/photo
 picking, microphone permissions, local/authenticated media resolution and
 platform sharing stay in the host. `scripts/sync_ffi.sh` installs matching
 native SDK artifacts. This Core reference app ships no audio/video calls; calls
-are the managed `flare.call` plugin, integrated by product apps.
+are the managed `plugin.call` plugin, integrated by product apps.
 
 ## Localization integration
 
