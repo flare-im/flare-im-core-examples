@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:flare_im/domain/entities/message.dart';
+import 'package:flare_core_flutter_app/domain/entities/message.dart';
 
 /// 列表项稳定键（与 [MessageListNotifier] 去重语义一致）。
 String stableMessageListKey(Message m) {

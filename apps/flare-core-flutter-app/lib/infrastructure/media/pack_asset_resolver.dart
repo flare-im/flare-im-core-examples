@@ -1,4 +1,4 @@
-import 'package:flare_im/infrastructure/media/composer_pack_assets.dart';
+import 'package:flare_core_flutter_app/infrastructure/media/composer_pack_assets.dart';
 
 /// 与 Tauri `composerStickers.ts` / `StickerView.vue` 一致：用 `package_id` + `sticker_id` 映射到打包资源。
 ///

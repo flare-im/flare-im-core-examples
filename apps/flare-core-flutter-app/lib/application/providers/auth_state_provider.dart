@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart'
     show ConnectionStatus;
-import 'package:flare_im/application/providers/sdk_provider.dart';
-import 'package:flare_im/application/providers/service_providers.dart';
-import 'package:flare_im/application/services/auth_service.dart';
-import 'package:flare_im/domain/entities/user.dart';
-import 'package:flare_im/infrastructure/paths/sdk_data_url.dart';
-import 'package:flare_im/infrastructure/sdk/flare_core_sdk_wrapper.dart';
-import 'package:flare_im/shared/config/app_config_loader.dart';
-import 'package:flare_im/shared/session/saved_session_store.dart';
+import 'package:flare_core_flutter_app/application/providers/sdk_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/service_providers.dart';
+import 'package:flare_core_flutter_app/application/services/auth_service.dart';
+import 'package:flare_core_flutter_app/domain/entities/user.dart';
+import 'package:flare_core_flutter_app/infrastructure/paths/sdk_data_url.dart';
+import 'package:flare_core_flutter_app/infrastructure/sdk/flare_core_sdk_wrapper.dart';
+import 'package:flare_core_flutter_app/shared/config/app_config_loader.dart';
+import 'package:flare_core_flutter_app/shared/session/saved_session_store.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

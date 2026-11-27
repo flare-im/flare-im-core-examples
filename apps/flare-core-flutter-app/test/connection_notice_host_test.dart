@@ -1,6 +1,6 @@
 import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
-import 'package:flare_im/infrastructure/sdk/flare_core_sdk_wrapper.dart';
-import 'package:flare_im/interface/widgets/connection_notice_host.dart';
+import 'package:flare_core_flutter_app/infrastructure/sdk/flare_core_sdk_wrapper.dart';
+import 'package:flare_core_flutter_app/interface/widgets/connection_notice_host.dart';
 import 'package:flare_im_ui/flare_im_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 

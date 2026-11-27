@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flare_im/shared/i18n/flare_locale.dart';
-import 'package:flare_im/shared/i18n/flare_messages.dart';
+import 'package:flare_core_flutter_app/shared/i18n/flare_locale.dart';
+import 'package:flare_core_flutter_app/shared/i18n/flare_messages.dart';
 import 'package:flare_im_ui/flare_im_ui.dart'
     show FlareStrings, flareStringsEnglish;
 import 'package:flutter/material.dart';

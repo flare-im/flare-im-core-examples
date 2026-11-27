@@ -1,4 +1,4 @@
-import 'package:flare_im/infrastructure/media/composer_pack_assets.dart';
+import 'package:flare_core_flutter_app/infrastructure/media/composer_pack_assets.dart';
 
 // 纯文本里 `[pack_key]` 分段；调用方须先排除 Markdown。
 sealed class PlainTextEmojiSegment {}

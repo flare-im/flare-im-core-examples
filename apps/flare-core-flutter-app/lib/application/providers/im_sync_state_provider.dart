@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:equatable/equatable.dart';
-import 'package:flare_im/application/providers/auth_state_provider.dart';
-import 'package:flare_im/application/providers/conversation_state_provider.dart';
-import 'package:flare_im/domain/entities/user.dart';
+import 'package:flare_core_flutter_app/application/providers/auth_state_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/conversation_state_provider.dart';
+import 'package:flare_core_flutter_app/domain/entities/user.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

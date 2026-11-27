@@ -4,16 +4,16 @@ import 'package:flare_core_flutter_push/flare_core_flutter_push.dart'
     show FlarePushBackgroundDelivery, FlarePushPermissionStatus;
 import 'package:flare_core_flutter_update/flare_core_flutter_update.dart'
     show FlareUpdateScope;
-import 'package:flare_im/application/providers/app_theme_mode_provider.dart';
-import 'package:flare_im/application/providers/locale_provider.dart';
-import 'package:flare_im/application/providers/media_storage_provider.dart';
-import 'package:flare_im/application/providers/notification_alert_provider.dart';
-import 'package:flare_im/application/providers/push_provider.dart';
-import 'package:flare_im/application/providers/service_providers.dart';
-import 'package:flare_im/domain/value_objects/media_storage.dart';
-import 'package:flare_im/infrastructure/platform/download_location_host.dart';
-import 'package:flare_im/interface/theme/flare_im_design.dart';
-import 'package:flare_im/shared/i18n/flare_locale.dart';
+import 'package:flare_core_flutter_app/application/providers/app_theme_mode_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/locale_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/media_storage_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/notification_alert_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/push_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/service_providers.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/media_storage.dart';
+import 'package:flare_core_flutter_app/infrastructure/platform/download_location_host.dart';
+import 'package:flare_core_flutter_app/interface/theme/flare_im_design.dart';
+import 'package:flare_core_flutter_app/shared/i18n/flare_locale.dart';
 import 'package:flare_im_ui/flare_im_ui.dart'
     show
         FlareBackgroundDelivery,

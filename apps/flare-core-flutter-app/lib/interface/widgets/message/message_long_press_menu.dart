@@ -1,6 +1,6 @@
-import 'package:flare_im/domain/entities/message.dart';
-import 'package:flare_im/domain/value_objects/message_content.dart';
-import 'package:flare_im/shared/i18n/flare_messages.dart';
+import 'package:flare_core_flutter_app/domain/entities/message.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/message_content.dart';
+import 'package:flare_core_flutter_app/shared/i18n/flare_messages.dart';
 import 'package:flare_im_ui/flare_im_ui.dart' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

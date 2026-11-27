@@ -1,5 +1,5 @@
 import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
-import 'package:flare_im/domain/value_objects/conversation_filter.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/conversation_filter.dart';
 
 /// 将应用层 [ConversationFilter] 映射为 SDK [ConversationListQuery]。
 abstract final class ConversationListQueryMapper {

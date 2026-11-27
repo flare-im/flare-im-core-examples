@@ -1,4 +1,4 @@
-import 'package:flare_im/interface/widgets/composer/rich_text_composer_formatter.dart';
+import 'package:flare_core_flutter_app/interface/widgets/composer/rich_text_composer_formatter.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

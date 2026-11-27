@@ -2,10 +2,10 @@ import 'dart:async' show unawaited;
 
 import 'package:flare_core_flutter_push/flare_core_flutter_push.dart'
     show FlarePush;
-import 'package:flare_im/app.dart';
-import 'package:flare_im/infrastructure/media/composer_pack_assets.dart';
-import 'package:flare_im/infrastructure/media/emoji_pack_i18n.dart';
-import 'package:flare_im/infrastructure/platform/download_location_host.dart';
+import 'package:flare_core_flutter_app/app.dart';
+import 'package:flare_core_flutter_app/infrastructure/media/composer_pack_assets.dart';
+import 'package:flare_core_flutter_app/infrastructure/media/emoji_pack_i18n.dart';
+import 'package:flare_core_flutter_app/infrastructure/platform/download_location_host.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

@@ -1,4 +1,4 @@
-import 'package:flare_im/interface/widgets/composer/draft_idle_scheduler.dart';
+import 'package:flare_core_flutter_app/interface/widgets/composer/draft_idle_scheduler.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

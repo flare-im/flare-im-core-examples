@@ -1,4 +1,4 @@
-import 'package:flare_im/shared/i18n/flare_messages.dart';
+import 'package:flare_core_flutter_app/shared/i18n/flare_messages.dart';
 
 /// 网关拒掉本地签发的 token（密钥/签发者与服务端不一致、过期）时，核心报的是
 /// `错误 [AUTHENTICATION_FAILED] connect failed primary=… TOKEN_REJECTED: …`——

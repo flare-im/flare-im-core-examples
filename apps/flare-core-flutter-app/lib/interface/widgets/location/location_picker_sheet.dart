@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flare_im/infrastructure/location/device_location_service.dart';
+import 'package:flare_core_flutter_app/infrastructure/location/device_location_service.dart';
 import 'package:flare_im_ui/flare_im_ui.dart' as kit_sizes show FlareSizes;
 import 'package:flare_im_ui/flare_im_ui.dart' as kit_theme show FlareColors;
 import 'package:flutter/material.dart';
@@ -382,7 +382,7 @@ class _LocationPickerSheetState extends State<_LocationPickerSheet> {
               children: [
                 TileLayer(
                   urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                  userAgentPackageName: 'com.example.flare_im',
+                  userAgentPackageName: 'com.flare.core.flutter.app',
                 ),
                 MarkerLayer(
                   markers: [

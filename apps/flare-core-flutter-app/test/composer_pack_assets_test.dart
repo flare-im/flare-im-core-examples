@@ -1,5 +1,5 @@
-import 'package:flare_im/infrastructure/media/composer_pack_assets.dart';
-import 'package:flare_im/interface/widgets/message/emoji_plain_text_segments.dart';
+import 'package:flare_core_flutter_app/infrastructure/media/composer_pack_assets.dart';
+import 'package:flare_core_flutter_app/interface/widgets/message/emoji_plain_text_segments.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

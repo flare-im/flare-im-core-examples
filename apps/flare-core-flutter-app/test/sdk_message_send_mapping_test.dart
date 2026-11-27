@@ -1,10 +1,10 @@
 import 'dart:convert';
 
 import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
-import 'package:flare_im/domain/value_objects/message_content.dart';
-import 'package:flare_im/infrastructure/mappers/sdk_message_content_mapper.dart';
-import 'package:flare_im/infrastructure/mappers/sdk_model_mapper.dart';
-import 'package:flare_im/infrastructure/sdk/flare_core_sdk_wrapper.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/message_content.dart';
+import 'package:flare_core_flutter_app/infrastructure/mappers/sdk_message_content_mapper.dart';
+import 'package:flare_core_flutter_app/infrastructure/mappers/sdk_model_mapper.dart';
+import 'package:flare_core_flutter_app/infrastructure/sdk/flare_core_sdk_wrapper.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

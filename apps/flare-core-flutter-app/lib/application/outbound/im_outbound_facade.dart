@@ -1,19 +1,19 @@
 import 'dart:async';
 
 import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
-import 'package:flare_im/application/bus/event_bus.dart';
-import 'package:flare_im/application/providers/auth_state_provider.dart';
-import 'package:flare_im/application/providers/conversation_state_provider.dart';
-import 'package:flare_im/application/providers/message_state_provider.dart';
-import 'package:flare_im/application/providers/sdk_provider.dart';
-import 'package:flare_im/application/providers/sdk_runtime_status_provider.dart';
-import 'package:flare_im/application/providers/service_providers.dart';
-import 'package:flare_im/application/services/message_service.dart';
-import 'package:flare_im/domain/entities/conversation.dart';
-import 'package:flare_im/domain/entities/message.dart';
-import 'package:flare_im/domain/value_objects/conversation_type.dart';
-import 'package:flare_im/infrastructure/mappers/sdk_model_mapper.dart';
-import 'package:flare_im/infrastructure/sdk/flare_core_sdk_wrapper.dart';
+import 'package:flare_core_flutter_app/application/bus/event_bus.dart';
+import 'package:flare_core_flutter_app/application/providers/auth_state_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/conversation_state_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/message_state_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/sdk_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/sdk_runtime_status_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/service_providers.dart';
+import 'package:flare_core_flutter_app/application/services/message_service.dart';
+import 'package:flare_core_flutter_app/domain/entities/conversation.dart';
+import 'package:flare_core_flutter_app/domain/entities/message.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/conversation_type.dart';
+import 'package:flare_core_flutter_app/infrastructure/mappers/sdk_model_mapper.dart';
+import 'package:flare_core_flutter_app/infrastructure/sdk/flare_core_sdk_wrapper.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

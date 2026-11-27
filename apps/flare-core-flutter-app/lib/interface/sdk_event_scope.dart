@@ -1,5 +1,5 @@
-import 'package:flare_im/application/bridge/event_to_store.dart';
-import 'package:flare_im/application/bridge/sdk_listener.dart';
+import 'package:flare_core_flutter_app/application/bridge/event_to_store.dart';
+import 'package:flare_core_flutter_app/application/bridge/sdk_listener.dart';
 import 'package:flutter/material.dart';
 
 /// 实时链路外壳：必须先挂载 [ImEventToStoreBridge] 再挂 [SdkImEventEmitter]，

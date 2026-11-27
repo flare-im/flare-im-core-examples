@@ -1,5 +1,5 @@
 import 'package:file_picker/file_picker.dart';
-import 'package:flare_im/infrastructure/platform/app_platform_adapter.dart';
+import 'package:flare_core_flutter_app/infrastructure/platform/app_platform_adapter.dart';
 import 'package:flare_im_ui/flare_im_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 

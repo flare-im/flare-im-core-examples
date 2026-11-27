@@ -1,16 +1,16 @@
 import 'dart:convert';
 import 'dart:io' show Platform, Directory, File;
 
-import 'package:flare_im/application/providers/service_providers.dart';
-import 'package:flare_im/application/services/media_storage_service.dart';
-import 'package:flare_im/domain/entities/message.dart';
-import 'package:flare_im/domain/repositories/i_media_repository.dart';
-import 'package:flare_im/domain/value_objects/conversation_type.dart';
-import 'package:flare_im/domain/value_objects/media_storage.dart';
-import 'package:flare_im/domain/value_objects/message_content.dart';
-import 'package:flare_im/infrastructure/platform/download_location_host.dart';
-import 'package:flare_im/interface/screens/settings/settings_screen.dart';
-import 'package:flare_im/interface/widgets/message/sdk_message_bubble_adapter.dart';
+import 'package:flare_core_flutter_app/application/providers/service_providers.dart';
+import 'package:flare_core_flutter_app/application/services/media_storage_service.dart';
+import 'package:flare_core_flutter_app/domain/entities/message.dart';
+import 'package:flare_core_flutter_app/domain/repositories/i_media_repository.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/conversation_type.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/media_storage.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/message_content.dart';
+import 'package:flare_core_flutter_app/infrastructure/platform/download_location_host.dart';
+import 'package:flare_core_flutter_app/interface/screens/settings/settings_screen.dart';
+import 'package:flare_core_flutter_app/interface/widgets/message/sdk_message_bubble_adapter.dart';
 import 'package:flare_im_ui/flare_im_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

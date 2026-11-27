@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
-import 'package:flare_im/infrastructure/paths/sdk_data_url.dart';
-import 'package:flare_im/infrastructure/sdk/flare_core_sdk_wrapper.dart';
-import 'package:flare_im/shared/config/app_defaults_model.dart';
+import 'package:flare_core_flutter_app/infrastructure/paths/sdk_data_url.dart';
+import 'package:flare_core_flutter_app/infrastructure/sdk/flare_core_sdk_wrapper.dart';
+import 'package:flare_core_flutter_app/shared/config/app_defaults_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/dev_endpoints.dart';

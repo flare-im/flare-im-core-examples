@@ -1,6 +1,6 @@
-import 'package:flare_im/domain/repositories/i_media_repository.dart';
-import 'package:flare_im/domain/value_objects/media_storage.dart';
-import 'package:flare_im/infrastructure/sdk/flare_core_sdk_wrapper.dart';
+import 'package:flare_core_flutter_app/domain/repositories/i_media_repository.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/media_storage.dart';
+import 'package:flare_core_flutter_app/infrastructure/sdk/flare_core_sdk_wrapper.dart';
 
 /// [IMediaRepository] over the core SDK `media.*` operations.
 class MediaRepositoryImpl implements IMediaRepository {

@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flare_core_flutter_update/flare_core_flutter_update.dart'
     show FlareUpdateResourceScope, FlareUpdateScope;
-import 'package:flare_im/application/providers/locale_provider.dart';
-import 'package:flare_im/application/providers/service_providers.dart';
-import 'package:flare_im/application/providers/update_provider.dart';
-import 'package:flare_im/shared/theme/app_theme.dart';
+import 'package:flare_core_flutter_app/application/providers/locale_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/service_providers.dart';
+import 'package:flare_core_flutter_app/application/providers/update_provider.dart';
+import 'package:flare_core_flutter_app/shared/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

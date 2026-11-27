@@ -8,10 +8,10 @@ import 'package:flare_core_flutter_update/flare_core_flutter_update.dart'
         FlareUpdateController,
         coreUpdateStateEvents,
         flutterUpdateController;
-import 'package:flare_im/application/providers/auth_state_provider.dart';
-import 'package:flare_im/application/providers/locale_provider.dart';
-import 'package:flare_im/application/providers/sdk_provider.dart';
-import 'package:flare_im/application/providers/service_providers.dart';
+import 'package:flare_core_flutter_app/application/providers/auth_state_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/locale_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/sdk_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/service_providers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

@@ -5,7 +5,7 @@ import 'package:flare_core_flutter_lifecycle/flare_core_flutter_lifecycle.dart'
     show FlareCoreFlutter, FlutterPlatformLifecycleSource;
 import 'package:flare_core_flutter_push/flare_core_flutter_push.dart';
 import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
-import 'package:flare_im/infrastructure/mappers/sdk_model_mapper.dart';
+import 'package:flare_core_flutter_app/infrastructure/mappers/sdk_model_mapper.dart';
 import 'package:flutter/foundation.dart';
 
 /// Initialization options, including the build's Core endpoints.

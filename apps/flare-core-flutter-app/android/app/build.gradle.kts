@@ -28,7 +28,7 @@ val getuiAppId: String =
         .orEmpty()
 
 android {
-    namespace = "com.example.flare_im"
+    namespace = "com.flare.core.flutter.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -43,7 +43,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.flare_im"
+        applicationId = "com.flare.core.flutter.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

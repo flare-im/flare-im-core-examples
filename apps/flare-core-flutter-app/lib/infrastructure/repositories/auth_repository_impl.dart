@@ -1,9 +1,9 @@
 import 'package:flare_core_flutter_update/flare_core_flutter_update.dart'
     show flutterAppConfig;
-import 'package:flare_im/domain/entities/user.dart';
-import 'package:flare_im/domain/repositories/i_auth_repository.dart';
-import 'package:flare_im/infrastructure/sdk/flare_core_sdk_wrapper.dart';
-import 'package:flare_im/shared/config/endpoints.dart';
+import 'package:flare_core_flutter_app/domain/entities/user.dart';
+import 'package:flare_core_flutter_app/domain/repositories/i_auth_repository.dart';
+import 'package:flare_core_flutter_app/infrastructure/sdk/flare_core_sdk_wrapper.dart';
+import 'package:flare_core_flutter_app/shared/config/endpoints.dart';
 
 class AuthRepositoryImpl implements IAuthRepository {
   final SdkWrapper _sdk;

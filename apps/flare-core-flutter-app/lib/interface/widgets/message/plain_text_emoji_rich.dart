@@ -1,9 +1,9 @@
-import 'package:flare_im/infrastructure/media/composer_static_asset_image.dart';
-import 'package:flare_im/infrastructure/media/emoji_pack_i18n.dart';
-import 'package:flare_im/infrastructure/media/pack_asset_resolver.dart';
-import 'package:flare_im/infrastructure/media/plain_text_markdown_detect.dart';
-import 'package:flare_im/interface/theme/flare_im_design.dart';
-import 'package:flare_im/interface/widgets/message/emoji_plain_text_segments.dart';
+import 'package:flare_core_flutter_app/infrastructure/media/composer_static_asset_image.dart';
+import 'package:flare_core_flutter_app/infrastructure/media/emoji_pack_i18n.dart';
+import 'package:flare_core_flutter_app/infrastructure/media/pack_asset_resolver.dart';
+import 'package:flare_core_flutter_app/infrastructure/media/plain_text_markdown_detect.dart';
+import 'package:flare_core_flutter_app/interface/theme/flare_im_design.dart';
+import 'package:flare_core_flutter_app/interface/widgets/message/emoji_plain_text_segments.dart';
 import 'package:flare_im_ui/flare_im_ui.dart' as kit_sizes show FlareSizes;
 import 'package:flare_im_ui/flare_im_ui.dart' as kit_theme show FlareColors;
 import 'package:flutter/material.dart';

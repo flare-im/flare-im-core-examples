@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flare_im/interface/widgets/media_viewer/video_player_modal.dart';
+import 'package:flare_core_flutter_app/interface/widgets/media_viewer/video_player_modal.dart';
 import 'package:flare_im_ui/flare_im_ui.dart' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

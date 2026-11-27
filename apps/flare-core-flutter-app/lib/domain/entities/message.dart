@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
-import 'package:flare_im/domain/value_objects/conversation_type.dart';
-import 'package:flare_im/domain/value_objects/message_content.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/conversation_type.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/message_content.dart';
 
 /// 消息实体
 class Message extends Equatable {

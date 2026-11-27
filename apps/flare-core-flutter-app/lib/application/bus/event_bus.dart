@@ -1,9 +1,9 @@
 import 'package:event_bus/event_bus.dart';
 import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart'
     show ConnectionStatus, NotificationPresentation;
-import 'package:flare_im/domain/entities/conversation.dart';
-import 'package:flare_im/domain/entities/message.dart';
-import 'package:flare_im/domain/entities/user.dart';
+import 'package:flare_core_flutter_app/domain/entities/conversation.dart';
+import 'package:flare_core_flutter_app/domain/entities/message.dart';
+import 'package:flare_core_flutter_app/domain/entities/user.dart';
 import 'package:flutter/foundation.dart';
 
 /// 全局 IM 事件总线：SDK 只 [fire]，[ImEventToStoreBridge] 写 Riverpod。

@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flare_core_flutter_update/flare_core_flutter_update.dart'
     show FlareUpdateScope;
-import 'package:flare_im/application/providers/chat_outbound_provider.dart';
-import 'package:flare_im/application/providers/locale_provider.dart';
-import 'package:flare_im/infrastructure/media/plain_text_markdown_detect.dart';
-import 'package:flare_im/interface/widgets/composer/composer_emoji_span_builder.dart';
-import 'package:flare_im/interface/widgets/composer/composer_models.dart';
-import 'package:flare_im/interface/widgets/composer/composer_sheets.dart';
-import 'package:flare_im/interface/widgets/composer/draft_idle_scheduler.dart';
-import 'package:flare_im/shared/i18n/flare_messages.dart';
+import 'package:flare_core_flutter_app/application/providers/chat_outbound_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/locale_provider.dart';
+import 'package:flare_core_flutter_app/infrastructure/media/plain_text_markdown_detect.dart';
+import 'package:flare_core_flutter_app/interface/widgets/composer/composer_emoji_span_builder.dart';
+import 'package:flare_core_flutter_app/interface/widgets/composer/composer_models.dart';
+import 'package:flare_core_flutter_app/interface/widgets/composer/composer_sheets.dart';
+import 'package:flare_core_flutter_app/interface/widgets/composer/draft_idle_scheduler.dart';
+import 'package:flare_core_flutter_app/shared/i18n/flare_messages.dart';
 import 'package:flare_im_ui/flare_im_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

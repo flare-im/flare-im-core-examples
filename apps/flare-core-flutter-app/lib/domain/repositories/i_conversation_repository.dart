@@ -1,6 +1,6 @@
-import 'package:flare_im/domain/entities/conversation.dart';
-import 'package:flare_im/domain/value_objects/conversation_filter.dart';
-import 'package:flare_im/domain/value_objects/conversation_type.dart';
+import 'package:flare_core_flutter_app/domain/entities/conversation.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/conversation_filter.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/conversation_type.dart';
 
 /// 会话仓库：`bindings/c` 会话 API 的直接映射
 abstract class IConversationRepository {

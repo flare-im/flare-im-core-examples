@@ -1,6 +1,6 @@
 import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
-import 'package:flare_im/domain/value_objects/message_content.dart';
-import 'package:flare_im/infrastructure/mappers/storage_preview_format.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/message_content.dart';
+import 'package:flare_core_flutter_app/infrastructure/mappers/storage_preview_format.dart';
 
 /// Maps generated SDK message content payloads into example-domain content.
 class SdkMessageContentMapper {

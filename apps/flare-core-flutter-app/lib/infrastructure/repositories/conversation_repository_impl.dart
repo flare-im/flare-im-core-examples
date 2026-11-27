@@ -1,11 +1,11 @@
 import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
-import 'package:flare_im/domain/entities/conversation.dart';
-import 'package:flare_im/domain/repositories/i_conversation_repository.dart';
-import 'package:flare_im/domain/value_objects/conversation_filter.dart';
-import 'package:flare_im/domain/value_objects/conversation_type.dart';
-import 'package:flare_im/infrastructure/mappers/conversation_list_query_mapper.dart';
-import 'package:flare_im/infrastructure/mappers/sdk_model_mapper.dart';
-import 'package:flare_im/infrastructure/sdk/flare_core_sdk_wrapper.dart';
+import 'package:flare_core_flutter_app/domain/entities/conversation.dart';
+import 'package:flare_core_flutter_app/domain/repositories/i_conversation_repository.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/conversation_filter.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/conversation_type.dart';
+import 'package:flare_core_flutter_app/infrastructure/mappers/conversation_list_query_mapper.dart';
+import 'package:flare_core_flutter_app/infrastructure/mappers/sdk_model_mapper.dart';
+import 'package:flare_core_flutter_app/infrastructure/sdk/flare_core_sdk_wrapper.dart';
 
 class ConversationRepositoryImpl implements IConversationRepository {
   final SdkWrapper _sdk;

@@ -1,4 +1,4 @@
-import 'package:flare_im/shared/theme/app_theme.dart';
+import 'package:flare_core_flutter_app/shared/theme/app_theme.dart';
 import 'package:flare_im_ui/flare_im_ui.dart';
 import 'package:flutter/material.dart';
 

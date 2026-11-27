@@ -1,23 +1,23 @@
 import 'dart:async';
 
-import 'package:flare_im/application/outbound/im_outbound_facade.dart';
-import 'package:flare_im/application/providers/auth_state_provider.dart';
-import 'package:flare_im/application/providers/conversation_state_provider.dart';
-import 'package:flare_im/application/providers/im_outbound_provider.dart';
-import 'package:flare_im/application/providers/locale_provider.dart';
-import 'package:flare_im/application/providers/sdk_runtime_status_provider.dart';
-import 'package:flare_im/domain/entities/conversation.dart';
-import 'package:flare_im/domain/entities/user.dart';
-import 'package:flare_im/domain/value_objects/conversation_type.dart';
-import 'package:flare_im/interface/theme/flare_im_design.dart';
-import 'package:flare_im/interface/widgets/connection_notice_host.dart';
-import 'package:flare_im/interface/widgets/conversation_filter_bar.dart';
-import 'package:flare_im/interface/widgets/conversation_item/conversation_item.dart';
-import 'package:flare_im/interface/widgets/notification_permission_prompt.dart';
-import 'package:flare_im/interface/widgets/unread_badge.dart';
-import 'package:flare_im/shared/i18n/flare_locale.dart';
-import 'package:flare_im/shared/i18n/flare_messages.dart';
-import 'package:flare_im/shared/layout/workbench_layout.dart';
+import 'package:flare_core_flutter_app/application/outbound/im_outbound_facade.dart';
+import 'package:flare_core_flutter_app/application/providers/auth_state_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/conversation_state_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/im_outbound_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/locale_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/sdk_runtime_status_provider.dart';
+import 'package:flare_core_flutter_app/domain/entities/conversation.dart';
+import 'package:flare_core_flutter_app/domain/entities/user.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/conversation_type.dart';
+import 'package:flare_core_flutter_app/interface/theme/flare_im_design.dart';
+import 'package:flare_core_flutter_app/interface/widgets/connection_notice_host.dart';
+import 'package:flare_core_flutter_app/interface/widgets/conversation_filter_bar.dart';
+import 'package:flare_core_flutter_app/interface/widgets/conversation_item/conversation_item.dart';
+import 'package:flare_core_flutter_app/interface/widgets/notification_permission_prompt.dart';
+import 'package:flare_core_flutter_app/interface/widgets/unread_badge.dart';
+import 'package:flare_core_flutter_app/shared/i18n/flare_locale.dart';
+import 'package:flare_core_flutter_app/shared/i18n/flare_messages.dart';
+import 'package:flare_core_flutter_app/shared/layout/workbench_layout.dart';
 // Design-source app: delegate only genuine 1:1 presentational primitives to the
 // kit. Here the account presence dot maps exactly onto FlarePresenceDot.
 import 'package:flare_im_ui/flare_im_ui.dart'

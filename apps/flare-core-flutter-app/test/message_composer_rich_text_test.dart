@@ -1,5 +1,5 @@
 import 'package:extended_text_field/extended_text_field.dart';
-import 'package:flare_im/interface/widgets/composer/message_composer.dart';
+import 'package:flare_core_flutter_app/interface/widgets/composer/message_composer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

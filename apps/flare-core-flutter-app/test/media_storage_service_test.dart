@@ -1,13 +1,13 @@
 import 'dart:async';
 
 import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
-import 'package:flare_im/application/services/media_storage_service.dart';
-import 'package:flare_im/domain/repositories/i_media_repository.dart';
-import 'package:flare_im/domain/value_objects/media_storage.dart';
-import 'package:flare_im/domain/value_objects/message_content.dart';
-import 'package:flare_im/infrastructure/platform/download_location_host.dart';
-import 'package:flare_im/infrastructure/repositories/media_repository_impl.dart';
-import 'package:flare_im/infrastructure/sdk/flare_core_sdk_wrapper.dart';
+import 'package:flare_core_flutter_app/application/services/media_storage_service.dart';
+import 'package:flare_core_flutter_app/domain/repositories/i_media_repository.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/media_storage.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/message_content.dart';
+import 'package:flare_core_flutter_app/infrastructure/platform/download_location_host.dart';
+import 'package:flare_core_flutter_app/infrastructure/repositories/media_repository_impl.dart';
+import 'package:flare_core_flutter_app/infrastructure/sdk/flare_core_sdk_wrapper.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

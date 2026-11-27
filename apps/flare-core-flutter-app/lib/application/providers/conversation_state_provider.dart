@@ -1,10 +1,10 @@
 import 'package:equatable/equatable.dart';
-import 'package:flare_im/application/bus/event_bus.dart';
-import 'package:flare_im/application/providers/conversation_filter_provider.dart';
-import 'package:flare_im/application/providers/service_providers.dart';
-import 'package:flare_im/application/services/conversation_service.dart';
-import 'package:flare_im/domain/entities/conversation.dart';
-import 'package:flare_im/domain/value_objects/conversation_type.dart';
+import 'package:flare_core_flutter_app/application/bus/event_bus.dart';
+import 'package:flare_core_flutter_app/application/providers/conversation_filter_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/service_providers.dart';
+import 'package:flare_core_flutter_app/application/services/conversation_service.dart';
+import 'package:flare_core_flutter_app/domain/entities/conversation.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/conversation_type.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// 会话列表单一数据源；UI 只 watch [conversationProvider]，下行经 EventBus → [ImEventToStoreBridge] 触发刷新。

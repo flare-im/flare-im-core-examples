@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:flare_im/application/providers/im_outbound_provider.dart';
-import 'package:flare_im/application/providers/locale_provider.dart';
-import 'package:flare_im/application/providers/message_state_provider.dart';
-import 'package:flare_im/application/selectors/message_list_view_model.dart';
-import 'package:flare_im/domain/entities/message.dart';
-import 'package:flare_im/domain/value_objects/message_content.dart';
-import 'package:flare_im/interface/widgets/message/message.dart';
-import 'package:flare_im/shared/i18n/flare_messages.dart';
+import 'package:flare_core_flutter_app/application/providers/im_outbound_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/locale_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/message_state_provider.dart';
+import 'package:flare_core_flutter_app/application/selectors/message_list_view_model.dart';
+import 'package:flare_core_flutter_app/domain/entities/message.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/message_content.dart';
+import 'package:flare_core_flutter_app/interface/widgets/message/message.dart';
+import 'package:flare_core_flutter_app/shared/i18n/flare_messages.dart';
 import 'package:flare_im_ui/flare_im_ui.dart' show FlareDatePill, FlareSizes;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

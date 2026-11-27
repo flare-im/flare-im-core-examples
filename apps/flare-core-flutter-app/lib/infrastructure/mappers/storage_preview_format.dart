@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flare_im/infrastructure/media/emoji_pack_i18n.dart';
+import 'package:flare_core_flutter_app/infrastructure/media/emoji_pack_i18n.dart';
 
 /// 是否为 SDK 的 `PreviewStoragePayload`（`k` 以 `im.preview.` 开头）。
 bool isStoragePreviewPayloadString(String raw) {

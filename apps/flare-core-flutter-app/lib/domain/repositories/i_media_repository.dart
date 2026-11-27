@@ -1,4 +1,4 @@
-import 'package:flare_im/domain/value_objects/media_storage.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/media_storage.dart';
 
 /// 本机媒体：「下载位置」、保存到本机、本地媒体缓存（核心 SDK 的 `media.*`）。
 abstract class IMediaRepository {

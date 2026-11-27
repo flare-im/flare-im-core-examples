@@ -1,8 +1,8 @@
 import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
-import 'package:flare_im/domain/entities/message.dart';
-import 'package:flare_im/domain/repositories/i_message_repository.dart';
-import 'package:flare_im/domain/value_objects/message_content.dart';
-import 'package:flare_im/infrastructure/mappers/sdk_model_mapper.dart';
+import 'package:flare_core_flutter_app/domain/entities/message.dart';
+import 'package:flare_core_flutter_app/domain/repositories/i_message_repository.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/message_content.dart';
+import 'package:flare_core_flutter_app/infrastructure/mappers/sdk_model_mapper.dart';
 
 typedef CreatedSdkMessage = ({Message message, core.Message sdkMessage});
 

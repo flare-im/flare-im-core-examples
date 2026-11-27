@@ -1,11 +1,11 @@
-import 'package:flare_im/domain/entities/message.dart';
-import 'package:flare_im/domain/value_objects/conversation_type.dart';
-import 'package:flare_im/domain/value_objects/media_storage.dart';
-import 'package:flare_im/domain/value_objects/message_content.dart';
-import 'package:flare_im/infrastructure/mappers/sdk_message_content_mapper.dart';
-import 'package:flare_im/interface/widgets/message/message_media_save.dart';
-import 'package:flare_im/shared/i18n/flare_locale.dart';
-import 'package:flare_im/shared/i18n/flare_messages.dart';
+import 'package:flare_core_flutter_app/domain/entities/message.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/conversation_type.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/media_storage.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/message_content.dart';
+import 'package:flare_core_flutter_app/infrastructure/mappers/sdk_message_content_mapper.dart';
+import 'package:flare_core_flutter_app/interface/widgets/message/message_media_save.dart';
+import 'package:flare_core_flutter_app/shared/i18n/flare_locale.dart';
+import 'package:flare_core_flutter_app/shared/i18n/flare_messages.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 // 保存到本机：一条消息交给核心的是什么。优先核心里存的 id（看过的图直接从本地缓存拷出），

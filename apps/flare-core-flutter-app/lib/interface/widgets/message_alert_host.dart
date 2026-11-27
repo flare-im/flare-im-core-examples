@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core
     show NotificationPresentation;
-import 'package:flare_im/application/bus/event_bus.dart';
-import 'package:flare_im/application/providers/active_chat_stack_provider.dart';
-import 'package:flare_im/application/providers/auth_state_provider.dart';
-import 'package:flare_im/application/providers/sdk_provider.dart';
-import 'package:flare_im/domain/entities/user.dart';
-import 'package:flare_im/infrastructure/platform/message_sound.dart';
-import 'package:flare_im/interface/router/app_router.dart';
-import 'package:flare_im/shared/layout/workbench_layout.dart';
+import 'package:flare_core_flutter_app/application/bus/event_bus.dart';
+import 'package:flare_core_flutter_app/application/providers/active_chat_stack_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/auth_state_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/sdk_provider.dart';
+import 'package:flare_core_flutter_app/domain/entities/user.dart';
+import 'package:flare_core_flutter_app/infrastructure/platform/message_sound.dart';
+import 'package:flare_core_flutter_app/interface/router/app_router.dart';
+import 'package:flare_core_flutter_app/shared/layout/workbench_layout.dart';
 import 'package:flare_im_ui/flare_im_ui.dart'
     show
         FlareInAppNotification,

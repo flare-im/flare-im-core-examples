@@ -1,4 +1,4 @@
-import 'package:flare_im/shared/i18n/flare_locale.dart';
+import 'package:flare_core_flutter_app/shared/i18n/flare_locale.dart';
 
 /// 与 Vue `flareMessages` 核心键对齐的文案树（登录 / 会话 / 聊天 / 连接 / 设置）。
 final class FlareMessages {

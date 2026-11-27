@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:flare_im/application/providers/im_outbound_provider.dart';
-import 'package:flare_im/application/providers/locale_provider.dart';
-import 'package:flare_im/application/providers/update_provider.dart';
-import 'package:flare_im/infrastructure/paths/sdk_data_url.dart';
-import 'package:flare_im/interface/screens/login/login_error_text.dart';
-import 'package:flare_im/shared/config/app_config_loader.dart';
-import 'package:flare_im/shared/config/app_defaults_model.dart';
-import 'package:flare_im/shared/session/saved_session_store.dart';
+import 'package:flare_core_flutter_app/application/providers/im_outbound_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/locale_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/update_provider.dart';
+import 'package:flare_core_flutter_app/infrastructure/paths/sdk_data_url.dart';
+import 'package:flare_core_flutter_app/interface/screens/login/login_error_text.dart';
+import 'package:flare_core_flutter_app/shared/config/app_config_loader.dart';
+import 'package:flare_core_flutter_app/shared/config/app_defaults_model.dart';
+import 'package:flare_core_flutter_app/shared/session/saved_session_store.dart';
 import 'package:flare_im_ui/flare_im_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

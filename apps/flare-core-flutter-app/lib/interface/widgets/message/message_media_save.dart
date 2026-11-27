@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:flare_im/application/providers/locale_provider.dart';
-import 'package:flare_im/application/providers/service_providers.dart';
-import 'package:flare_im/domain/entities/message.dart';
-import 'package:flare_im/domain/value_objects/media_storage.dart';
-import 'package:flare_im/infrastructure/platform/download_location_host.dart';
-import 'package:flare_im/shared/i18n/flare_messages.dart';
+import 'package:flare_core_flutter_app/application/providers/locale_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/service_providers.dart';
+import 'package:flare_core_flutter_app/domain/entities/message.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/media_storage.dart';
+import 'package:flare_core_flutter_app/infrastructure/platform/download_location_host.dart';
+import 'package:flare_core_flutter_app/shared/i18n/flare_messages.dart';
 import 'package:flare_im_ui/flare_im_ui.dart' as ui;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

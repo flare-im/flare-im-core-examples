@@ -1,7 +1,7 @@
 import 'package:extended_text_field/extended_text_field.dart';
-import 'package:flare_im/infrastructure/media/composer_pack_assets.dart';
-import 'package:flare_im/infrastructure/media/emoji_pack_i18n.dart';
-import 'package:flare_im/infrastructure/media/pack_asset_resolver.dart';
+import 'package:flare_core_flutter_app/infrastructure/media/composer_pack_assets.dart';
+import 'package:flare_core_flutter_app/infrastructure/media/emoji_pack_i18n.dart';
+import 'package:flare_core_flutter_app/infrastructure/media/pack_asset_resolver.dart';
 import 'package:flutter/material.dart';
 
 /// 与 [plainTextEmojiInlineSpans] / `TextView` 一致：`[pack_key]` → 行内 webp 或括号文案。

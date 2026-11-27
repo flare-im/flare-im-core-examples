@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flare_im/infrastructure/media/network_image_policy.dart';
+import 'package:flare_core_flutter_app/infrastructure/media/network_image_policy.dart';
 import 'package:flare_im_ui/flare_im_ui.dart' as ui;
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';

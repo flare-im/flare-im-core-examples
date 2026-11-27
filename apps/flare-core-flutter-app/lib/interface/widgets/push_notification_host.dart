@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:flare_core_flutter_push/flare_core_flutter_push.dart'
     show PlatformTapRoute;
-import 'package:flare_im/application/providers/auth_state_provider.dart';
-import 'package:flare_im/application/providers/locale_provider.dart';
-import 'package:flare_im/application/providers/push_provider.dart';
-import 'package:flare_im/domain/entities/user.dart';
-import 'package:flare_im/interface/router/app_router.dart';
-import 'package:flare_im/shared/i18n/flare_locale.dart';
-import 'package:flare_im/shared/layout/workbench_layout.dart';
+import 'package:flare_core_flutter_app/application/providers/auth_state_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/locale_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/push_provider.dart';
+import 'package:flare_core_flutter_app/domain/entities/user.dart';
+import 'package:flare_core_flutter_app/interface/router/app_router.dart';
+import 'package:flare_core_flutter_app/shared/i18n/flare_locale.dart';
+import 'package:flare_core_flutter_app/shared/layout/workbench_layout.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';

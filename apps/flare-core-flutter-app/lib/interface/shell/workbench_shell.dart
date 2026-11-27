@@ -1,7 +1,7 @@
-import 'package:flare_im/application/providers/conversation_state_provider.dart';
-import 'package:flare_im/application/providers/workbench_ui_provider.dart';
-import 'package:flare_im/interface/screens/conversation_list/conversation_list_screen.dart';
-import 'package:flare_im/interface/widgets/conversation_details_panel.dart';
+import 'package:flare_core_flutter_app/application/providers/conversation_state_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/workbench_ui_provider.dart';
+import 'package:flare_core_flutter_app/interface/screens/conversation_list/conversation_list_screen.dart';
+import 'package:flare_core_flutter_app/interface/widgets/conversation_details_panel.dart';
 import 'package:flare_im_ui/flare_im_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

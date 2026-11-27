@@ -1,18 +1,18 @@
 import 'dart:async';
 
 import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
-import 'package:flare_im/application/bus/event_bus.dart';
-import 'package:flare_im/application/providers/active_chat_stack_provider.dart';
-import 'package:flare_im/application/providers/auth_state_provider.dart';
-import 'package:flare_im/application/providers/conversation_state_provider.dart';
-import 'package:flare_im/application/providers/im_outbound_provider.dart';
-import 'package:flare_im/application/providers/im_sync_state_provider.dart';
-import 'package:flare_im/application/providers/message_state_provider.dart';
-import 'package:flare_im/application/providers/sdk_provider.dart';
-import 'package:flare_im/application/providers/sdk_runtime_status_provider.dart';
-import 'package:flare_im/domain/entities/conversation.dart';
-import 'package:flare_im/domain/entities/message.dart';
-import 'package:flare_im/infrastructure/mappers/sdk_model_mapper.dart';
+import 'package:flare_core_flutter_app/application/bus/event_bus.dart';
+import 'package:flare_core_flutter_app/application/providers/active_chat_stack_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/auth_state_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/conversation_state_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/im_outbound_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/im_sync_state_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/message_state_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/sdk_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/sdk_runtime_status_provider.dart';
+import 'package:flare_core_flutter_app/domain/entities/conversation.dart';
+import 'package:flare_core_flutter_app/domain/entities/message.dart';
+import 'package:flare_core_flutter_app/infrastructure/mappers/sdk_model_mapper.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

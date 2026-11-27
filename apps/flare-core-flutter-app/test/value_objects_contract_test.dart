@@ -1,4 +1,4 @@
-import 'package:flare_im/domain/value_objects/conversation_type.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/conversation_type.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

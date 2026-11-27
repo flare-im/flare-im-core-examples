@@ -1,12 +1,12 @@
-import 'package:flare_im/application/providers/app_theme_mode_provider.dart';
-import 'package:flare_im/application/providers/locale_provider.dart';
-import 'package:flare_im/infrastructure/platform/app_platform_adapter.dart';
-import 'package:flare_im/interface/router/app_router.dart';
-import 'package:flare_im/interface/sdk_event_scope.dart';
-import 'package:flare_im/interface/theme/flare_im_design.dart';
-import 'package:flare_im/interface/widgets/message_alert_host.dart';
-import 'package:flare_im/interface/widgets/push_notification_host.dart';
-import 'package:flare_im/interface/widgets/update_host.dart';
+import 'package:flare_core_flutter_app/application/providers/app_theme_mode_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/locale_provider.dart';
+import 'package:flare_core_flutter_app/infrastructure/platform/app_platform_adapter.dart';
+import 'package:flare_core_flutter_app/interface/router/app_router.dart';
+import 'package:flare_core_flutter_app/interface/sdk_event_scope.dart';
+import 'package:flare_core_flutter_app/interface/theme/flare_im_design.dart';
+import 'package:flare_core_flutter_app/interface/widgets/message_alert_host.dart';
+import 'package:flare_core_flutter_app/interface/widgets/push_notification_host.dart';
+import 'package:flare_core_flutter_app/interface/widgets/update_host.dart';
 import 'package:flare_im_ui/flare_im_ui.dart'
     show FlarePlatformScope, FlareStringsScope;
 import 'package:flutter/material.dart';

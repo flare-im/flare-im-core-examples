@@ -1,5 +1,5 @@
-import 'package:flare_im/application/providers/service_providers.dart';
-import 'package:flare_im/domain/value_objects/media_storage.dart';
+import 'package:flare_core_flutter_app/application/providers/service_providers.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/media_storage.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// 设置页「下载位置」一行：读不到（SDK 还没就绪）时为 null，那一行不写位置。

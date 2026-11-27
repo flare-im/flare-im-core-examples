@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:flare_im/domain/value_objects/message_content.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/message_content.dart';
 
 /// 「下载位置」：保存到本机的图片、视频、文件写进哪个文件夹（核心 SDK 的
 /// `media.user_download_*`）。默认位置由核心按平台给出：桌面是「下载/flare」，

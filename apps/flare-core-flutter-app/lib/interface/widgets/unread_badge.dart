@@ -1,4 +1,4 @@
-import 'package:flare_im/application/providers/im_sync_state_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/im_sync_state_provider.dart';
 import 'package:flare_im_ui/flare_im_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

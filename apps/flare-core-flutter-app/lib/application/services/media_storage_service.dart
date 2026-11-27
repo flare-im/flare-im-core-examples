@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:io' show File;
 
-import 'package:flare_im/domain/repositories/i_media_repository.dart';
-import 'package:flare_im/domain/value_objects/media_storage.dart';
-import 'package:flare_im/domain/value_objects/message_content.dart';
+import 'package:flare_core_flutter_app/domain/repositories/i_media_repository.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/media_storage.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/message_content.dart';
 
 /// 本机媒体用例：保存消息里的图片 / 视频 / 文件到「下载位置」、读写下载位置、
 /// 量和清本地媒体缓存，以及时间线上的图从哪里画（[resolvePicture]）。

@@ -1,7 +1,7 @@
-import 'package:flare_im/application/selectors/message_list_view_model.dart';
-import 'package:flare_im/domain/entities/message.dart';
-import 'package:flare_im/domain/value_objects/conversation_type.dart';
-import 'package:flare_im/domain/value_objects/message_content.dart';
+import 'package:flare_core_flutter_app/application/selectors/message_list_view_model.dart';
+import 'package:flare_core_flutter_app/domain/entities/message.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/conversation_type.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/message_content.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

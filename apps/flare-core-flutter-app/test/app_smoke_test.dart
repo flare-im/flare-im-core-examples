@@ -1,7 +1,7 @@
 import 'dart:ui';
 
-import 'package:flare_im/app.dart';
-import 'package:flare_im/interface/screens/login/login_screen.dart';
+import 'package:flare_core_flutter_app/app.dart';
+import 'package:flare_core_flutter_app/interface/screens/login/login_screen.dart';
 import 'package:flare_im_ui/flare_im_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -1,5 +1,5 @@
-import 'package:flare_im/application/providers/locale_provider.dart';
-import 'package:flare_im/interface/widgets/composer/sdk_message_build_catalog.dart';
+import 'package:flare_core_flutter_app/application/providers/locale_provider.dart';
+import 'package:flare_core_flutter_app/interface/widgets/composer/sdk_message_build_catalog.dart';
 import 'package:flare_im_ui/flare_im_ui.dart' as kit_sizes show FlareSizes;
 import 'package:flare_im_ui/flare_im_ui.dart' as kit_theme show FlareColors;
 import 'package:flutter/material.dart';

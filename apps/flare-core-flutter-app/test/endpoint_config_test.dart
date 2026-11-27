@@ -1,4 +1,4 @@
-import 'package:flare_im/shared/config/endpoints.dart';
+import 'package:flare_core_flutter_app/shared/config/endpoints.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 

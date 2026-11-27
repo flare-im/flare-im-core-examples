@@ -1,4 +1,4 @@
-import 'package:flare_im/application/providers/sdk_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/sdk_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 

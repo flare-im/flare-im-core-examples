@@ -1,4 +1,4 @@
-package com.example.flare_im
+package com.flare.core.flutter.app
 
 import android.media.RingtoneManager
 import io.flutter.embedding.android.FlutterActivity

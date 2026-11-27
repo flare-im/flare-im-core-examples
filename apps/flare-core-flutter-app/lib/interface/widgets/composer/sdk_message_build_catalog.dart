@@ -1,4 +1,4 @@
-import 'package:flare_im/shared/i18n/flare_messages.dart';
+import 'package:flare_core_flutter_app/shared/i18n/flare_messages.dart';
 
 enum SdkMessageBuildFieldType { text, textarea }
 

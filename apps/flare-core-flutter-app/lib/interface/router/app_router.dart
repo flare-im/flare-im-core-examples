@@ -1,14 +1,14 @@
 import 'package:flare_core_flutter_update/flare_core_flutter_update.dart'
     show FlareUpdateAboutScreen, FlareUpdatePromptHost;
-import 'package:flare_im/application/providers/auth_state_provider.dart';
-import 'package:flare_im/interface/screens/chat/chat_screen.dart';
-import 'package:flare_im/interface/screens/conversation_list/conversation_list_screen.dart';
-import 'package:flare_im/interface/screens/login/login_screen.dart';
-import 'package:flare_im/interface/screens/message_search/message_search_screen.dart';
-import 'package:flare_im/interface/screens/sdk_lab/sdk_lab_screen.dart';
-import 'package:flare_im/interface/screens/settings/settings_screen.dart';
-import 'package:flare_im/interface/shell/workbench_shell.dart';
-import 'package:flare_im/shared/layout/workbench_layout.dart';
+import 'package:flare_core_flutter_app/application/providers/auth_state_provider.dart';
+import 'package:flare_core_flutter_app/interface/screens/chat/chat_screen.dart';
+import 'package:flare_core_flutter_app/interface/screens/conversation_list/conversation_list_screen.dart';
+import 'package:flare_core_flutter_app/interface/screens/login/login_screen.dart';
+import 'package:flare_core_flutter_app/interface/screens/message_search/message_search_screen.dart';
+import 'package:flare_core_flutter_app/interface/screens/sdk_lab/sdk_lab_screen.dart';
+import 'package:flare_core_flutter_app/interface/screens/settings/settings_screen.dart';
+import 'package:flare_core_flutter_app/interface/shell/workbench_shell.dart';
+import 'package:flare_core_flutter_app/shared/layout/workbench_layout.dart';
 import 'package:flare_im_ui/flare_im_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

@@ -1,4 +1,4 @@
-name: flare_im
+name: flare_core_flutter_app
 description: Production-ready Flutter IM application powered by flare_core_flutter_sdk.
 publish_to: none
 version: 1.0.0+1

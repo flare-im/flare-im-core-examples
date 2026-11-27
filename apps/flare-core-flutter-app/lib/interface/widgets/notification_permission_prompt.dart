@@ -1,5 +1,5 @@
-import 'package:flare_im/application/providers/auth_state_provider.dart';
-import 'package:flare_im/application/providers/push_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/auth_state_provider.dart';
+import 'package:flare_core_flutter_app/application/providers/push_provider.dart';
 import 'package:flare_im_ui/flare_im_ui.dart'
     show
         FlarePermissionChoice,

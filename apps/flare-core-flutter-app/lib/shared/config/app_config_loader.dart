@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flare_im/shared/config/app_defaults_model.dart';
+import 'package:flare_core_flutter_app/shared/config/app_defaults_model.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
 /// 加载 [assets/config/app_defaults.json]；失败时返回 [AppDefaults.fallback]。

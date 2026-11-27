@@ -1,5 +1,5 @@
-import 'package:flare_im/domain/value_objects/message_content.dart';
-import 'package:flare_im/shared/i18n/flare_messages.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/message_content.dart';
+import 'package:flare_core_flutter_app/shared/i18n/flare_messages.dart';
 
 /// 与 `flare.common.v1.MessageType`（proto wire）及解码后 [MessageContent.contentType] 对齐的**简短类型名**，
 /// 用于合并转发条目角标、会话摘要等；文案走 [FlareChatCopy]（中英双语）。

@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
-import 'package:flare_im/domain/entities/message.dart';
-import 'package:flare_im/domain/value_objects/conversation_type.dart';
+import 'package:flare_core_flutter_app/domain/entities/message.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/conversation_type.dart';
 
 /// 超过这个人数的群默认只在 @我 时提醒，成员可以打开「接收全部消息通知」。
 const int largeGroupMembers = 1000;

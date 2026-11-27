@@ -1,4 +1,4 @@
-import 'package:flare_im/interface/widgets/composer/composer_models.dart';
+import 'package:flare_core_flutter_app/interface/widgets/composer/composer_models.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// 输入区 → 聊天页 的出站意图（仅 [ChatScreen] 应消费并调用 [messageServiceProvider] / [messageProvider]）。

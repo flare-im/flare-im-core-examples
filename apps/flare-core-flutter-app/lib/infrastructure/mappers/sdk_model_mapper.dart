@@ -1,11 +1,11 @@
 import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
-import 'package:flare_im/domain/entities/conversation.dart';
-import 'package:flare_im/domain/entities/message.dart';
-import 'package:flare_im/domain/entities/user.dart';
-import 'package:flare_im/domain/value_objects/conversation_type.dart';
-import 'package:flare_im/domain/value_objects/message_content.dart';
-import 'package:flare_im/infrastructure/mappers/sdk_message_content_mapper.dart';
-import 'package:flare_im/infrastructure/mappers/storage_preview_format.dart';
+import 'package:flare_core_flutter_app/domain/entities/conversation.dart';
+import 'package:flare_core_flutter_app/domain/entities/message.dart';
+import 'package:flare_core_flutter_app/domain/entities/user.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/conversation_type.dart';
+import 'package:flare_core_flutter_app/domain/value_objects/message_content.dart';
+import 'package:flare_core_flutter_app/infrastructure/mappers/sdk_message_content_mapper.dart';
+import 'package:flare_core_flutter_app/infrastructure/mappers/storage_preview_format.dart';
 
 /// 示例 App 的 SDK/domain 模型边界。
 class SdkModelMapper {

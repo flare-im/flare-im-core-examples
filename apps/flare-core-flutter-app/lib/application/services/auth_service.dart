@@ -1,5 +1,5 @@
-import 'package:flare_im/domain/entities/user.dart';
-import 'package:flare_im/domain/repositories/i_auth_repository.dart';
+import 'package:flare_core_flutter_app/domain/entities/user.dart';
+import 'package:flare_core_flutter_app/domain/repositories/i_auth_repository.dart';
 
 class AuthService {
   final IAuthRepository _repo;

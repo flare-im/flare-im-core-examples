@@ -1,6 +1,6 @@
-import 'package:flare_im/interface/widgets/message/message_long_press_menu.dart';
-import 'package:flare_im/shared/i18n/flare_locale.dart';
-import 'package:flare_im/shared/i18n/flare_messages.dart';
+import 'package:flare_core_flutter_app/interface/widgets/message/message_long_press_menu.dart';
+import 'package:flare_core_flutter_app/shared/i18n/flare_locale.dart';
+import 'package:flare_core_flutter_app/shared/i18n/flare_messages.dart';
 import 'package:flare_im_ui/flare_im_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

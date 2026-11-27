@@ -1,6 +1,6 @@
-import 'package:flare_im/interface/screens/login/login_error_text.dart';
-import 'package:flare_im/shared/i18n/flare_locale.dart';
-import 'package:flare_im/shared/i18n/flare_messages.dart';
+import 'package:flare_core_flutter_app/interface/screens/login/login_error_text.dart';
+import 'package:flare_core_flutter_app/shared/i18n/flare_locale.dart';
+import 'package:flare_core_flutter_app/shared/i18n/flare_messages.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
