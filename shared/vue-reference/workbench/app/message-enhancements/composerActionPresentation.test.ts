@@ -16,8 +16,8 @@ describe("composer action presentation", () => {
     expect(intents).toContain("create_file");
     expect(intents).toContain("create_video");
     expect(intents).toContain("create_rich_doc");
-    expect(intents).toContain("create_vote");
-    expect(intents).toContain("create_announcement");
+    expect(intents).not.toContain("create_vote");
+    expect(intents).not.toContain("create_announcement");
     expect(intents.filter((intent) => intent === "voice")).toHaveLength(1);
     expect(intents).not.toContain("create_audio");
   });

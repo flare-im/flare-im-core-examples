@@ -1,7 +1,12 @@
-import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
+import 'package:flare_core_flutter_app/application/bridge/sdk_listener.dart';
+import 'package:flare_core_flutter_app/application/bus/event_bus.dart';
+import 'package:flare_core_flutter_app/application/providers/sdk_provider.dart';
 import 'package:flare_core_flutter_app/infrastructure/sdk/flare_core_sdk_wrapper.dart';
 import 'package:flare_core_flutter_app/interface/widgets/connection_notice_host.dart';
+import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flare_im_ui/flare_im_ui.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -36,6 +41,33 @@ void main() {
         phase.name,
       );
     }
+  });
+
+  testWidgets('message retention expiry reaches the conversation bridge', (
+    tester,
+  ) async {
+    final events = _RecordingEvents();
+    final sdk = SdkWrapper(client: _FakeClient(events));
+    final updates = <ConversationUpdateEvent>[];
+    final subscription = imEventBus.on<ConversationUpdateEvent>().listen(
+      updates.add,
+    );
+    addTearDown(subscription.cancel);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [sdkWrapperProvider.overrideWithValue(sdk)],
+        child: const SdkImEventEmitter(child: SizedBox.shrink()),
+      ),
+    );
+    events.listeners.single.onMessageRetentionExpired(
+      const core.MessageMutationEvent(
+        name: core.MessageEventName.retentionExpired,
+        conversationId: 'c1',
+      ),
+    );
+    await tester.pump();
+    expect(updates.single.conversationId, 'c1');
   });
 
   test(

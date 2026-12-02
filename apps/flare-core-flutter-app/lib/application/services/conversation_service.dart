@@ -20,10 +20,10 @@ class ConversationService {
     ConversationType type,
   ) => _repo.getConversationOne(sourceId, type);
 
-  Future<Conversation?> getGroupConversationByUserIds(
+  Future<Conversation?> getOrCreateGroupConversationByUserIds(
     List<String> userIds, {
     String? displayName,
-  }) => _repo.getGroupConversationByUserIds(userIds, displayName: displayName);
+  }) => _repo.getOrCreateGroupConversationByUserIds(userIds, displayName: displayName);
 
   Future<List<Conversation>> getMultipleConversations(
     List<String> conversationIds,

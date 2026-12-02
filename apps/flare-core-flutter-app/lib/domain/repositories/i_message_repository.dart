@@ -1,5 +1,5 @@
-import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flare_core_flutter_app/domain/entities/message.dart';
+import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 
 typedef MessageSendEventCallback = void Function(Map<String, dynamic> payload);
 

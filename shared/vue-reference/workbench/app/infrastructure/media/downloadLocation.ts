@@ -30,11 +30,11 @@ type WebMediaExtras = {
 };
 
 export async function loadDownloadLocation(media: MediaApi): Promise<DownloadLocation> {
-  const raw = (await media.getUserDownloadDirectory()) as Record<string, unknown>;
+  const raw = await media.getUserDownloadDirectory();
   const managedByBrowser = raw.managedByBrowser === true;
   return {
-    directory: String(raw.directory ?? ""),
-    isCustom: raw.isCustom === true,
+    directory: raw.directory,
+    isCustom: raw.isCustom,
     canPick: hostPicker !== undefined || raw.supportsPicker === true,
     managedByBrowser,
   };
@@ -64,8 +64,6 @@ export async function resetDownloadLocation(media: MediaApi): Promise<void> {
 }
 
 /** 本地媒体缓存占用（字节）：原生是核心的缓存目录，web 是 Cache Storage。 */
-export async function mediaCacheBytes(media: MediaApi): Promise<number | null> {
-  const stats = (await media.getMediaCacheStats()) as Record<string, unknown>;
-  const total = stats.total_bytes ?? stats.totalBytes;
-  return typeof total === "number" ? total : null;
+export async function mediaCacheBytes(media: MediaApi): Promise<number> {
+  return (await media.getMediaCacheStats()).totalBytes;
 }

@@ -1,4 +1,3 @@
-import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flare_core_flutter_app/application/bus/event_bus.dart';
 import 'package:flare_core_flutter_app/application/providers/auth_state_provider.dart';
 import 'package:flare_core_flutter_app/application/providers/sdk_provider.dart';
@@ -6,6 +5,7 @@ import 'package:flare_core_flutter_app/domain/entities/conversation.dart';
 import 'package:flare_core_flutter_app/domain/entities/message.dart';
 import 'package:flare_core_flutter_app/infrastructure/mappers/sdk_model_mapper.dart';
 import 'package:flare_core_flutter_app/infrastructure/sdk/flare_core_sdk_wrapper.dart';
+import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -203,7 +203,7 @@ final class _AppSdkEventListener extends core.FlareImEventListener {
   }
 
   @override
-  void onMessageBurned(core.MessageMutationEvent event) {
+  void onMessageRetentionExpired(core.MessageMutationEvent event) {
     _fireConversationId(event.conversationId);
   }
 

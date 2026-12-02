@@ -84,6 +84,7 @@ String messageTypeShortLabelFromContentType(
     case 'location':
       return i18n.typeLocation;
     case 'card':
+    case 'app_card':
       return i18n.typeCard;
     case 'sticker':
       return i18n.typeSticker;
@@ -93,21 +94,11 @@ String messageTypeShortLabelFromContentType(
       return i18n.typeLink;
     case 'forward':
       return i18n.typeForward;
-    case 'mini_program':
-      return i18n.typeMiniProgram;
     case 'quote':
       return i18n.typeQuote;
     case 'rich_text':
     case 'rich_doc':
       return i18n.typeRichText;
-    case 'vote':
-      return i18n.typeVote;
-    case 'task':
-      return i18n.typeTask;
-    case 'schedule':
-      return i18n.typeSchedule;
-    case 'announcement':
-      return i18n.typeAnnouncement;
     case 'notification':
       return i18n.typeNotification;
     case 'image_group':

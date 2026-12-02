@@ -309,34 +309,6 @@ class SdkMessageBubbleAdapter extends ConsumerWidget {
           imageUrl: thumbnailUrl,
         ),
       NotificationContent() => ui.FlareNotificationContent(content.previewText),
-      final VoteContent c => ui.FlarePollContent(
-        id: c.voteId ?? '',
-        title: c.headline ?? content.previewText,
-        options: c.options,
-      ),
-      final TaskContent c => ui.FlareTaskContent(
-        id: c.taskId ?? '',
-        title: c.title ?? content.previewText,
-        detail: c.detail ?? '',
-        done: c.metadata['done'] == 'true',
-      ),
-      final ScheduleContent c => ui.FlareCalendarContent(
-        id: c.scheduleId ?? '',
-        title: c.title ?? content.previewText,
-        timeRange: c.timeRange ?? '',
-      ),
-      final MiniProgramContent c => ui.FlareMiniAppContent(
-        appId: c.appId,
-        title: c.title ?? c.appId,
-        pagePath: c.pagePath ?? '',
-        thumbnailUrl: c.thumbnailUrl,
-        description: c.description,
-      ),
-      final AnnouncementContent c => ui.FlareAnnouncementContent(
-        id: c.announcementId ?? '',
-        title: c.headline ?? content.previewText,
-        body: c.body ?? '',
-      ),
       _ => ui.FlareGenericContent(
         contentType: content.contentType,
         label: content.previewText,

@@ -6,6 +6,11 @@ test.skip(process.env.FLARE_REAL_SERVICE !== "1", "Requires the explicitly selec
 async function login(browser: Browser, id: string) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
   const page = await context.newPage();
+  page.setDefaultTimeout(10_000);
+  const notificationPrompt = page.getByRole("dialog", { name: /及时收到新消息|new messages/i });
+  await page.addLocatorHandler(notificationPrompt, async (prompt) => {
+    await prompt.getByRole("button", { name: /以后再说|Later/i }).click();
+  }, { times: 1 });
   await page.goto("/#/login");
   await page.getByPlaceholder(/请输入用户 ID|Enter user ID/i).fill(id);
   await page.getByRole("button", { name: /立即登录|Log in|Sign in/i }).click();
@@ -13,11 +18,32 @@ async function login(browser: Browser, id: string) {
   return { context, page };
 }
 
+async function openConversation(page: Page, peerId: string) {
+  await page.getByRole("button", { name: /新建会话|New conversation/i }).first().click();
+  const dialog = page.getByRole("dialog", { name: /^(打开会话|Open conversation)$/i });
+  await dialog.getByRole("textbox").first().fill(peerId);
+  await dialog.getByRole("button", { name: /^(打开会话|Open conversation)$/i }).click();
+  await expect(page).toHaveURL(/#\/chat/, { timeout: 60_000 });
+}
+
 async function send(page: Page, text: string) {
   await page.locator(".composer-input textarea").fill(text);
   await page.getByRole("button", { name: /^(发送|Send)$/ }).click();
   await expect(page.locator(".composer-input textarea")).toHaveValue("");
   await expect(page.locator(".message-row--self").filter({ hasText: text }).locator(".message-status--sent, .message-status--delivered, .message-status--read")).toBeVisible({ timeout: 45_000 });
+}
+
+async function observeErrorToasts(page: Page) {
+  return page.evaluateHandle(() => {
+    const errors = new Set<string>();
+    const observer = new MutationObserver(() => {
+      for (const toast of document.querySelectorAll(".reference-toast-host .flare-toast--error")) {
+        errors.add(toast.textContent?.trim() ?? "");
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    return { errors, observer };
+  });
 }
 
 async function expectStableLayout(page: Page, testInfo: TestInfo, state: string) {
@@ -46,13 +72,11 @@ test("real SDK conversation uses the shared composer across desktop and H5", asy
   const stamp = Date.now();
   const alice = await login(browser, `pw-pixel-a-${stamp}`);
   const bob = await login(browser, `pw-pixel-b-${stamp}`);
+  const aliceErrors = await observeErrorToasts(alice.page);
+  const bobErrors = await observeErrorToasts(bob.page);
   try {
     const page = alice.page;
-    await page.getByRole("button", { name: /新建会话|New conversation/i }).first().click();
-    const dialog = page.getByRole("dialog").last();
-    await dialog.getByRole("textbox").first().fill(`pw-pixel-b-${stamp}`);
-    await dialog.getByRole("button", { name: /^(打开|Open)$/ }).click();
-    await expect(page).toHaveURL(/#\/chat/, { timeout: 60_000 });
+    await openConversation(page, `pw-pixel-b-${stamp}`);
 
     const outgoing = `Surface verification ${stamp}`;
     const incoming = `Received and reviewed ${stamp}`;
@@ -63,6 +87,8 @@ test("real SDK conversation uses the shared composer across desktop and H5", asy
     await send(bob.page, incoming);
     await expect(page.getByText(incoming).last()).toBeVisible({ timeout: 45_000 });
     await expect(page.locator('.message-row--self .message-status--read').first()).toBeVisible();
+    expect(await aliceErrors.evaluate(({ errors }) => [...errors])).toEqual([]);
+    expect(await bobErrors.evaluate(({ errors }) => [...errors])).toEqual([]);
 
     for (const width of [1920, 1440, 1024, 768, 390]) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
@@ -124,8 +150,13 @@ test("real SDK conversation uses the shared composer across desktop and H5", asy
     await page.getByRole("button", { name: /^富文本$|^Rich text$/i }).click();
     const heading = page.locator(".composer-heading-select");
     await expect(heading).toBeVisible();
-    await expect(heading.locator('option')).toHaveText(['P', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6']);
-    await heading.selectOption("2");
+    await heading.click();
+    const styles = page.getByRole("menu", { name: "文本样式" });
+    await expect(styles.getByRole("menuitemcheckbox")).toHaveText([
+      "正文", "标题 1", "标题 2", "标题 3", "标题 4", "标题 5", "标题 6",
+    ]);
+    await styles.getByRole("menuitemcheckbox", { name: "标题 2" }).click();
+    await expect(heading).toHaveText("H2");
     await page.screenshot({ path: testInfo.outputPath("web-app-rich-text.png") });
     await page.getByRole("button", { name: /^富文本$|^Rich text$/i }).click();
 
@@ -173,6 +204,39 @@ test("real SDK conversation uses the shared composer across desktop and H5", asy
     await page.setViewportSize({ width: 1030, height: 964 });
     await expectStableLayout(page, testInfo, "header-breakpoint");
     await page.screenshot({ path: testInfo.outputPath("web-app-header-breakpoint.png") });
+    expect(await aliceErrors.evaluate(({ errors }) => [...errors])).toEqual([]);
+    expect(await bobErrors.evaluate(({ errors }) => [...errors])).toEqual([]);
+  } finally {
+    await aliceErrors.evaluate(({ observer }) => observer.disconnect());
+    await bobErrors.evaluate(({ observer }) => observer.disconnect());
+    await alice.context.close();
+    await bob.context.close();
+  }
+});
+
+test("real gateway rejection keeps an explicit send failure and retry state", async ({ browser }, testInfo) => {
+  // Enable with an isolated PreSend policy that rejects the sender prefix below
+  // with status code CORE_EXAMPLES_TEST_REJECTION.
+  test.skip(process.env.FLARE_REAL_SERVICE_SEND_REJECT !== "1", "Requires the isolated PreSend rejection policy");
+  const stamp = Date.now();
+  const senderId = `pw-send-rejected-a-${stamp}`;
+  const peerId = `pw-send-rejected-b-${stamp}`;
+  const alice = await login(browser, senderId);
+  const bob = await login(browser, peerId);
+  try {
+    await openConversation(alice.page, peerId);
+    await openConversation(bob.page, senderId);
+    const text = `Rejected message ${stamp}`;
+    const input = alice.page.locator(".composer-input textarea");
+    await input.fill(text);
+    await alice.page.getByRole("button", { name: /^(发送|Send)$/ }).click();
+    const toast = alice.page.locator(".reference-toast-host .flare-toast--error");
+    await expect(toast).toHaveText("CORE_EXAMPLES_TEST_REJECTION", { timeout: 45_000 });
+    await expect(alice.page.locator(".message-row--self").filter({ hasText: text })
+      .getByRole("button", { name: /发送失败，重试|Failed to send\. Retry/ })).toBeVisible();
+    await expect(input).toHaveValue(text);
+    await expect(bob.page.getByText(text, { exact: true })).toHaveCount(0);
+    await alice.page.screenshot({ path: testInfo.outputPath("gateway-send-rejected.png") });
   } finally {
     await alice.context.close();
     await bob.context.close();

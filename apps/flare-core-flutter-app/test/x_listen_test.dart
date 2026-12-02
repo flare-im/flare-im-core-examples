@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flare_core_flutter_app/infrastructure/paths/sdk_data_url.dart';
 import 'package:flare_core_flutter_app/infrastructure/sdk/flare_core_sdk_wrapper.dart';
 import 'package:flare_core_flutter_app/shared/config/app_defaults_model.dart';
+import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/dev_endpoints.dart';
@@ -62,7 +62,7 @@ void main() {
 
     await sdk.syncConversationSummaries().timeout(const Duration(seconds: 40));
     final conv = await sdk
-        .getGroupConversationByUserIds(peers, displayName: 'rt-control')
+        .getOrCreateGroupConversationByUserIds(peers, displayName: 'rt-control')
         .timeout(const Duration(seconds: 40));
     final cid = conv.conversationId;
     await sdk.openConversationTimeline(conversationId: cid, messageLimit: 20)

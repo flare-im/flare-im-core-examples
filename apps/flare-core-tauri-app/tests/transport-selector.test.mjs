@@ -55,11 +55,11 @@ test("tauri consumes the latest public Vue UI package", () => {
 test("tauri native SDK enables the QUIC cargo feature chain", () => {
   const tauriCargo = readFromApp("src-tauri/Cargo.toml");
   const tauriBindingCargo = readFromMonorepo("flare-im-core-engine/bindings/tauri/Cargo.toml");
-  const sdkCargo = readFromMonorepo("flare-im-core-engine/Cargo.toml");
+  const engineCargo = readFromMonorepo("flare-im-core-engine/Cargo.toml");
 
-  assert.match(tauriCargo, /flare-im-core-sdk-tauri\s*=\s*\{[^}]*features\s*=\s*\[[^\]]*"quic"/s);
-  assert.match(tauriBindingCargo, /quic\s*=\s*\[[^\]]*"flare-im-core-sdk\/quic"/s);
-  assert.match(sdkCargo, /quic\s*=\s*\[[^\]]*"flare-im-transport\/quic"/s);
+  assert.match(tauriCargo, /flare-im-core-engine-tauri\s*=\s*\{[^}]*features\s*=\s*\[[^\]]*"quic"/s);
+  assert.match(tauriBindingCargo, /quic\s*=\s*\[[^\]]*"flare-im-core-engine\/quic"/s);
+  assert.match(engineCargo, /quic\s*=\s*\[[^\]]*"flare-im-transport\/quic"/s);
 });
 
 test("tauri shows the engine's notifications, banner and badge", () => {

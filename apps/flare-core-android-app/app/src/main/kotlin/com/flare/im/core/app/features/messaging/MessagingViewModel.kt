@@ -300,12 +300,10 @@ class MessagingViewModel(
         if (fileId != null && sdk != null) {
             // 优先经 SDK 托管磁盘缓存拿本地路径（去重 + LRU + 离线，不重复下载）。
             val cached = runCatching { sdk.media.cacheRemoteMedia(mapOf("fileId" to fileId, "expiresIn" to 3600)) }.getOrNull()
-            (cached?.get("localPath") as? String)?.trim()?.takeIf { it.isNotEmpty() }?.let { return it }
+            cached?.localPath?.trim()?.takeIf { it.isNotEmpty() }?.let { return it }
             // 退而求其次：签名 URL（不落缓存）。
             val resolved = runCatching { sdk.media.resolveMediaAccess(mapOf("fileId" to fileId, "expiresIn" to 3600)) }.getOrNull()
-            if (resolved != null) {
-                for (k in urlKeys) (resolved[k] as? String)?.trim()?.takeIf { it.isNotEmpty() }?.let { return it }
-            }
+            pictureAccessFrom(resolved).url?.let { return it }
         }
         return direct
     }
@@ -443,9 +441,9 @@ class MessagingViewModel(
     fun openPeerConversation() = scope.launch {
         val peer = startConversationDraft.value.peerUserId.trim()
         if (peer.isEmpty()) return@launch
-        environment.run("conversation.get_one") {
+        environment.run("conversation.get_or_create") {
             val sdk = client ?: error("Login before starting chat")
-            val conv = sdk.conversations.getOneConversation(mapOf("sourceId" to peer, "conversationType" to "single"))
+            val conv = sdk.conversations.getOrCreateConversation(mapOf("sourceId" to peer, "conversationType" to "single"))
             openConversationInternal(conv.conversationId)
             syncConversationList("open_peer")
         }
@@ -454,9 +452,9 @@ class MessagingViewModel(
     fun openGroupConversation() = scope.launch {
         val ids = startConversationDraft.value.groupUserIds.split(",").map { it.trim() }.filter { it.isNotEmpty() }
         if (ids.isEmpty()) return@launch
-        environment.run("conversation.get_group_by_user_ids") {
+        environment.run("conversation.get_or_create_group_by_user_ids") {
             val sdk = client ?: error("Login before starting group chat")
-            val conv = sdk.conversations.getGroupConversationByUserIds(mapOf("userIds" to ids))
+            val conv = sdk.conversations.getOrCreateGroupConversationByUserIds(mapOf("userIds" to ids))
             openConversationInternal(conv.conversationId)
             syncConversationList("open_group")
         }

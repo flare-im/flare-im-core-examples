@@ -72,7 +72,7 @@ export ANDROID_HOME=/Users/hg/Library/Android/sdk
 - [x] 门禁：compileDebugKotlin **SUCCESSFUL**。Phase 1 完成（8 文件全编译）。
 
 ### Phase 2 — Messaging 特性（核心 IM 界面）
-- 注：动作 op 名已大量出现在 VM（recall/edit/deleteSelf/deleteEveryone/react/unreact/pin/unpin/mark/unmark/setTyping/setConversationPinned/Muted/Archived/markConversationUnread/clearLocalChatHistory/deleteConversation/getOneConversation/getGroupConversationByUserIds/updateConversationDraft）→ parity 计数已推进。
+- 注：动作 op 名已大量出现在 VM（recall/edit/deleteSelf/deleteEveryone/react/unreact/pin/unpin/mark/unmark/setTyping/setConversationPinned/Muted/Archived/markConversationUnread/clearLocalChatHistory/deleteConversation/getOrCreateConversation/getOrCreateGroupConversationByUserIds/updateConversationDraft）→ parity 计数已推进。
 - [ ] ConversationList 屏（Compose）：header(eyebrow+title+live subtitle+presence dot)、filter tabs、会话卡片、空状态、context menu(pin/mute/archive/unread/clear)、起会话 sheet、more sheet。
 - [ ] Chat 屏：时间线 LazyColumn(虚拟化+稳定key)、加载更早、连接状态条、消息行（incoming/outgoing 气泡 + 媒体 + 富卡片 + 反应 pill + 投递状态 + 长按动作菜单 + quick actions）、chat 搜索 sheet。
 - [ ] Composer：文本/富文本输入、工具栏(emoji/语音/图片/富文本/更多)、扩展面板(11 种 builder 表单)、录音、贴纸/表情面板。

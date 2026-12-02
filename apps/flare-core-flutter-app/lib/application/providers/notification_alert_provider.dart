@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flare_core_flutter_app/application/providers/sdk_provider.dart';
 import 'package:flare_core_flutter_app/infrastructure/sdk/flare_core_sdk_wrapper.dart';
+import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flare_im_ui/flare_im_ui.dart'
     show
         FlareMultiDeviceAlert,
@@ -37,6 +37,7 @@ final notificationAlertSettingsProvider =
       final notifier = NotificationAlertSettingsNotifier(
         ref.watch(sdkWrapperProvider),
       );
+      notifier.subscribe();
       unawaited(notifier.refresh());
       return notifier;
     });
@@ -51,6 +52,17 @@ class NotificationAlertSettingsNotifier
   /// 核心存着的设置。它的版本随写入带回去：别的设备同时改过时整次写入被拒。
   core.UserNotificationSettings? _stored;
   bool _saving = false;
+  core.EventSubscription? _updates;
+
+  void subscribe() {
+    _updates = _sdk.onNotificationSettingsUpdated(() => unawaited(refresh()));
+  }
+
+  @override
+  void dispose() {
+    _updates?.unsubscribe();
+    super.dispose();
+  }
 
   /// 读一次（设置页出现时）；正在写的时候不读，写完自会带回存好的值。
   Future<void> refresh() async {
@@ -100,8 +112,9 @@ class NotificationAlertSettingsNotifier
     }
   }
 
-  void _adopt(core.UserNotificationSettings settings) {
-    if (!mounted) return;
+  void _adopt(core.UserNotificationSettings? settings) {
+    if (!mounted || settings == null) return;
+    if ((_stored?.settingsVersion ?? 0) > settings.settingsVersion) return;
     _stored = settings;
     state = NotificationAlertSettingsState(
       preferences: alertPreferencesOf(settings, state.preferences.quietHours),

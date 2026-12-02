@@ -1,11 +1,11 @@
 import 'dart:async' show unawaited;
 
-import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
-import 'package:flare_core_flutter_update/flare_core_flutter_update.dart'
-    show FlareUpdateScope;
 import 'package:flare_core_flutter_app/application/providers/auth_state_provider.dart';
 import 'package:flare_core_flutter_app/application/providers/im_outbound_provider.dart';
 import 'package:flare_core_flutter_app/application/providers/sdk_provider.dart';
+import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
+import 'package:flare_core_flutter_update/flare_core_flutter_update.dart'
+    show FlareUpdateScope;
 import 'package:flare_im_ui/flare_im_ui.dart'
     show
         FlareConnectionNotice,

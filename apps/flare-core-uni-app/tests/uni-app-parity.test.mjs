@@ -75,6 +75,12 @@ test("uni-app declares the Flutter workbench SDK capability surface it exercises
 test("shared Vue workbench consumed by uni-app exercises the same core SDK families as Flutter", () => {
   const workbench = "shared/vue-reference/workbench";
   const clientSource = readClientSdk(`${workbench}/composables/useFlareCoreClient.ts`);
+  const modules = ["coreMessageGateway", "coreWorkbenchSession", "coreWorkbenchViews", "coreWorkbenchActions", "coreWorkbenchQueries", "coreWorkbenchRealtime"];
+  const clientModules = modules.map((name) => {
+    assert.ok(clientSource.includes(`from "./${name}"`), `${name} is not wired into the workbench`);
+    return readClientSdk(`${workbench}/composables/${name}.ts`);
+  });
+  const clientOperations = [clientSource, ...clientModules].join("\n");
   // The uni-app consumes these workbench views from the shared Vue reference
   // workbench; assert it exercises the same core SDK families as Flutter.
   const sdkLabSource = readClientSdk(`${workbench}/app/components/FlareSdkLabPanel.vue`);
@@ -86,7 +92,7 @@ test("shared Vue workbench consumed by uni-app exercises the same core SDK famil
     "client.logout",
     "client.conversations.bootstrapHomeTimeline",
     "client.views.openTimeline",
-    "client.conversations.getOneConversation",
+    "client.conversations.getOrCreateConversation",
     "client.messages.sendMessage",
     "client.messages.dispatchMessage",
     "client.messageBuilder.buildText",
@@ -99,7 +105,7 @@ test("shared Vue workbench consumed by uni-app exercises the same core SDK famil
     "client.events.subscribeEvents",
     "client.presence.subscribeUserPresence",
   ]) {
-    assert.match(clientSource, new RegExp(sdkCall.replace(/[.]/g, "\\.")));
+    assert.match(clientOperations, new RegExp(sdkCall.replace(/[.]/g, "\\.")));
   }
 
   assert.match(sdkLabSource, /sdk\.runCapabilityOperation/);

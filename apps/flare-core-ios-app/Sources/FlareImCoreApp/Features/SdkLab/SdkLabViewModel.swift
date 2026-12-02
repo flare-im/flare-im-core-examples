@@ -53,7 +53,7 @@ final class SdkLabViewModel: ObservableObject {
             CoverageRow(family: "Messages", api: "messageBuilder.buildText, sendMessage, listMessages, setTyping", status: "Real", entryPoint: "Chat composer and timeline"),
             CoverageRow(family: "Messages", api: "recall, edit, delete, reactions, pin, mark, raw fetch", status: "Real/Lab", entryPoint: "Message menu and Lab"),
             CoverageRow(family: "Message Builder", api: "listSupportedBuildOperations and all typed build operations", status: "Lab", entryPoint: "Builder catalog and quick probes"),
-            CoverageRow(family: "Search", api: "searchMessages, searchMessagesByQuery, searchMessagesInConversation", status: "Real", entryPoint: "Search screen"),
+            CoverageRow(family: "Search", api: "searchMessagesByQuery", status: "Real", entryPoint: "Search screen"),
             CoverageRow(family: "Media", api: "upload, delete, URL, cache, downloads", status: "Lab", entryPoint: "Media Center"),
             CoverageRow(family: "Capabilities/Calls", api: "list, dispatch, grant, revoke", status: "Lab/Unavailable", entryPoint: "Capability Center"),
             CoverageRow(family: "Events", api: "subscribeEvents, typed listeners, unsubscribe, unsubscribeAll", status: "Real/Lab", entryPoint: "Event console"),
@@ -96,10 +96,10 @@ final class SdkLabViewModel: ObservableObject {
             let connected = try await client.isConnected()
             try await session.refreshConnectionStatus()
             diagnostics = [
-                "sdkVersion": stringField(version, "version"),
-                "ffiContract": stringField(contract, "version"),
-                "dataRoot": FlareFormatters.jsonPreview(root),
-                "currentUser": FlareFormatters.jsonPreview(current),
+                "sdkVersion": version.version,
+                "ffiContract": contract.version,
+                "dataRoot": root.dataRoot,
+                "currentUser": current.userId,
                 "sessionActive": String(active),
                 "isConnected": String(connected),
                 "connectionPhase": session.connectionStatus?.phase.rawValue ?? ConnectionPhase.idle.rawValue
@@ -169,7 +169,7 @@ final class SdkLabViewModel: ObservableObject {
             case "presence.current":
                 let uid = currentUserId ?? environment.loginDraft.userId
                 let raw = try await client.presence.getUserPresence(["userId": AnySendable(uid)])
-                presence[uid] = boolField(raw, "isOnline") ?? boolField(raw, "is_online") ?? false
+                presence[uid] = raw.isOnline
                 appendLab(operation, status: "ok", detail: FlareFormatters.jsonPreview(raw))
             case "presence.batch_subscribe":
                 let ids = [currentUserId ?? environment.loginDraft.userId].filter { !$0.isEmpty }

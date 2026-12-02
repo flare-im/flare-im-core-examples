@@ -5,7 +5,7 @@ body {
 
 body {
   color: var(--im-text-primary);
-  font-family: var(--im-font-family);
+  font-family: var(--flare-component-font-family);
   -webkit-font-smoothing: antialiased;
   text-rendering: geometricPrecision;
 }

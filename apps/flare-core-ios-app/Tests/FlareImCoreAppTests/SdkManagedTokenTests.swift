@@ -1,4 +1,5 @@
 import XCTest
+import FlareCoreAppleSDK
 @testable import FlareImCoreApp
 
 /// 客户端不再本地签发接入 token（那等于把签名密钥打进 App）。
@@ -10,7 +11,8 @@ final class SdkManagedTokenTests: XCTestCase {
         draft.userId = "hugo"
         for access in [try AppEndpoints.resolve(lookup: { _ in nil }, allowDevelopment: true),
                        AppEndpoints(endpoints: ["baseUrl": "https://example.test", "websocketUrl": "wss://example.test/ws"])] {
-            let config = AppSession.sessionInitConfig(draft: draft, dataURL: URL(fileURLWithPath: "/tmp/x"), access: access)
+            let request = AppSession.sessionInitConfig(draft: draft, dataURL: URL(fileURLWithPath: "/tmp/x"), access: access)
+            let config = try XCTUnwrap(request["sdkConfig"]?.value as? [String: AnySendable])
             let auth = try XCTUnwrap(config["auth"]?.value as? [String: Any], "every build asks for SDK-managed tokens")
             XCTAssertTrue(auth.isEmpty, "no endpoint of its own: the SDK issues on the access point's Core API")
         }

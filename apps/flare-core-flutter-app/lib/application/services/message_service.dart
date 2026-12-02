@@ -1,8 +1,8 @@
-import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flare_core_flutter_app/domain/entities/message.dart';
 import 'package:flare_core_flutter_app/domain/repositories/i_message_repository.dart';
 import 'package:flare_core_flutter_app/domain/value_objects/message_content.dart';
 import 'package:flare_core_flutter_app/infrastructure/mappers/sdk_model_mapper.dart';
+import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 
 typedef CreatedSdkMessage = ({Message message, core.Message sdkMessage});
 
@@ -341,42 +341,6 @@ class MessageService {
       if (subtitle != null && subtitle.trim().isNotEmpty)
         'subtitle': subtitle.trim(),
       if (avatar != null && avatar.trim().isNotEmpty) 'avatar': avatar.trim(),
-    });
-  }
-
-  Future<CreatedSdkMessage> createTaskForSend({
-    required String conversationId,
-    required String taskId,
-    required String title,
-    String? status,
-    List<String>? participantUserIds,
-  }) {
-    return _createByBuildOp('create_task', {
-      'conversationId': conversationId,
-      'taskId': taskId,
-      'title': title,
-      if (status != null && status.trim().isNotEmpty) 'status': status.trim(),
-      if (participantUserIds != null && participantUserIds.isNotEmpty)
-        'participantUserIds': participantUserIds,
-    });
-  }
-
-  Future<CreatedSdkMessage> createScheduleForSend({
-    required String conversationId,
-    required String scheduleId,
-    required String title,
-    required int startTimeMs,
-    required int endTimeMs,
-    List<String>? participantUserIds,
-  }) {
-    return _createByBuildOp('create_schedule', {
-      'conversationId': conversationId,
-      'scheduleId': scheduleId,
-      'title': title,
-      'startTimeMs': startTimeMs,
-      'endTimeMs': endTimeMs,
-      if (participantUserIds != null && participantUserIds.isNotEmpty)
-        'participantUserIds': participantUserIds,
     });
   }
 

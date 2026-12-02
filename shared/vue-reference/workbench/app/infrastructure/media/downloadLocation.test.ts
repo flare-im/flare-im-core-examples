@@ -14,7 +14,7 @@ function nativeMedia(overrides: Partial<Record<string, unknown>> = {}) {
   return {
     getUserDownloadDirectory: vi.fn(async () => ({ directory: "/Users/me/Downloads/flare", isCustom: false })),
     setUserDownloadDirectory: vi.fn(async () => ({})),
-    getMediaCacheStats: vi.fn(async () => ({ total_bytes: 2048 })),
+    getMediaCacheStats: vi.fn(async () => ({ totalBytes: 2048 })),
     resolveMediaAccess: vi.fn(async () => ({ source: "remote", remote: { url: "https://cdn/x.png?sig=1" } })),
     ...overrides,
   } as unknown as MediaApi & Record<string, ReturnType<typeof vi.fn>>;

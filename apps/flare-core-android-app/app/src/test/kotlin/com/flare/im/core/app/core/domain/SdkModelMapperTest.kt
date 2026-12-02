@@ -4,12 +4,14 @@ import com.flare.im.model.common.enums.ConversationType
 import com.flare.im.model.common.enums.MessageContentType
 import com.flare.im.model.entity.Conversation
 import com.flare.im.model.entity.ConversationTimelineSnapshot
+import com.flare.im.model.entity.ConversationUnreadState
 import com.flare.im.model.entity.DisplayName
 import com.flare.im.model.entity.DisplayNameKind
 import com.flare.im.model.entity.Message
 import com.flare.im.model.entity.MessageContent
 import com.flare.im.model.entity.MessageLocalState
 import com.flare.im.model.entity.MessagePreview
+import com.flare.im.model.entity.TimelineFreshness
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -28,6 +30,7 @@ class SdkModelMapperTest {
             draft = " ping ",
             lastMessagePreview = "hello",
             unreadCount = 3,
+            unreadState = ConversationUnreadState(unreadCount = 3, hasUnread = true),
             updatedAt = 100,
             updatedAtTs = 200,
         )
@@ -51,6 +54,7 @@ class SdkModelMapperTest {
             displayName = "General",
             lastMessage = MessagePreview(text = " from structured preview "),
             updatedAt = 10,
+            unreadState = ConversationUnreadState(),
         )
 
         val appConversation = SdkModelMapper.conversationFromCore(conversation)
@@ -119,6 +123,7 @@ class SdkModelMapperTest {
             conversationType = ConversationType.GROUP,
             title = DisplayName(DisplayNameKind.NAMED, text = "Alice"),
             displayName = "General",
+            unreadState = ConversationUnreadState(),
         )
         val message = Message(
             conversationId = "c-1",
@@ -133,6 +138,7 @@ class SdkModelMapperTest {
         val timeline = SdkModelMapper.timelineFromCore(
             ConversationTimelineSnapshot(
                 conversation = conversation,
+                freshness = TimelineFreshness(),
                 messages = listOf(message),
                 hasMore = true,
             ),

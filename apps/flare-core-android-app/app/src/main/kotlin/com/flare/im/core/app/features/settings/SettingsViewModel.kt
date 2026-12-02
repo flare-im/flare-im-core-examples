@@ -1,6 +1,8 @@
 package com.flare.im.core.app.features.settings
 
 import com.flare.im.model.command.UpdateUserNotificationSettingsRequest
+import com.flare.im.listener.EventSubscription
+import com.flare.im.api.FlareImClient
 import com.flare.im.model.entity.ConnectionStatus
 import com.flare.im.model.entity.MultiDeviceAlertPolicy
 import com.flare.im.model.entity.NotificationPreview
@@ -22,6 +24,7 @@ import com.flare.im.ui.FlareNotificationAlertPreferences
 import com.flare.im.ui.FlareNotificationPreview
 import com.flare.im.ui.FlareQuietHours
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -52,8 +55,6 @@ class SettingsViewModel(
     fun dispose() = scope.launch { lifecycle?.dispose() }
 
     // ---- 媒体缓存管理（用 SDK 托管的磁盘缓存：用量 / 上限 / 清空）----
-    // `media.cache_stats` 回的是 snake_case（total_bytes / max_bytes / entry_count）；此前按 camelCase 读，
-    // 用量永远显示「—」。
     private val _cacheStats = MutableStateFlow<MediaCacheStats?>(null)
     val cacheStats: StateFlow<MediaCacheStats?> = _cacheStats.asStateFlow()
 
@@ -119,13 +120,25 @@ class SettingsViewModel(
     /** 核心存着的设置。它的版本随写入带回去：别的设备同时改过时整次写入被拒。 */
     private var storedAlerts: UserNotificationSettings? = null
     private var savingAlerts = false
+    private var alertUpdates: EventSubscription? = null
+    private var alertClient: FlareImClient? = null
 
     /** 读一次（设置页出现时）；正在写的时候不读，写完自会带回存好的值。 */
-    fun refreshAlertSettings() = scope.launch {
+    fun refreshAlertSettings(): Job = scope.launch {
         if (savingAlerts) return@launch
         val sdk = session.client ?: return@launch
-        runCatching { sdk.notification.getSettings() }
-            .onSuccess(::adoptAlerts)
+        if (alertClient !== sdk) {
+            alertUpdates?.unsubscribe()
+            alertClient = sdk
+            storedAlerts = null
+            _alertSettingsLoaded.value = false
+            _alertPreferences.value = FlareNotificationAlertPreferences()
+            alertUpdates = sdk.events.onNotificationSettingsUpdated {
+                if (session.client === sdk) refreshAlertSettings()
+            }
+        }
+        runCatching { sdk.notification.getSettings().value }
+            .onSuccess { if (session.client === sdk) it?.let(::adoptAlerts) }
             .onFailure { environment.appendLab("notification.get_settings", "error", it.message ?: "$it") }
     }
 
@@ -146,7 +159,7 @@ class SettingsViewModel(
                 stored = runCatching { sdk.notification.updateSettings(request) }.getOrElse { error ->
                     environment.appendLab("notification.update_settings", "error", error.message ?: "$error")
                     _alertPreferences.value = alertPreferencesOf(stored, _alertPreferences.value.quietHours)
-                    runCatching { sdk.notification.getSettings() }.onSuccess(::adoptAlerts)
+                    runCatching { sdk.notification.getSettings().value }.onSuccess { it?.let(::adoptAlerts) }
                     onFailed()
                     return@launch
                 }
@@ -160,6 +173,7 @@ class SettingsViewModel(
     }
 
     private fun adoptAlerts(settings: UserNotificationSettings) {
+        if (settings.settingsVersion < (storedAlerts?.settingsVersion ?: 0)) return
         storedAlerts = settings
         _alertPreferences.value = alertPreferencesOf(settings, _alertPreferences.value.quietHours)
         _alertSettingsLoaded.value = true

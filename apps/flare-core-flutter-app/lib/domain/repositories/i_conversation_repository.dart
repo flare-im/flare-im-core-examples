@@ -11,13 +11,13 @@ abstract class IConversationRepository {
 
   Future<Conversation?> getConversation(String conversationId);
 
-  /// 与 `ConversationApi::get_one` 对齐（如单聊 `sourceId` = 对方 userId）
+  /// 与 `ConversationApi::get_or_create` 对齐（如单聊 `sourceId` = 对方 userId）
   Future<Conversation?> getConversationOne(
     String sourceId,
     ConversationType type,
   );
 
-  Future<Conversation?> getGroupConversationByUserIds(
+  Future<Conversation?> getOrCreateGroupConversationByUserIds(
     List<String> userIds, {
     String? displayName,
   });

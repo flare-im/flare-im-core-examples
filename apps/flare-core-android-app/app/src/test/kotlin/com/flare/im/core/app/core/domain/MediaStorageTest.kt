@@ -1,5 +1,11 @@
 package com.flare.im.core.app.core.domain
 
+import com.flare.im.model.entity.MediaAccessUrl
+import com.flare.im.model.entity.MediaCacheStats as CoreMediaCacheStats
+import com.flare.im.model.entity.MediaResolvedAccess
+import com.flare.im.model.entity.UserDownloadDirectory
+import com.flare.im.model.entity.UserFileDownloadResult
+
 import com.flare.im.model.common.enums.MessageContentType
 import com.flare.im.model.entity.MessageContent
 import java.util.Calendar
@@ -79,26 +85,26 @@ class MediaStorageTest {
         assertEquals(
             SavedMedia("/storage/emulated/0/Download/flare/IMG_1.jpg", "/storage/emulated/0/Download/flare", "IMG_1.jpg", true),
             savedMediaFrom(
-                mapOf(
-                    "path" to "/storage/emulated/0/Download/flare/IMG_1.jpg", "directory" to "/storage/emulated/0/Download/flare",
-                    "fileName" to "IMG_1.jpg", "sizeBytes" to 10, "fromCache" to true, "downloadKey" to "img-1",
+                UserFileDownloadResult(
+                    path = "/storage/emulated/0/Download/flare/IMG_1.jpg", directory = "/storage/emulated/0/Download/flare",
+                    fileName = "IMG_1.jpg", sizeBytes = 10, fromCache = true, downloadKey = "img-1",
                 ),
             ),
         )
         assertEquals(
             DownloadLocation("/storage/emulated/0/Download/flare", "/storage/emulated/0/Download/flare", false),
             downloadLocationFrom(
-                mapOf(
-                    "directory" to "/storage/emulated/0/Download/flare", "defaultDirectory" to "/storage/emulated/0/Download/flare",
-                    "customDirectory" to null, "isCustom" to false, "subfolder" to "flare",
+                UserDownloadDirectory(
+                    directory = "/storage/emulated/0/Download/flare", defaultDirectory = "/storage/emulated/0/Download/flare",
+                    isCustom = false, subfolder = "flare",
                 ),
             ),
         )
-        assertEquals(PictureAccess(localPath = "/cache/a.jpg"), pictureAccessFrom(mapOf("source" to "local", "localPath" to "/cache/a.jpg")))
-        assertEquals(PictureAccess(url = "https://s/a"), pictureAccessFrom(mapOf("source" to "remote", "remote" to mapOf("url" to "https://s/a"))))
+        assertEquals(PictureAccess(localPath = "/cache/a.jpg"), pictureAccessFrom(MediaResolvedAccess(source = "local", localPath = "/cache/a.jpg")))
+        assertEquals(PictureAccess(url = "https://s/a"), pictureAccessFrom(MediaResolvedAccess(source = "remote", remote = MediaAccessUrl(url = "https://s/a"))))
         assertEquals(PictureAccess(), pictureAccessFrom(null))
-        // cache_stats is snake_case: read as camelCase the usage was always "—".
-        val stats = mediaCacheStatsFrom(mapOf("total_bytes" to 5_242_880L, "entry_count" to 3, "max_bytes" to 1_073_741_824L, "effective_root" to "/x"))
+        // cache stats use the canonical keys, otherwise usage would be "—".
+        val stats = mediaCacheStatsFrom(CoreMediaCacheStats(totalBytes = 5_242_880L, entryCount = 3, maxBytes = 1_073_741_824L, effectiveRoot = "/x"))
         assertEquals(MediaCacheStats(5_242_880L, 3, 1_073_741_824L), stats)
         assertEquals("5.0 MB / 1.0 GB · 3 files", formatCacheStats(stats))
         assertEquals("—", formatByteSize(null))

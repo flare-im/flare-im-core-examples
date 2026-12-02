@@ -17,7 +17,7 @@ final class SearchViewModel: ObservableObject {
     }
 
     func search() async {
-        await environment.run("message.search") { [self] in
+        await environment.run("message.search_by_query") { [self] in
             guard let client = session.client else { throw AppStoreError(message: "Login before searching messages") }
             let scopedId = draft.conversationScoped ? environment.selectedConversationId : nil
             let query = MessageSearchQuery(
@@ -28,14 +28,7 @@ final class SearchViewModel: ObservableObject {
                 limit: 100,
                 senderId: draft.senderId.isEmpty ? nil : draft.senderId
             )
-            let response: ListMessagesResponse
-            if scopedId != nil {
-                response = try await client.messages.searchMessagesInConversation(query)
-            } else if !draft.keyword.isEmpty {
-                response = try await client.messages.searchMessagesByQuery(query)
-            } else {
-                response = try await client.messages.searchMessages(query)
-            }
+            let response = try await client.messages.searchMessagesByQuery(query)
             results = SdkModelMapper.messagesFromCore(response.messages)
                 .sorted { $0.appSortTimestamp > $1.appSortTimestamp }
             environment.section = .search

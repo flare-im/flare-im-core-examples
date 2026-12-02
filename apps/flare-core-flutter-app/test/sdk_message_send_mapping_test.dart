@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flare_core_flutter_app/domain/value_objects/message_content.dart';
 import 'package:flare_core_flutter_app/infrastructure/mappers/sdk_message_content_mapper.dart';
 import 'package:flare_core_flutter_app/infrastructure/mappers/sdk_model_mapper.dart';
 import 'package:flare_core_flutter_app/infrastructure/sdk/flare_core_sdk_wrapper.dart';
+import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -45,6 +45,30 @@ void main() {
     expect(message.content, isA<EmojiContent>());
     expect((message.content as EmojiContent).emoji, '😀');
   });
+
+  test(
+    'maps the generic application card without interpreting its payload',
+    () {
+      final card =
+          SdkMessageContentMapper.fromMap(
+                const {
+                  'contentType': 'app_card',
+                  'cardType': 'example',
+                  'title': 'Project update',
+                  'summary': 'Due Friday',
+                  'thumbnailUrl': 'https://example.test/card.png',
+                  'payload': [255],
+                },
+                const {'serverId': 'message-1'},
+              )
+              as CardContent;
+
+      expect(card.id, 'message-1');
+      expect(card.title, 'Project update');
+      expect(card.subtitle, 'Due Friday');
+      expect(card.avatar, 'https://example.test/card.png');
+    },
+  );
 
   test(
     'rejects missing or unknown message content instead of rendering text fallback',
@@ -118,7 +142,7 @@ void main() {
       'conversationType': 'single',
     });
 
-    await sdk.getGroupConversationByUserIds(['u1', 'u2'], displayName: 'Team');
+    await sdk.getOrCreateGroupConversationByUserIds(['u1', 'u2'], displayName: 'Team');
     expect(conversations.groupRequest, {
       'userIds': ['u1', 'u2'],
       'displayName': 'Team',
@@ -215,7 +239,7 @@ final class _RecordingConversationsApi implements core.ConversationsApi {
   Map<String, Object?>? markUnreadRequest;
 
   @override
-  Future<core.Conversation> getOneConversation(
+  Future<core.Conversation> getOrCreateConversation(
     Map<String, Object?> request,
   ) async {
     getOneRequest = request;
@@ -223,7 +247,7 @@ final class _RecordingConversationsApi implements core.ConversationsApi {
   }
 
   @override
-  Future<core.Conversation> getGroupConversationByUserIds(
+  Future<core.Conversation> getOrCreateGroupConversationByUserIds(
     Map<String, Object?> request,
   ) async {
     groupRequest = request;
@@ -236,11 +260,13 @@ final class _RecordingConversationsApi implements core.ConversationsApi {
   ) async {
     multipleRequest = request;
     return const core.ListConversationsResponse(
+      freshness: core.TimelineFreshness(firstSyncComplete: false),
       conversations: [
         core.Conversation(
           title: core.DisplayName(kind: core.DisplayNameKind.unnamed),
           conversationId: 'c1',
           conversationType: core.ConversationType.single,
+          unreadState: core.ConversationUnreadState(),
         ),
       ],
     );
@@ -265,5 +291,6 @@ core.Conversation _coreConversation(String id) {
     title: const core.DisplayName(kind: core.DisplayNameKind.unnamed),
     conversationId: id,
     conversationType: core.ConversationType.single,
+    unreadState: const core.ConversationUnreadState(),
   );
 }

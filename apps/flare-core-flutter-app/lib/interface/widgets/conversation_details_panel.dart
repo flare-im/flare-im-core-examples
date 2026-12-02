@@ -1,7 +1,5 @@
 import 'dart:async';
 
-import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core
-    show ConnectionPhase;
 import 'package:flare_core_flutter_app/application/outbound/im_outbound_facade.dart';
 import 'package:flare_core_flutter_app/application/providers/auth_state_provider.dart';
 import 'package:flare_core_flutter_app/application/providers/conversation_state_provider.dart';
@@ -13,6 +11,8 @@ import 'package:flare_core_flutter_app/domain/value_objects/conversation_type.da
 import 'package:flare_core_flutter_app/interface/theme/flare_im_design.dart';
 import 'package:flare_core_flutter_app/shared/i18n/flare_messages.dart';
 import 'package:flare_core_flutter_app/shared/layout/workbench_layout.dart';
+import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core
+    show ConnectionPhase;
 import 'package:flare_im_ui/flare_im_ui.dart' as kit_sizes show FlareSizes;
 import 'package:flare_im_ui/flare_im_ui.dart' as ui;
 import 'package:flutter/material.dart';

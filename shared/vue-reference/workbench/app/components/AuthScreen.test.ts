@@ -4,7 +4,7 @@ import { mount } from "@vue/test-utils";
 import { defineComponent, h, nextTick, reactive, type Component } from "vue";
 import { registerFlareMessages, useFlareI18nProvider } from "@flare-im/vue-ui/i18n";
 import AuthScreen from "./AuthScreen.vue";
-import { flareMessages as referenceMessages } from "../../i18n/legacyMessages";
+import { workbenchMessages as referenceMessages } from "../../i18n/workbenchMessages";
 
 // The auth copy (`login.*`) is reference-app copy, registered at bootstrap by
 // configureReferenceApp; the test registers it the same way.

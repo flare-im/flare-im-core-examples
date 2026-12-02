@@ -55,7 +55,7 @@ export type RnWorkbenchSdkService = {
   logout(): Promise<void>;
   currentUserId(): Promise<string>;
   listConversations(): Promise<ConversationItem[]>;
-  getOneConversation(peerUserId: string, conversationType?: 'single' | 'group'): Promise<ConversationItem>;
+  getOrCreateConversation(peerUserId: string, conversationType?: 'single' | 'group'): Promise<ConversationItem>;
   openTimeline(conversationId: string, currentUserId: string, messageLimit?: number): Promise<{
     conversation?: ConversationItem;
     messages: TimelineMessage[];
@@ -201,12 +201,12 @@ export function createRnWorkbenchSdkService(client: FlareImClient): RnWorkbenchS
       return response.conversations.map(conversationToItem);
     },
 
-    async getOneConversation(peerUserId, conversationType = 'single') {
+    async getOrCreateConversation(peerUserId, conversationType = 'single') {
       if (conversationType === 'group') {
-        const conversation = await client.conversations.getGroupConversationByUserIds({ userIds: [peerUserId] });
+        const conversation = await client.conversations.getOrCreateGroupConversationByUserIds({ userIds: [peerUserId] });
         return conversationToItem(conversation);
       }
-      const conversation = await client.conversations.getOneConversation({
+      const conversation = await client.conversations.getOrCreateConversation({
         sourceId: peerUserId,
         conversationType: 'single',
       });
@@ -531,13 +531,6 @@ async function buildTypedMessage(
         title: stringParam(params, 'title', '示例卡片'),
         subtitle: stringParam(params, 'subtitle', 'RN MessageBuilder 卡片'),
       });
-    case MessageBuildOp.CreateMiniProgram:
-      return client.messageBuilder.buildMiniProgram({
-        conversationId,
-        appId: stringParam(params, 'appId', 'mp-demo'),
-        pagePath: stringParam(params, 'pagePath', '/pages/index'),
-        title: stringParam(params, 'title', '小程序示例'),
-      });
     case MessageBuildOp.CreateSystem:
       return client.messageBuilder.buildSystem({
         conversationId,
@@ -549,37 +542,6 @@ async function buildTypedMessage(
         conversationId,
         title: stringParam(params, 'title', '通知'),
         body: stringParam(params, 'body', stringParam(params, 'text', '这是一条通知消息')),
-      });
-    case MessageBuildOp.CreateAnnouncement:
-      return client.messageBuilder.buildAnnouncement({
-        conversationId,
-        title: stringParam(params, 'title', '公告'),
-        body: stringParam(params, 'body', stringParam(params, 'text', '这是一条群公告')),
-      });
-    case MessageBuildOp.CreateVote:
-      return client.messageBuilder.buildVote({
-        conversationId,
-        voteId: stringParam(params, 'voteId', `vote-${Date.now()}`),
-        title: stringParam(params, 'title', '今天午餐吃什么?'),
-        options: arrayParam(params, 'options', ['火锅', '快餐', '沙拉']),
-        participantUserIds: arrayParam(params, 'participantUserIds', []),
-      });
-    case MessageBuildOp.CreateTask:
-      return client.messageBuilder.buildTask({
-        conversationId,
-        taskId: stringParam(params, 'taskId', `task-${Date.now()}`),
-        title: stringParam(params, 'title', '示例任务'),
-        status: stringParam(params, 'status', 'open'),
-        participantUserIds: arrayParam(params, 'participantUserIds', []),
-      });
-    case MessageBuildOp.CreateSchedule:
-      return client.messageBuilder.buildSchedule({
-        conversationId,
-        scheduleId: stringParam(params, 'scheduleId', `sched-${Date.now()}`),
-        title: stringParam(params, 'title', '示例日程'),
-        startTimeMs: numberParam(params, 'startTimeMs', Date.now()),
-        endTimeMs: numberParam(params, 'endTimeMs', Date.now() + 3600000),
-        participantUserIds: arrayParam(params, 'participantUserIds', []),
       });
     case MessageBuildOp.CreateCustom:
       return client.messageBuilder.buildCustom({

@@ -33,7 +33,7 @@ final class ChatOutboundSendRichDoc extends ChatOutboundEvent {
   const ChatOutboundSendRichDoc({required this.format, required this.source});
 }
 
-enum ChatBusinessMessageKind { location, contactCard, schedule, task }
+enum ChatBusinessMessageKind { location, contactCard }
 
 /// 更多面板里的业务消息入口。由聊天页收集表单数据后再调用 SDK build/send。
 final class ChatOutboundRequestBusinessMessage extends ChatOutboundEvent {

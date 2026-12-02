@@ -262,7 +262,7 @@ export function useRnWorkbenchController() {
     const service = serviceOrReport();
     if (!service) return;
     try {
-      const conversation = await service.getOneConversation(peer);
+      const conversation = await service.getOrCreateConversation(peer);
       setConversations((items) => upsertConversation(items, conversation));
       setActiveConversationId(conversation.id);
       setStartChatOpen(false);
@@ -654,21 +654,10 @@ function resolveComposerBuildOp(text: string, contentType: TimelineMessage['cont
       return MessageBuildOp.CreateLocation;
     case 'card':
       return MessageBuildOp.CreateCard;
-    case 'task':
-      return MessageBuildOp.CreateTask;
-    case 'schedule':
-      return MessageBuildOp.CreateSchedule;
-    case 'poll':
-    case 'vote':
-      return MessageBuildOp.CreateVote;
     case 'link':
       return MessageBuildOp.CreateLinkCard;
-    case 'miniapp':
-      return MessageBuildOp.CreateMiniProgram;
     case 'notice':
       return MessageBuildOp.CreateNotification;
-    case 'announcement':
-      return MessageBuildOp.CreateAnnouncement;
     case 'topic':
       return MessageBuildOp.CreateCustom;
     default:

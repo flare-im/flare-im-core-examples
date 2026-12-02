@@ -106,9 +106,8 @@ PictureAccess pictureAccessFromCore(Map<String, dynamic> raw) {
   return PictureAccess(url: url.isEmpty ? null : url);
 }
 
-/// `media.cache_stats` is snake_case: `{total_bytes, entry_count, ...}`.
 int? mediaCacheBytesFromCore(Map<String, dynamic> raw) {
-  final total = raw['total_bytes'] ?? raw['totalBytes'];
+  final total = raw['totalBytes'];
   return total is num ? total.toInt() : null;
 }
 

@@ -18,9 +18,9 @@ import org.json.JSONObject
 /** Composer / SDK Lab 可触发的构建操作。 */
 enum class MessageBuildOp {
     CreateText, CreateEmoji, CreateSticker, CreateLocation, CreateCard, CreateRichDoc,
-    CreateImage, CreateVideo, CreateAudio, CreateFile, CreateLinkCard, CreateMiniProgram,
-    CreateForward, CreateQuote, CreateTask, CreateVote, CreateSchedule,
-    CreateNotification, CreateAnnouncement, CreatePlaceholder,
+    CreateImage, CreateVideo, CreateAudio, CreateFile, CreateLinkCard,
+    CreateForward, CreateQuote,
+    CreateNotification, CreatePlaceholder,
 }
 
 /**
@@ -113,13 +113,6 @@ object MessageBuilder {
                     str(payload, "thumbnailUrl", ""), str(payload, "siteName", "Flare"),
                 ),
             )
-            MessageBuildOp.CreateMiniProgram -> mb.buildMiniProgram(
-                BuildMiniProgramMessageRequest(
-                    conversationId, str(payload, "appId", "flare-mini"),
-                    str(payload, "pagePath", "/"), str(payload, "title", "Flare Mini Program"),
-                    str(payload, "thumbnailUrl", ""), mapOf("source" to "android-example"),
-                ),
-            )
             MessageBuildOp.CreateForward -> {
                 // 必须传**完整消息**而不是 id 存根：转发载荷要把原文嵌进去，
                 // 核心侧 forward_item_from_source 会读 content / senderId / conversationId。
@@ -147,40 +140,10 @@ object MessageBuilder {
                     ),
                 )
             }
-            MessageBuildOp.CreateTask -> mb.buildTask(
-                BuildTaskMessageRequest(
-                    conversationId, str(payload, "taskId", "task-${System.currentTimeMillis()}"),
-                    str(payload, "title", "Task"), str(payload, "status", "todo"),
-                    strList(payload, "participantUserIds"),
-                ),
-            )
-            MessageBuildOp.CreateVote -> mb.buildVote(
-                BuildVoteMessageRequest(
-                    conversationId, str(payload, "voteId", "vote-${System.currentTimeMillis()}"),
-                    str(payload, "title", "Vote"), strList(payload, "options", listOf("A", "B")),
-                ),
-            )
-            MessageBuildOp.CreateSchedule -> {
-                val start = System.currentTimeMillis() + 1_800_000
-                mb.buildSchedule(
-                    BuildScheduleMessageRequest(
-                        conversationId, str(payload, "scheduleId", "schedule-${System.currentTimeMillis()}"),
-                        str(payload, "title", "Schedule"),
-                        long(payload, "startTimeMs", start), long(payload, "endTimeMs", start + 3_600_000),
-                        strList(payload, "participantUserIds"),
-                    ),
-                )
-            }
             MessageBuildOp.CreateNotification -> mb.buildNotification(
                 BuildNotificationMessageRequest(
                     conversationId, str(payload, "title", "Notification"),
                     str(payload, "body", "Notification from Android SDK"),
-                ),
-            )
-            MessageBuildOp.CreateAnnouncement -> mb.buildAnnouncement(
-                BuildAnnouncementMessageRequest(
-                    conversationId, str(payload, "title", "Announcement"),
-                    str(payload, "body", "Announcement from Android SDK"),
                 ),
             )
             MessageBuildOp.CreatePlaceholder -> mb.buildPlaceholder(

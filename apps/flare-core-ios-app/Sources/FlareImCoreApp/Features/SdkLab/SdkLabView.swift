@@ -152,8 +152,6 @@ private struct MessageLab: View {
                 Button("Build image") { Task { await messaging.buildAndSend(op: .createImage, payload: ["url": "https://example.test/image.png", "width": 640, "height": 360]) } }
                 Button("Build file") { Task { await messaging.buildAndSend(op: .createFile, payload: ["fileId": "demo-file", "fileName": "report.pdf", "size": 4096]) } }
                 Button("Build quote") { Task { await messaging.buildAndSend(op: .createQuote, payload: ["text": "Quoted from iOS Lab"]) } }
-                Button("Build task") { Task { await messaging.buildAndSend(op: .createTask, payload: ["title": "Review SDK coverage", "done": false]) } }
-                Button("Build vote") { Task { await messaging.buildAndSend(op: .createVote, payload: ["title": "Ship Apple example?", "options": ["Yes", "Also yes"]]) } }
                 Button("Build placeholder") { Task { await messaging.buildAndSend(op: .createPlaceholder, payload: ["reason": "plugin unavailable"]) } }
             }
             .buttonStyle(.bordered)

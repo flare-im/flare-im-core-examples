@@ -2,6 +2,10 @@ package com.flare.im.core.app.core.domain
 
 import com.flare.im.model.common.enums.MessageContentType
 import com.flare.im.model.entity.MessageContent
+import com.flare.im.model.entity.MediaResolvedAccess
+import com.flare.im.model.entity.MediaCacheStats as CoreMediaCacheStats
+import com.flare.im.model.entity.UserDownloadDirectory
+import com.flare.im.model.entity.UserFileDownloadResult
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -94,37 +98,30 @@ fun friendlyMediaName(prefix: String, at: Date): String =
 /** One "save to device" as the core answered it. */
 data class SavedMedia(val path: String, val directory: String, val fileName: String, val fromCache: Boolean)
 
-fun savedMediaFrom(raw: Map<String, Any?>): SavedMedia {
-    val path = nonBlank(raw["path"]).orEmpty()
-    return SavedMedia(
-        path = path,
-        directory = nonBlank(raw["directory"]) ?: path.substringBeforeLast('/', ""),
-        fileName = nonBlank(raw["fileName"]) ?: path.substringAfterLast('/'),
-        fromCache = raw["fromCache"] == true,
-    )
-}
+fun savedMediaFrom(raw: UserFileDownloadResult): SavedMedia = SavedMedia(
+    path = raw.path,
+    directory = raw.directory,
+    fileName = raw.fileName,
+    fromCache = raw.fromCache,
+)
 
 /** Where "save to device" writes: the folder in effect, and whether the user chose it. */
 data class DownloadLocation(val directory: String, val defaultDirectory: String, val isCustom: Boolean)
 
-fun downloadLocationFrom(raw: Map<String, Any?>): DownloadLocation = DownloadLocation(
-    directory = nonBlank(raw["directory"]).orEmpty(),
-    defaultDirectory = nonBlank(raw["defaultDirectory"]).orEmpty(),
-    isCustom = raw["isCustom"] == true || nonBlank(raw["customDirectory"]) != null,
+fun downloadLocationFrom(raw: UserDownloadDirectory): DownloadLocation = DownloadLocation(
+    directory = raw.directory,
+    defaultDirectory = raw.defaultDirectory,
+    isCustom = raw.isCustom,
 )
 
 /** Where a picture is drawn from: the core's cached copy ([localPath]) or a signed [url]. */
 data class PictureAccess(val localPath: String? = null, val url: String? = null)
 
-/** `media.resolve_access` → [PictureAccess]; the core answers camelCase, snake_case is read too. */
-fun pictureAccessFrom(raw: Map<String, Any?>?): PictureAccess {
-    if (raw == null) return PictureAccess()
-    val remote = raw["remote"] as? Map<*, *>
-    return PictureAccess(
-        localPath = nonBlank(raw["localPath"]) ?: nonBlank(raw["local_path"]),
-        url = nonBlank(remote?.get("url")) ?: nonBlank(remote?.get("cdnUrl")) ?: nonBlank(remote?.get("cdn_url")),
-    )
-}
+/** The local copy or signed URL reported by `media.resolve_access`. */
+fun pictureAccessFrom(raw: MediaResolvedAccess?): PictureAccess = PictureAccess(
+    localPath = nonBlank(raw?.localPath),
+    url = nonBlank(raw?.remote?.url) ?: nonBlank(raw?.remote?.cdnUrl),
+)
 
 /** What a picture id resolved to ([access]), when, and whether a signed URL has had its second look. */
 data class PictureAccessEntry(val access: PictureAccess, val resolvedAtMs: Long, val rechecked: Boolean)
@@ -148,17 +145,14 @@ object PictureAccessPolicy {
         PictureAccessEntry(access, nowMs, rechecked = access.localPath == null && previous != null && previous.access.localPath == null)
 }
 
-/** The core's media cache (`media.cache_stats`, snake_case): bytes, files and limit. */
+/** The core's media cache: bytes, files and limit. */
 data class MediaCacheStats(val totalBytes: Long?, val entryCount: Long?, val maxBytes: Long?)
 
-fun mediaCacheStatsFrom(raw: Map<String, Any?>): MediaCacheStats {
-    fun num(vararg keys: String): Long? = keys.firstNotNullOfOrNull { (raw[it] as? Number)?.toLong() }
-    return MediaCacheStats(
-        totalBytes = num("total_bytes", "totalBytes", "usedBytes"),
-        entryCount = num("entry_count", "entryCount"),
-        maxBytes = num("max_bytes", "maxBytes"),
-    )
-}
+fun mediaCacheStatsFrom(raw: CoreMediaCacheStats): MediaCacheStats = MediaCacheStats(
+    totalBytes = raw.totalBytes,
+    entryCount = raw.entryCount,
+    maxBytes = raw.maxBytes,
+)
 
 /** Human bytes: `—` unknown, then B, KB, MB, GB with one decimal. */
 fun formatByteSize(bytes: Long?): String = when {

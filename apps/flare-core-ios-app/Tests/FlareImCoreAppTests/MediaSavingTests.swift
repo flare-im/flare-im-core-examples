@@ -54,12 +54,9 @@ final class MediaSavingTests: XCTestCase {
     // MARK: Outcome and copy
 
     func testOutcomeReadsTheCoreAnswer() {
-        let saved = MediaSaveOutcome.from([
-            "path": AnySendable("/d/Documents/flare/IMG_1.jpg"), "directory": AnySendable("/d/Documents/flare"),
-            "fileName": AnySendable("IMG_1.jpg"), "fromCache": AnySendable(true),
-        ])
+        let saved = MediaSaveOutcome.from(UserFileDownloadResult(path: "/d/Documents/flare/IMG_1.jpg", directory: "/d/Documents/flare", fileName: "IMG_1.jpg", fromCache: true))
         XCTAssertEqual(saved, .saved(directory: "/d/Documents/flare", path: "/d/Documents/flare/IMG_1.jpg"))
-        XCTAssertEqual(MediaSaveOutcome.from([:]), .failed(MediaSaveCopy.failed))
+        XCTAssertEqual(MediaSaveOutcome.from(UserFileDownloadResult()), .failed(MediaSaveCopy.failed))
         XCTAssertEqual(MediaSaveOutcome.failure(AppStoreError(message: "directory is not writable")), .failed(MediaSaveCopy.unwritable))
         XCTAssertEqual(MediaSaveOutcome.failure(AppStoreError(message: "timeout")), .failed(MediaSaveCopy.failed))
     }
@@ -74,24 +71,15 @@ final class MediaSavingTests: XCTestCase {
     // MARK: Settings
 
     func testDownloadLocationStateReadsTheCoreAnswer() {
-        let state = DownloadLocationState([
-            "directory": AnySendable("/d/Documents/flare"), "defaultDirectory": AnySendable("/d/Documents/flare"),
-            "isCustom": AnySendable(false), "subfolder": AnySendable("flare"),
-        ])
+        let state = DownloadLocationState(UserDownloadDirectory(directory: "/d/Documents/flare", defaultDirectory: "/d/Documents/flare", subfolder: "flare"))
         XCTAssertEqual(state, DownloadLocationState(directory: "/d/Documents/flare", isCustom: false))
-        XCTAssertNil(DownloadLocationState(["directory": AnySendable("  ")]))
+        XCTAssertNil(DownloadLocationState(UserDownloadDirectory(directory: "  ")))
     }
 
-    func testCacheUsageReadsTheSnakeCaseWire() {
-        let usage = MediaCacheUsage([
-            "effective_root": AnySendable("/d/media-cache"), "max_bytes": AnySendable(Int64(268_435_456)),
-            "max_bytes_is_default": AnySendable(false), "total_bytes": AnySendable(Int64(5_242_880)),
-            "entry_count": AnySendable(Int64(3)),
-        ])
+    func testCacheUsageFromCoreModel() {
+        let usage = MediaCacheUsage(MediaCacheStats(effectiveRoot: "/d/media-cache", maxBytes: 268_435_456, totalBytes: 5_242_880, entryCount: 3))
         XCTAssertEqual(usage, MediaCacheUsage(totalBytes: 5_242_880, entryCount: 3, maxBytes: 268_435_456))
-        XCTAssertEqual(usage?.summary, "5.0 MB / 256.0 MB · 3 files")
-        // The keys this page used to read never came back from the core, so the usage always said "—".
-        XCTAssertNil(MediaCacheUsage(["usedBytes": AnySendable(Int64(1))]))
+        XCTAssertEqual(usage.summary, "5.0 MB / 256.0 MB · 3 files")
     }
 
     @MainActor
@@ -152,10 +140,9 @@ final class MediaSavingTests: XCTestCase {
     }
 
     func testPictureAccessReadsLocalPathOrRemoteURL() {
-        XCTAssertEqual(PictureAccess(["source": AnySendable("local"), "localPath": AnySendable("/cache/image/ab/cd")]),
+        XCTAssertEqual(PictureAccess(MediaResolvedAccess(source: "local", localPath: "/cache/image/ab/cd")),
                        PictureAccess(localPath: "/cache/image/ab/cd", url: nil))
-        XCTAssertEqual(PictureAccess(["source": AnySendable("remote"),
-                                      "remote": AnySendable(["url": AnySendable("https://x/signed"), "cdnUrl": AnySendable("")])]),
+        XCTAssertEqual(PictureAccess(MediaResolvedAccess(source: "remote", remote: MediaAccessUrl(url: "https://x/signed"))),
                        PictureAccess(localPath: nil, url: "https://x/signed"))
     }
 }

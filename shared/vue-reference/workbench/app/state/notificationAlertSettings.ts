@@ -143,7 +143,7 @@ export function settingsUpdateFor(
 
 /** Call it in a component's setup: once the component goes (sign-out), saves on their way no longer land. */
 export function useNotificationAlertSettings(
-  client: Pick<FlareImClient, "notification">,
+  client: Pick<FlareImClient, "notification" | "events">,
   onSaveFailed: () => void,
 ) {
   /** The value on the page; null until the settings were read. */
@@ -159,8 +159,10 @@ export function useNotificationAlertSettings(
   let reads = 0;
   /** Raised when the component goes: late answers are dropped. */
   let generation = 0;
+  const updates = client.events.onNotificationSettingsUpdated(() => { void load(); });
   onScopeDispose(() => {
     generation += 1;
+    updates.unsubscribe();
   });
 
   function show(settings: UserNotificationSettings): void {
@@ -174,8 +176,9 @@ export function useNotificationAlertSettings(
     const started = generation;
     loadFailed.value = false;
     try {
-      const settings = await client.notification.getSettings();
+      const { value: settings } = await client.notification.getSettings();
       if (read !== reads || started !== generation || saving) return;
+      if (!settings) return;
       if (stored && settingsVersionOf(settings) < settingsVersionOf(stored)) return;
       stored = settings;
       show(settings);
@@ -227,8 +230,8 @@ export function useNotificationAlertSettings(
       // Back to the core's value as it is now; a row changed while reading it is saved on the version read.
       wanted = null;
       try {
-        const current = await client.notification.getSettings();
-        if (started === generation) stored = current;
+        const { value: current } = await client.notification.getSettings();
+        if (started === generation && current) stored = current;
       } catch (error) {
         console.warn("[notification settings] read after a failed update failed", error);
       }

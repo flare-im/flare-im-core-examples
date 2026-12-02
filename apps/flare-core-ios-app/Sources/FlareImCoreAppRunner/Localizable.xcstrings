@@ -2286,22 +2286,22 @@
         }
       }
     },
-    "The conversation ID is generated automatically by the SDK via getOneConversation": {
+    "The conversation ID is generated automatically by the SDK via getOrCreateConversation": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "会话 ID 由 SDK 通过 getOneConversation 自动生成"
+            "value": "会话 ID 由 SDK 通过 getOrCreateConversation 自动生成"
           }
         }
       }
     },
-    "The group conversation is generated automatically by the SDK via getGroupConversationByUserIds": {
+    "The group conversation is generated automatically by the SDK via getOrCreateGroupConversationByUserIds": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "群会话由 SDK 通过 getGroupConversationByUserIds 自动生成"
+            "value": "群会话由 SDK 通过 getOrCreateGroupConversationByUserIds 自动生成"
           }
         }
       }

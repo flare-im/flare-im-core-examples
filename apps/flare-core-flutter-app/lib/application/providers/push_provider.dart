@@ -1,7 +1,7 @@
-import 'package:flare_core_flutter_push/flare_core_flutter_push.dart'
-    show FlarePushBackgroundStatus, FlarePushPermissionStatus;
 import 'package:flare_core_flutter_app/application/providers/sdk_provider.dart';
 import 'package:flare_core_flutter_app/application/services/push_notifications_service.dart';
+import 'package:flare_core_flutter_push/flare_core_flutter_push.dart'
+    show FlarePushBackgroundStatus, FlarePushPermissionStatus;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// 系统推送：宿主是这个应用的核心客户端。

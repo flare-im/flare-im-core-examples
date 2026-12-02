@@ -147,7 +147,7 @@ class ConversationListNotifier extends StateNotifier<List<Conversation>> {
     List<String> userIds, {
     String? displayName,
   }) async {
-    final c = await _conversationService.getGroupConversationByUserIds(
+    final c = await _conversationService.getOrCreateGroupConversationByUserIds(
       _normalizeIds(userIds),
       displayName: displayName,
     );

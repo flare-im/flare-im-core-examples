@@ -25,12 +25,7 @@ enum SdkMessageBuildKind {
   card,
   sticker,
   linkCard,
-  miniProgram,
   notification,
-  vote,
-  task,
-  schedule,
-  announcement,
   custom,
   placeholder,
 }
@@ -155,100 +150,9 @@ List<SdkMessageBuildCatalogEntry> sdkMessageBuildCatalog(
     ],
   ),
   SdkMessageBuildCatalogEntry(
-    kind: SdkMessageBuildKind.miniProgram,
-    label: c.catMiniProgram,
-    protoHint: 'MessageContent.mini_program',
-    group: c.catGroupCardLink,
-    fields: [
-      const SdkMessageBuildField(key: 'appId', label: 'appId'),
-      const SdkMessageBuildField(key: 'title', label: 'title'),
-      const SdkMessageBuildField(key: 'path', label: 'path'),
-      const SdkMessageBuildField(key: 'thumbnailUrl', label: 'thumbnailUrl'),
-      SdkMessageBuildField(
-        key: 'extra',
-        label: c.fieldExtra,
-        type: SdkMessageBuildFieldType.textarea,
-        placeholder: c.fieldExtraHint,
-      ),
-    ],
-  ),
-  SdkMessageBuildCatalogEntry(
     kind: SdkMessageBuildKind.notification,
     label: c.catNotification,
     protoHint: '61 NOTIFICATION',
-    group: c.catGroupBusiness,
-    fields: [
-      SdkMessageBuildField(key: 'title', label: c.fieldTitle),
-      SdkMessageBuildField(
-        key: 'body',
-        label: c.fieldBody,
-        type: SdkMessageBuildFieldType.textarea,
-      ),
-    ],
-  ),
-  SdkMessageBuildCatalogEntry(
-    kind: SdkMessageBuildKind.vote,
-    label: c.catVote,
-    protoHint: '80 POLL · participantUserIds',
-    group: c.catGroupBusiness,
-    fields: [
-      const SdkMessageBuildField(key: 'voteId', label: 'voteId'),
-      SdkMessageBuildField(key: 'title', label: c.fieldTitle),
-      SdkMessageBuildField(
-        key: 'options',
-        label: c.fieldOptionsPerLine,
-        type: SdkMessageBuildFieldType.textarea,
-      ),
-      SdkMessageBuildField(
-        key: 'participantUserIds',
-        label: c.fieldParticipants,
-        type: SdkMessageBuildFieldType.textarea,
-      ),
-    ],
-  ),
-  SdkMessageBuildCatalogEntry(
-    kind: SdkMessageBuildKind.task,
-    label: c.catTask,
-    protoHint: '81 TASK · participantUserIds',
-    group: c.catGroupBusiness,
-    fields: [
-      const SdkMessageBuildField(key: 'taskId', label: 'taskId'),
-      SdkMessageBuildField(key: 'title', label: c.fieldTitle),
-      const SdkMessageBuildField(key: 'status', label: 'status'),
-      SdkMessageBuildField(
-        key: 'participantUserIds',
-        label: c.fieldParticipants,
-        type: SdkMessageBuildFieldType.textarea,
-      ),
-    ],
-  ),
-  SdkMessageBuildCatalogEntry(
-    kind: SdkMessageBuildKind.schedule,
-    label: c.catSchedule,
-    protoHint: c.scheduleProtoHint,
-    group: c.catGroupBusiness,
-    fields: [
-      const SdkMessageBuildField(key: 'scheduleId', label: 'scheduleId'),
-      SdkMessageBuildField(key: 'title', label: c.fieldTitle),
-      SdkMessageBuildField(
-        key: 'startAfterMinutes',
-        label: c.fieldStartAfterMinutes,
-      ),
-      SdkMessageBuildField(
-        key: 'durationMinutes',
-        label: c.fieldDurationMinutes,
-      ),
-      SdkMessageBuildField(
-        key: 'participantUserIds',
-        label: c.fieldParticipants,
-        type: SdkMessageBuildFieldType.textarea,
-      ),
-    ],
-  ),
-  SdkMessageBuildCatalogEntry(
-    kind: SdkMessageBuildKind.announcement,
-    label: c.catAnnouncement,
-    protoHint: '83 ANNOUNCEMENT',
     group: c.catGroupBusiness,
     fields: [
       SdkMessageBuildField(key: 'title', label: c.fieldTitle),

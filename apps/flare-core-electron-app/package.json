@@ -68,7 +68,7 @@
     ],
     "asar": true,
     "mac": {
-      "category": "public.app-category.social-networking",
+      "category": "public.app-category.productivity",
       "icon": "assets/icons/icon.icns",
       "identity": null,
       "target": [

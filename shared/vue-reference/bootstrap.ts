@@ -12,7 +12,7 @@ import {
   type FlareMessageTree,
 } from "@flare-im/vue-ui/i18n";
 import type { ReferenceRuntime } from "./runtime";
-import { flareMessages as legacyWorkbenchMessages } from "./workbench/i18n/legacyMessages";
+import { workbenchMessages } from "./workbench/i18n/workbenchMessages";
 import "./workbench/app/styles/index.css";
 
 function missingMessages(current: FlareMessageTree | undefined, source: FlareMessageTree): FlareMessageTree {
@@ -34,7 +34,7 @@ function missingMessages(current: FlareMessageTree | undefined, source: FlareMes
 }
 
 export function configureReferenceApp(runtime: ReferenceRuntime): void {
-  for (const [locale, messages] of Object.entries(legacyWorkbenchMessages)) {
+  for (const [locale, messages] of Object.entries(workbenchMessages)) {
     registerFlareMessages(locale, missingMessages(flareMessages[locale], messages));
   }
   configureProductionAppClientFactory(runtime.createClient);

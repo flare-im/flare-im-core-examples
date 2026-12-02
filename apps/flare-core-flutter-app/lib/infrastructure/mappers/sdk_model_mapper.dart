@@ -1,4 +1,3 @@
-import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flare_core_flutter_app/domain/entities/conversation.dart';
 import 'package:flare_core_flutter_app/domain/entities/message.dart';
 import 'package:flare_core_flutter_app/domain/entities/user.dart';
@@ -6,9 +5,90 @@ import 'package:flare_core_flutter_app/domain/value_objects/conversation_type.da
 import 'package:flare_core_flutter_app/domain/value_objects/message_content.dart';
 import 'package:flare_core_flutter_app/infrastructure/mappers/sdk_message_content_mapper.dart';
 import 'package:flare_core_flutter_app/infrastructure/mappers/storage_preview_format.dart';
+import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 
 /// 示例 App 的 SDK/domain 模型边界。
 class SdkModelMapper {
+  static Map<String, dynamic> presenceJson(core.UserPresence value) => {
+    'userId': value.userId,
+    'isOnline': value.isOnline,
+    'status': value.status,
+    'lastSeenMs': value.lastSeenMs,
+    'display': ?value.display?.name,
+    'devices': [
+      for (final device in value.devices)
+        {
+          'deviceId': device.deviceId,
+          'platform': device.platform,
+          'model': device.model,
+          'osVersion': device.osVersion,
+          'lastActiveTimeMs': device.lastActiveTimeMs,
+          'priority': device.priority,
+          'tokenVersion': device.tokenVersion,
+          'conversationId': device.conversationId,
+          'gatewayId': device.gatewayId,
+          'serverId': device.serverId,
+          if (device.connectionQuality case final quality?)
+            'connectionQuality': {
+              'rttMs': quality.rttMs,
+              'packetLossRate': quality.packetLossRate,
+              'lastMeasuredAt': quality.lastMeasuredAt,
+              'networkType': quality.networkType,
+              'signalStrength': quality.signalStrength,
+            },
+        },
+    ],
+  };
+  /// Structured display rows for the SDK lab and app media repository.
+  static Map<String, dynamic> mediaLabJson(Object value) => switch (value) {
+    core.MediaCacheStats() => {
+      'effectiveRoot': value.effectiveRoot,
+      'defaultRoot': value.defaultRoot,
+      'maxBytes': value.maxBytes,
+      'maxBytesIsDefault': value.maxBytesIsDefault,
+      'totalBytes': value.totalBytes,
+      'entryCount': value.entryCount,
+    },
+    core.MediaUploadResponse() => {
+      'fileId': value.fileId,
+      'fileName': value.fileName,
+      'mimeType': value.mimeType,
+      'size': value.size,
+      'url': ?value.url,
+      'cdnUrl': ?value.cdnUrl,
+    },
+    core.DeleteMediaFileResponse() => {'deleted': value.deleted},
+    core.MediaAccessUrl() => {'url': value.url, 'cdnUrl': ?value.cdnUrl},
+    core.MediaResolvedAccess() => {
+      'source': value.source,
+      'localPath': ?value.localPath,
+      if (value.remote case final remote?) 'remote': mediaLabJson(remote),
+    },
+    core.MediaCacheEntry() => {
+      'fileId': value.fileId,
+      'localPath': value.localPath,
+      'mimeType': value.mimeType,
+      'sizeBytes': value.sizeBytes,
+      'updatedAtMs': value.updatedAtMs,
+    },
+    core.UserDownloadDirectory() => {
+      'directory': value.directory,
+      'defaultDirectory': value.defaultDirectory,
+      'customDirectory': ?value.customDirectory,
+      'isCustom': value.isCustom,
+      'subfolder': value.subfolder,
+    },
+    core.UserFileDownloadResult() => {
+      'path': value.path,
+      'directory': value.directory,
+      'fileName': value.fileName,
+      'sizeBytes': value.sizeBytes,
+      'fromCache': value.fromCache,
+      'downloadKey': value.downloadKey,
+    },
+    _ => throw ArgumentError.value(value, 'value', 'Unsupported media result'),
+  };
+
   static Message messageFromCore(core.Message message) {
     final ts = message.createdAt;
     final cts = message.clientCreatedAt > 0 ? message.clientCreatedAt : ts;

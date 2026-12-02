@@ -32,8 +32,8 @@ final class MessageActionVectorsTests: XCTestCase {
             .deletingLastPathComponent()   // FlareImCoreAppTests
             .deletingLastPathComponent()   // Tests
             .deletingLastPathComponent()   // flare-core-ios-app
-            .deletingLastPathComponent()   // examples
-            .deletingLastPathComponent()   // flare-im-core-client-sdk 根
+            .deletingLastPathComponent()   // apps
+            .deletingLastPathComponent()   // flare-im-core-examples
         let url = root.appendingPathComponent("../flare-im-core-sdk/sdk-spec/message-action-vectors.json")
         let data = try Data(contentsOf: url)
         let vectors = try JSONDecoder().decode(Vectors.self, from: data)

@@ -427,51 +427,12 @@ final class MessagingViewModel: ObservableObject {
         throw unavailable("Missing local media path for \(fallbackOperation)")
     }
 
-    private func displayURL(fromResolvedMediaAccess resolved: [String: AnySendable]) -> URL? {
-        let map = normalizedMap(resolved)
-        let urlKeys = [
-            "url", "cdnUrl", "cdn_url", "mediaUrl", "media_url",
-            "downloadUrl", "download_url", "accessUrl", "access_url",
-            "tempUrl", "temp_url", "sourceUrl", "source_url"
-        ]
-        if let localPath = nonEmptyString(in: map, keys: ["localPath", "local_path"]) {
+    private func displayURL(fromResolvedMediaAccess resolved: MediaResolvedAccess) -> URL? {
+        let access = PictureAccess(resolved)
+        if let localPath = access.localPath {
             return fileOrRemoteURL(from: localPath, preferFilePath: true)
         }
-        if let remote = normalizedValue(map["remote"]) as? [String: Any],
-           let remoteURL = nonEmptyString(in: remote, keys: urlKeys) {
-            return fileOrRemoteURL(from: remoteURL, preferFilePath: false)
-        }
-        if let topLevelURL = nonEmptyString(in: map, keys: urlKeys) {
-            return fileOrRemoteURL(from: topLevelURL, preferFilePath: false)
-        }
-        return nil
-    }
-
-    private func normalizedMap(_ map: [String: AnySendable]) -> [String: Any] {
-        Dictionary(uniqueKeysWithValues: map.map { ($0.key, normalizedValue($0.value) as Any) })
-    }
-
-    private func normalizedValue(_ raw: Any?) -> Any? {
-        if let wrapped = raw as? AnySendable {
-            return normalizedValue(wrapped.value)
-        }
-        if let map = raw as? [String: AnySendable] {
-            return normalizedMap(map)
-        }
-        if let map = raw as? [String: Any] {
-            return Dictionary(uniqueKeysWithValues: map.map { ($0.key, normalizedValue($0.value) as Any) })
-        }
-        return raw
-    }
-
-    private func nonEmptyString(in map: [String: Any], keys: [String]) -> String? {
-        for key in keys {
-            if let value = normalizedValue(map[key]) as? String {
-                let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
-                if !trimmed.isEmpty { return trimmed }
-            }
-        }
-        return nil
+        return access.url.flatMap { fileOrRemoteURL(from: $0, preferFilePath: false) }
     }
 
     private func fileOrRemoteURL(from value: String, preferFilePath: Bool) -> URL? {
@@ -573,9 +534,9 @@ final class MessagingViewModel: ObservableObject {
         let peer = startConversationDraft.peerUserId.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !peer.isEmpty else { return nil }
         var opened: AppConversation?
-        await perform("conversation.get_one") {
+        await perform("conversation.get_or_create") {
             let client = try await requireConnectedClient("Login before starting chat")
-            let conversation = try await client.conversations.getOneConversation([
+            let conversation = try await client.conversations.getOrCreateConversation([
                 "sourceId": AnySendable(peer),
                 "conversationType": AnySendable(ConversationType.single.rawValue)
             ])
@@ -598,9 +559,9 @@ final class MessagingViewModel: ObservableObject {
             .filter { !$0.isEmpty }
         guard !ids.isEmpty else { return nil }
         var opened: AppConversation?
-        await perform("conversation.get_group_by_user_ids") {
+        await perform("conversation.get_or_create_group_by_user_ids") {
             let client = try await requireConnectedClient("Login before starting group chat")
-            let conversation = try await client.conversations.getGroupConversationByUserIds([
+            let conversation = try await client.conversations.getOrCreateGroupConversationByUserIds([
                 "userIds": AnySendable(ids)
             ])
             opened = SdkModelMapper.conversationFromCore(conversation)

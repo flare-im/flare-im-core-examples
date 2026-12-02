@@ -74,7 +74,7 @@ fun ComposerBar(vm: MessagingViewModel, conversationTitle: String, readOnly: Boo
     val platform = flarePlatform()
     val capabilities = platform.capabilities
     val pickerScope = rememberCoroutineScope()
-    val allOps = listOf(MessageBuildOp.CreateVideo, MessageBuildOp.CreateLocation, MessageBuildOp.CreateFile, MessageBuildOp.CreateCard, MessageBuildOp.CreateTask, MessageBuildOp.CreateVote, MessageBuildOp.CreateSchedule, MessageBuildOp.CreateRichDoc, MessageBuildOp.CreateLinkCard, MessageBuildOp.CreateSticker)
+    val allOps = listOf(MessageBuildOp.CreateVideo, MessageBuildOp.CreateLocation, MessageBuildOp.CreateFile, MessageBuildOp.CreateCard, MessageBuildOp.CreateRichDoc, MessageBuildOp.CreateLinkCard, MessageBuildOp.CreateSticker)
     val ops = if (capabilities.filePicker == FlareCapabilitySupport.Unsupported) {
         allOps.filterNot { it == MessageBuildOp.CreateFile }
     } else {
@@ -107,9 +107,6 @@ fun ComposerBar(vm: MessagingViewModel, conversationTitle: String, readOnly: Boo
                 MessageBuildOp.CreateLocation -> "location"
                 MessageBuildOp.CreateFile -> "file"
                 MessageBuildOp.CreateCard -> "card"
-                MessageBuildOp.CreateTask -> "check"
-                MessageBuildOp.CreateVote -> "poll"
-                MessageBuildOp.CreateSchedule -> "calendar"
                 MessageBuildOp.CreateLinkCard -> "link"
                 MessageBuildOp.CreateSticker -> "emoji"
                 else -> "file"
@@ -168,17 +165,13 @@ private fun EmojiStickerPanel(vm: MessagingViewModel, onClose: () -> Unit) {
 
 // 这些 build op 弹表单收集输入（其余直接用默认内容发送）。
 private val formOps = setOf(
-    MessageBuildOp.CreateVote, MessageBuildOp.CreateLocation, MessageBuildOp.CreateCard,
-    MessageBuildOp.CreateLinkCard, MessageBuildOp.CreateTask, MessageBuildOp.CreateRichDoc,
+    MessageBuildOp.CreateLocation, MessageBuildOp.CreateCard,
+    MessageBuildOp.CreateLinkCard, MessageBuildOp.CreateRichDoc,
 )
 
 private data class FormSpec(val title: String, val fields: List<Triple<String, String, String>>)
 
 private fun formSpec(op: MessageBuildOp): FormSpec = when (op) {
-    MessageBuildOp.CreateVote -> FormSpec("New vote", listOf(
-        Triple("title", "Question", "Lunch?"),
-        Triple("options", "Options (comma-separated)", "Pizza,Sushi,Salad"),
-    ))
     MessageBuildOp.CreateLocation -> FormSpec("Share location", listOf(
         Triple("title", "Title", "Office"),
         Triple("address", "Address", "Shanghai"),
@@ -193,10 +186,6 @@ private fun formSpec(op: MessageBuildOp): FormSpec = when (op) {
         Triple("url", "URL", "https://flare.local"),
         Triple("title", "Title", "Flare"),
         Triple("description", "Description", ""),
-    ))
-    MessageBuildOp.CreateTask -> FormSpec("Task", listOf(
-        Triple("title", "Task title", "Task"),
-        Triple("participantUserIds", "Participants (comma)", ""),
     ))
     MessageBuildOp.CreateRichDoc -> FormSpec("Rich doc", listOf(
         Triple("title", "Title", "Rich Doc"),

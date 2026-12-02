@@ -40,13 +40,8 @@ const BUILDER_OPS = [
   MessageBuildOp.CreateLocation,
   MessageBuildOp.CreateLinkCard,
   MessageBuildOp.CreateCard,
-  MessageBuildOp.CreateMiniProgram,
   MessageBuildOp.CreateSystem,
   MessageBuildOp.CreateNotification,
-  MessageBuildOp.CreateAnnouncement,
-  MessageBuildOp.CreateVote,
-  MessageBuildOp.CreateTask,
-  MessageBuildOp.CreateSchedule,
   MessageBuildOp.CreateCustom,
   MessageBuildOp.CreatePlaceholder,
 ];

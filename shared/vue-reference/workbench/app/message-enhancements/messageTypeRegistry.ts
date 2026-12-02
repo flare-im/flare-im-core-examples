@@ -177,18 +177,6 @@ function generatedId(prefix: string): string {
   return `${prefix}-${Date.now()}`;
 }
 
-function scheduleTimeMs(params: Record<string, unknown>): number {
-  const raw = textParam(params, "time");
-  if (!raw) throw new Error(translateFlare("composeType.error.scheduleTimeRequired"));
-  const numeric = Number(raw);
-  if (Number.isFinite(numeric) && numeric > 0) {
-    return numeric > 10_000_000_000 ? Math.trunc(numeric) : Math.trunc(numeric * 1000);
-  }
-  const parsed = Date.parse(raw);
-  if (!Number.isFinite(parsed)) throw new Error(translateFlare("composeType.error.scheduleTimeInvalid"));
-  return parsed;
-}
-
 export const composerActions: ComposerActionDefinition[] = [
   {
     kind: "file",
@@ -359,47 +347,6 @@ export const composerActions: ComposerActionDefinition[] = [
     }),
   },
   {
-    kind: "schedule",
-    op: "create_schedule",
-    label: translateFlare("composeType.schedule.label"),
-    description: translateFlare("composeType.schedule.description"),
-    defaultParams: () => ({ scheduleId: generatedId("schedule"), title: "", time: "", location: "", participantUserIds: [] }),
-    buildRequest: (params) => {
-      const startTimeMs = scheduleTimeMs(params);
-      return {
-        op: "create_schedule",
-        kind: "schedule",
-        previewText: requireTextParam(params, "title", translateFlare("composeType.field.scheduleTitle")),
-        params: {
-          scheduleId: textParam(params, "scheduleId") || generatedId("schedule"),
-          title: requireTextParam(params, "title", translateFlare("composeType.field.scheduleTitle")),
-          startTimeMs,
-          endTimeMs: startTimeMs + 60 * 60 * 1000,
-          participantUserIds: Array.isArray(params.participantUserIds) ? params.participantUserIds : [],
-          location: textParam(params, "location"),
-        },
-      };
-    },
-  },
-  {
-    kind: "task",
-    op: "create_task",
-    label: translateFlare("composeType.task.label"),
-    description: translateFlare("composeType.task.description"),
-    defaultParams: () => ({ taskId: generatedId("task"), title: "", assignee: "", dueTime: "", status: "todo", participantUserIds: [] }),
-    buildRequest: (params) => ({
-      op: "create_task",
-      kind: "task",
-        previewText: requireTextParam(params, "title", translateFlare("composeType.field.taskTitle")),
-        params: {
-        taskId: textParam(params, "taskId") || generatedId("task"),
-        title: requireTextParam(params, "title", translateFlare("composeType.field.taskTitle")),
-        status: textParam(params, "status") || "todo",
-        participantUserIds: Array.isArray(params.participantUserIds) ? params.participantUserIds : [],
-      },
-    }),
-  },
-  {
     kind: "linkCard",
     op: "create_link_card",
     label: translateFlare("composeType.link.label"),
@@ -473,51 +420,6 @@ export const composerActions: ComposerActionDefinition[] = [
     },
   },
   {
-    kind: "miniProgram",
-    op: "create_mini_program",
-    label: translateFlare("composeType.miniProgram.label"),
-    description: translateFlare("composeType.miniProgram.description"),
-    defaultParams: () => ({ appId: "", appName: "", pagePath: "", title: "", description: "", thumbnailUrl: "" }),
-    buildRequest: (params) => ({
-      op: "create_mini_program",
-      kind: "miniProgram",
-      previewText: requireTextParam(params, "title", translateFlare("composeType.field.miniTitle")),
-      params: {
-        appId: requireTextParam(params, "appId", translateFlare("composeType.field.miniAppId")),
-        pagePath: textParam(params, "pagePath"),
-        title: requireTextParam(params, "title", translateFlare("composeType.field.miniTitle")),
-        thumbnailUrl: textParam(params, "thumbnailUrl"),
-        extra: {
-          appName: textParam(params, "appName"),
-          description: textParam(params, "description"),
-        },
-      },
-    }),
-  },
-  {
-    kind: "vote",
-    op: "create_vote",
-    label: translateFlare("composeType.vote.label"),
-    description: translateFlare("composeType.vote.description"),
-    defaultParams: () => ({ voteId: generatedId("vote"), title: "", options: [], multiple: false, anonymous: false, deadline: "", participantUserIds: [] }),
-    buildRequest: (params) => {
-      if (!Array.isArray(params.options) || params.options.length === 0) {
-        throw new Error(translateFlare("composeType.error.voteOptionsRequired"));
-      }
-      return {
-        op: "create_vote",
-          kind: "vote",
-          previewText: requireTextParam(params, "title", translateFlare("composeType.field.voteTitle")),
-          params: {
-          voteId: textParam(params, "voteId") || generatedId("vote"),
-          title: requireTextParam(params, "title", translateFlare("composeType.field.voteTitle")),
-          options: params.options,
-          participantUserIds: Array.isArray(params.participantUserIds) ? params.participantUserIds : [],
-        },
-      };
-    },
-  },
-  {
     kind: "thread",
     op: "create_thread_reply",
     label: translateFlare("composeType.thread.label"),
@@ -553,22 +455,6 @@ export const composerActions: ComposerActionDefinition[] = [
       params: {
         title: textParam(params, "title") || translateFlare("composeType.notification.label"),
         body: requireTextParam(params, "text", translateFlare("composeType.field.notificationBody")),
-      },
-    }),
-  },
-  {
-    kind: "announcement",
-    op: "create_announcement",
-    label: translateFlare("composeType.announcement.label"),
-    description: translateFlare("composeType.announcement.description"),
-    defaultParams: () => ({ title: "", text: "" }),
-    buildRequest: (params) => ({
-      op: "create_announcement",
-      kind: "announcement",
-      previewText: textParam(params, "title") || requireTextParam(params, "text", translateFlare("composeType.field.announcementBody")),
-      params: {
-        title: textParam(params, "title") || translateFlare("composeType.announcement.label"),
-        body: requireTextParam(params, "text", translateFlare("composeType.field.announcementBody")),
       },
     }),
   },

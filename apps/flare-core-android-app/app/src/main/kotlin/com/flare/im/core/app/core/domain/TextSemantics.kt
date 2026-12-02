@@ -28,15 +28,11 @@ internal fun MessageContent.previewText(): String {
         MessageContentType.AUDIO,
         MessageContentType.IMAGE_GROUP -> listOf("caption", "title", "name", "url")
         MessageContentType.LOCATION -> listOf("title", "address", "name")
+        MessageContentType.APP_CARD -> listOf("summary", "title")
         MessageContentType.CARD,
-        MessageContentType.LINK_CARD,
-        MessageContentType.MINI_PROGRAM -> listOf("title", "description", "url")
+        MessageContentType.LINK_CARD -> listOf("title", "description", "url")
         MessageContentType.SYSTEM,
-        MessageContentType.NOTIFICATION,
-        MessageContentType.ANNOUNCEMENT -> listOf("text", "title", "body")
-        MessageContentType.VOTE,
-        MessageContentType.TASK,
-        MessageContentType.SCHEDULE,
+        MessageContentType.NOTIFICATION -> listOf("text", "title", "body")
         MessageContentType.FORWARD,
         MessageContentType.THREAD,
         MessageContentType.RICH_TEXT,

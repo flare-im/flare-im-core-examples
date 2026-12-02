@@ -1,6 +1,6 @@
-import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flare_core_flutter_app/domain/value_objects/message_content.dart';
 import 'package:flare_core_flutter_app/infrastructure/mappers/storage_preview_format.dart';
+import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 
 /// Maps generated SDK message content payloads into example-domain content.
 class SdkMessageContentMapper {
@@ -210,6 +210,15 @@ class SdkMessageContentMapper {
           subtitle: _optionalTrimmedString(content['subtitle']),
           avatar: _optionalTrimmedString(content['avatar']),
         );
+      case 'app_card':
+        return CardContent(
+          id: _str(messageJson['serverId']),
+          title: _str(content['title']),
+          subtitle:
+              _optionalTrimmedString(content['subtitle']) ??
+              _optionalTrimmedString(content['summary']),
+          avatar: _optionalTrimmedString(content['thumbnailUrl']),
+        );
       case 'link_card':
         return LinkCardContent(
           url: _prefer([_str(content['url']), '']),
@@ -218,61 +227,12 @@ class SdkMessageContentMapper {
           siteName: _optionalTrimmedString(content['siteName']),
           thumbnailUrl: _optionalTrimmedString(content['thumbnailUrl']),
         );
-      case 'mini_program':
-        return MiniProgramContent(
-          appId: _prefer([_str(content['appId']), '']),
-          title: _optionalTrimmedString(content['title']),
-          pagePath: _optionalTrimmedString(content['pagePath']),
-          thumbnailUrl: _optionalTrimmedString(content['thumbnailUrl']),
-          description: _optionalTrimmedString(
-            content['description'] ?? content['summary'],
-          ),
-        );
       case 'notification':
         return NotificationContent(
           title: _optionalTrimmedString(content['title']),
           body: _optionalTrimmedString(content['body']),
           notificationType: _optionalTrimmedString(content['notificationType']),
           data: _stringStringMapFromJson(content['data']),
-        );
-      case 'vote':
-        return VoteContent(
-          voteId: _optionalTrimmedString(content['voteId']),
-          headline: _optionalTrimmedString(content['title']),
-          options: _stringListFromJson(content['options']),
-          metadata: _stringStringMapFromJson(content['metadata']),
-        );
-      case 'task':
-        return TaskContent(
-          taskId: _optionalTrimmedString(content['taskId']),
-          title: _optionalTrimmedString(content['title']),
-          detail: _optionalTrimmedString(content['status']),
-          metadata: _stringStringMapFromJson(content['metadata']),
-          participantUserIds: _stringListFromJson(
-            content['participantUserIds'],
-          ),
-        );
-      case 'schedule':
-        final startMs = (content['startTimeMs'] as num?)?.toInt() ?? 0;
-        final endMs = (content['endTimeMs'] as num?)?.toInt() ?? 0;
-        return ScheduleContent(
-          scheduleId: _optionalTrimmedString(content['scheduleId']),
-          title: _optionalTrimmedString(content['title']),
-          timeRange: _formatScheduleTimeRangeMs(startMs, endMs),
-          metadata: _stringStringMapFromJson(content['metadata']),
-          participantUserIds: _stringListFromJson(
-            content['participantUserIds'],
-          ),
-        );
-      case 'announcement':
-        final meta = _stringStringMapFromJson(content['metadata']);
-        return AnnouncementContent(
-          announcementId:
-              _optionalTrimmedString(meta['announcementId']) ??
-              _optionalTrimmedString(meta['id']),
-          headline: _optionalTrimmedString(content['title']),
-          body: _optionalTrimmedString(content['body']),
-          metadata: meta,
         );
       case 'forward':
         return _forwardContentFromJson(content, messageJson);
@@ -442,14 +402,6 @@ class SdkMessageContentMapper {
     return t.isEmpty ? null : t;
   }
 
-  static List<String> _stringListFromJson(dynamic v) {
-    if (v is! List<dynamic>) return const [];
-    return v
-        .map((e) => e?.toString().trim() ?? '')
-        .where((s) => s.isNotEmpty)
-        .toList();
-  }
-
   static Map<String, String> _stringStringMapFromJson(dynamic v) {
     if (v is! Map) return const {};
     final out = <String, String>{};
@@ -459,24 +411,6 @@ class SdkMessageContentMapper {
       out[key] = e.value?.toString() ?? '';
     }
     return out;
-  }
-
-  static String _formatScheduleTimeRangeMs(int startMs, int endMs) {
-    if (startMs <= 0 && endMs <= 0) return '';
-    String fmt(DateTime d) {
-      String two(int n) => n < 10 ? '0$n' : '$n';
-      return '${d.year}/${d.month}/${d.day} ${two(d.hour)}:${two(d.minute)}';
-    }
-
-    if (startMs > 0 && endMs > 0) {
-      final s = DateTime.fromMillisecondsSinceEpoch(startMs);
-      final e = DateTime.fromMillisecondsSinceEpoch(endMs);
-      return '${fmt(s)} - ${fmt(e)}';
-    }
-    final d = DateTime.fromMillisecondsSinceEpoch(
-      startMs > 0 ? startMs : endMs,
-    );
-    return fmt(d);
   }
 
   static String _basenameFromPath(String raw) {

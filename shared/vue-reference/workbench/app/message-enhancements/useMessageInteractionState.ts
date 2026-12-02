@@ -124,7 +124,6 @@ export function composerKindForOp(op: string): EnhancedMessageKind | "" {
   if (op === "create_link_card") return "linkCard";
   if (op === "create_rich_doc") return "richText";
   if (op === "create_image_group") return "imageGroup";
-  if (op === "create_mini_program") return "miniProgram";
   if (op === "create_thread_reply") return "thread";
   const trimmed = op.replace(/^create_/, "");
   if (["file", "image", "video", "audio", "location", "card", "schedule", "task", "vote", "notification", "announcement"].includes(trimmed)) {

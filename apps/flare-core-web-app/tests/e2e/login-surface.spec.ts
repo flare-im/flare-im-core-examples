@@ -28,18 +28,20 @@ for (const variant of variants) {
     await expect(page.getByRole("button", { name: /连接设置|Connection settings/i })).toHaveCount(0);
     await expect(submit).toBeDisabled();
     await expect(page.locator("html")).toHaveAttribute("data-flare-brand", "violet");
-    const visual = page.locator(".flare-auth-shell__art");
+    const brandRail = page.getByRole("complementary", { name: "Flare IM", exact: true });
+    const mobileBrand = page.locator(".flare-auth-shell__mobile-brand");
     await expect(page.locator(".auth-screen .message-bubble")).toHaveCount(0);
     if (variant.width >= 900) {
-      await expect(visual).toBeVisible();
-      const artwork = (await visual.boundingBox())!;
-      expect(artwork.width / artwork.height).toBeCloseTo(1.6, 1);
-      const brand = (await page.locator(".flare-auth-shell__brand").boundingBox())!;
+      await expect(brandRail).toBeVisible();
+      await expect(brandRail.locator(".flare-auth-shell__mark")).toBeVisible();
+      await expect(mobileBrand).toBeHidden();
+      const brand = (await brandRail.boundingBox())!;
       const panel = (await page.locator(".flare-auth-shell__form-region").boundingBox())!;
-      expect(brand.width).toBeCloseTo(variant.width * .44, 0);
+      expect(brand.width / (brand.width + panel.width)).toBeCloseTo(5 / 11, 2);
       expect(brand.x + brand.width).toBeLessThanOrEqual(panel.x + 1);
     } else {
-      await expect(visual).toBeHidden();
+      await expect(brandRail).toBeHidden();
+      await expect(mobileBrand).toBeVisible();
     }
 
     await page.keyboard.press("Tab");

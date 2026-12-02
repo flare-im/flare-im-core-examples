@@ -1,4 +1,3 @@
-import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flare_core_flutter_app/application/providers/auth_state_provider.dart';
 import 'package:flare_core_flutter_app/application/providers/conversation_state_provider.dart';
 import 'package:flare_core_flutter_app/application/providers/im_outbound_provider.dart';
@@ -14,6 +13,7 @@ import 'package:flare_core_flutter_app/domain/repositories/i_message_repository.
 import 'package:flare_core_flutter_app/domain/value_objects/conversation_filter.dart';
 import 'package:flare_core_flutter_app/domain/value_objects/conversation_type.dart';
 import 'package:flare_core_flutter_app/domain/value_objects/message_content.dart';
+import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

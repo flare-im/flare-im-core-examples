@@ -65,11 +65,9 @@ enum MediaSaveOutcome: Equatable, Sendable {
     case failed(String)
 
     /// The core's answer (`{path, directory, fileName, sizeBytes, fromCache, downloadKey}`).
-    static func from(_ raw: [String: AnySendable]) -> MediaSaveOutcome {
-        let path = (raw["path"]?.value as? String) ?? ""
-        let directory = (raw["directory"]?.value as? String) ?? (path as NSString).deletingLastPathComponent
-        guard !path.isEmpty else { return .failed(MediaSaveCopy.failed) }
-        return .saved(directory: directory, path: path)
+    static func from(_ raw: UserFileDownloadResult) -> MediaSaveOutcome {
+        guard !raw.path.isEmpty else { return .failed(MediaSaveCopy.failed) }
+        return .saved(directory: raw.directory, path: raw.path)
     }
 
     /// A failed save: a folder that can no longer be written is worth saying; anything else is "try again".
@@ -148,17 +146,17 @@ struct DownloadLocationState: Equatable, Sendable {
     }
 
     /// Nil when the answer names no folder.
-    init?(_ raw: [String: AnySendable]) {
-        let directory = ((raw["directory"]?.value as? String) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+    init?(_ raw: UserDownloadDirectory) {
+        let directory = raw.directory.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !directory.isEmpty else { return nil }
         self.directory = directory
-        isCustom = (raw["isCustom"]?.value as? Bool) ?? false
+        isCustom = raw.isCustom
     }
 
     var label: String { DownloadLocationLabel.label(directory: directory) }
 }
 
-/// The core media cache as `media.cache_stats` reports it (snake_case on the wire).
+/// The core media cache as `media.cache_stats` reports it.
 struct MediaCacheUsage: Equatable, Sendable {
     var totalBytes: Int64
     var entryCount: Int
@@ -168,23 +166,10 @@ struct MediaCacheUsage: Equatable, Sendable {
         self.totalBytes = totalBytes; self.entryCount = entryCount; self.maxBytes = maxBytes
     }
 
-    /// Nil when the answer carries no size.
-    init?(_ raw: [String: AnySendable]) {
-        func number(_ keys: String...) -> Int64? {
-            for key in keys {
-                let value = raw[key]?.value
-                if let n = value as? Int64 { return n }
-                if let n = value as? Int { return Int64(n) }
-                if let n = value as? UInt64 { return Int64(clamping: n) }
-                if let n = value as? Double { return Int64(n) }
-                if let n = value as? NSNumber { return n.int64Value }
-            }
-            return nil
-        }
-        guard let total = number("total_bytes", "totalBytes") else { return nil }
-        totalBytes = max(0, total)
-        entryCount = Int(max(0, number("entry_count", "entryCount") ?? 0))
-        maxBytes = number("max_bytes", "maxBytes")
+    init(_ raw: MediaCacheStats) {
+        totalBytes = max(0, raw.totalBytes)
+        entryCount = Int(clamping: max(0, raw.entryCount))
+        maxBytes = Int64(clamping: raw.maxBytes)
     }
 
     /// `12.3 MB / 256.0 MB · 4 files` — the kit's byte format, the same on every platform.
@@ -248,17 +233,9 @@ struct PictureAccess: Equatable, Sendable {
         self.localPath = localPath; self.url = url
     }
 
-    init(_ raw: [String: AnySendable]) {
-        func text(_ value: Any?) -> String? {
-            let unwrapped = (value as? AnySendable)?.value ?? value
-            guard let string = (unwrapped as? String)?.trimmingCharacters(in: .whitespacesAndNewlines),
-                  !string.isEmpty else { return nil }
-            return string
-        }
-        localPath = text(raw["localPath"]?.value) ?? text(raw["local_path"]?.value)
-        let remoteRaw = raw["remote"]?.value
-        let remote = (remoteRaw as? [String: AnySendable]).map { $0.mapValues { $0.value as Any } }
-            ?? (remoteRaw as? [String: Any]) ?? [:]
-        url = text(remote["url"]) ?? text(remote["cdnUrl"]) ?? text(remote["cdn_url"])
+    init(_ raw: MediaResolvedAccess) {
+        let path = raw.localPath?.trimmingCharacters(in: .whitespacesAndNewlines)
+        localPath = path?.isEmpty == false ? path : nil
+        url = [raw.remote?.url, raw.remote?.cdnUrl].compactMap { $0 }.first { !$0.isEmpty }
     }
 }

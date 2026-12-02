@@ -108,15 +108,6 @@ enum MessageBuilder {
                 thumbnailUrl: payloadString(payload, "thumbnailUrl", default: ""),
                 siteName: payloadString(payload, "siteName", default: "Flare")
             ))
-        case .createMiniProgram:
-            return try await client.messageBuilder.buildMiniProgram(BuildMiniProgramMessageRequest(
-                conversationId: conversationId,
-                appId: payloadString(payload, "appId", default: "flare-mini"),
-                pagePath: payloadString(payload, "pagePath", default: "/"),
-                title: payloadString(payload, "title", default: "Flare Mini Program"),
-                thumbnailUrl: payloadString(payload, "thumbnailUrl", default: ""),
-                extra: ["source": "ios-example"]
-            ))
         case .createForward:
             // 必须传**完整消息**而不是 id 存根：转发载荷要把原文嵌进去，
             // 核心侧的 forward_item_from_source 会读 content / senderId / conversationId。
@@ -148,43 +139,11 @@ enum MessageBuilder {
                 quotedTextPreview: quotedTextPreview,
                 quotedContent: quotedContent
             ))
-        case .createTask:
-            return try await client.messageBuilder.buildTask(BuildTaskMessageRequest(
-                conversationId: conversationId,
-                taskId: payloadString(payload, "taskId", default: "task-\(Date().timeIntervalSince1970)"),
-                title: payloadString(payload, "title", default: "Task"),
-                status: payloadString(payload, "status", default: "todo"),
-                participantUserIds: payloadStringArray(payload, "participantUserIds")
-            ))
-        case .createVote:
-            return try await client.messageBuilder.buildVote(BuildVoteMessageRequest(
-                conversationId: conversationId,
-                voteId: payloadString(payload, "voteId", default: "vote-\(Date().timeIntervalSince1970)"),
-                title: payloadString(payload, "title", default: "Vote"),
-                options: payloadStringArray(payload, "options", default: ["A", "B"]),
-                participantUserIds: payloadStringArray(payload, "participantUserIds")
-            ))
-        case .createSchedule:
-            let start = Int64(Date().addingTimeInterval(1800).timeIntervalSince1970 * 1000)
-            return try await client.messageBuilder.buildSchedule(BuildScheduleMessageRequest(
-                conversationId: conversationId,
-                scheduleId: payloadString(payload, "scheduleId", default: "schedule-\(Date().timeIntervalSince1970)"),
-                title: payloadString(payload, "title", default: "Schedule"),
-                startTimeMs: Int64(payloadInt(payload, "startTimeMs", default: Int(start))),
-                endTimeMs: Int64(payloadInt(payload, "endTimeMs", default: Int(start + 3_600_000))),
-                participantUserIds: payloadStringArray(payload, "participantUserIds")
-            ))
         case .createNotification:
             return try await client.messageBuilder.buildNotification(BuildNotificationMessageRequest(
                 conversationId: conversationId,
                 title: payloadString(payload, "title", default: "Notification"),
                 body: payloadString(payload, "body", default: "Notification from Apple SDK")
-            ))
-        case .createAnnouncement:
-            return try await client.messageBuilder.buildAnnouncement(BuildAnnouncementMessageRequest(
-                conversationId: conversationId,
-                title: payloadString(payload, "title", default: "Announcement"),
-                body: payloadString(payload, "body", default: "Announcement from Apple SDK")
             ))
         case .createPlaceholder:
             return try await client.messageBuilder.buildPlaceholder(BuildPlaceholderMessageRequest(

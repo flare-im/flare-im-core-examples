@@ -12,7 +12,7 @@ private enum ComposerPanel {
 }
 
 private enum ComposerMoreKind {
-    case file, video, location, card, task, schedule, poll, link, miniProgram, topic, notification, announcement
+    case file, video, location, card, link, topic, notification
 }
 
 struct ComposerView: View {
@@ -90,9 +90,9 @@ struct ComposerView: View {
         return Set(actionKinds.keys).subtracting(hidden)
     }
 
-    private var actionKinds: [String: ComposerMoreKind] { ["file": .file, "video": .video, "location": .location, "card": .card, "task": .task, "schedule": .schedule, "poll": .poll, "link": .link, "miniProgram": .miniProgram, "topic": .topic, "notification": .notification, "announcement": .announcement] }
+    private var actionKinds: [String: ComposerMoreKind] { ["file": .file, "video": .video, "location": .location, "card": .card, "link": .link, "topic": .topic, "notification": .notification] }
     private var composerActions: [FlareComposerAction] {
-        [("file", "File", "file"), ("video", "Video", "video"), ("location", "Location", "location"), ("card", "Card", "card"), ("task", "Task", "check"), ("schedule", "Schedule", "calendar"), ("poll", "Vote", "poll"), ("link", "Link", "link"), ("miniProgram", "Mini program", "mini-app"), ("topic", "Topic", "tag"), ("notification", "Notification", "notification"), ("announcement", "Announcement", "announcement")]
+        [("file", "File", "file"), ("video", "Video", "video"), ("location", "Location", "location"), ("card", "Card", "card"), ("link", "Link", "link"), ("topic", "Topic", "tag"), ("notification", "Notification", "notification")]
             .filter { visibleActionIds.contains($0.0) }
             .map { FlareComposerAction(id: $0.0, label: NSLocalizedString($0.1, comment: ""), icon: $0.2) }
     }
@@ -139,22 +139,12 @@ struct ComposerView: View {
             formDraft = ComposerFormDraft(kind: .location)
         case .card:
             formDraft = ComposerFormDraft(kind: .card)
-        case .task:
-            formDraft = ComposerFormDraft(kind: .task)
-        case .schedule:
-            formDraft = ComposerFormDraft(kind: .schedule)
-        case .poll:
-            formDraft = ComposerFormDraft(kind: .poll)
         case .link:
             formDraft = ComposerFormDraft(kind: .link)
-        case .miniProgram:
-            formDraft = ComposerFormDraft(kind: .miniProgram)
         case .topic:
             text = text.isEmpty ? String(localized: "#topic ") : "\(text) \(String(localized: "#topic "))"
         case .notification:
             formDraft = ComposerFormDraft(kind: .notification)
-        case .announcement:
-            formDraft = ComposerFormDraft(kind: .announcement)
         }
     }
 

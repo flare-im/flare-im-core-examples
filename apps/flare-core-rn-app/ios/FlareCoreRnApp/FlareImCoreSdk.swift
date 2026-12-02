@@ -7,7 +7,6 @@ private typealias ErrorFreeFn = @convention(c) (UnsafePointer<FlareError>?) -> V
 private typealias CreateFn = @convention(c) () -> FlareHandle
 private typealias ReleaseFn = @convention(c) (FlareHandle) -> Void
 private typealias HardResetFn = @convention(c) () -> Void
-private typealias StateFn = @convention(c) (FlareHandle) -> Int32
 private typealias BoolFn = @convention(c) (FlareHandle) -> Bool
 private typealias Async0Fn = @convention(c) (FlareHandle, UnsafeMutableRawPointer?, FlareResultCallback) -> Int32
 private typealias AsyncJsonFn = @convention(c) (
@@ -80,7 +79,6 @@ private final class FlareFfiSymbols {
   let create: CreateFn
   let release: ReleaseFn
   let hardReset: HardResetFn
-  let state: StateFn
   let isConnected: BoolFn
   let sessionActive: BoolFn
   let sdkInit: AsyncJsonFn
@@ -109,7 +107,6 @@ private final class FlareFfiSymbols {
     create = try Self.load(handle, "flare_sdk_create")
     release = try Self.load(handle, "flare_sdk_release")
     hardReset = try Self.load(handle, "flare_sdk_hard_reset")
-    state = try Self.load(handle, "flare_sdk_state")
     isConnected = try Self.load(handle, "flare_sdk_is_connected")
     sessionActive = try Self.load(handle, "flare_sdk_session_active")
     sdkInit = try Self.load(handle, "flare_sdk_init")
@@ -221,8 +218,6 @@ final class FlareImCoreSdk: NSObject {
       resolve(ffi.isConnected(try requireHandle()) ? "true" : "false")
     case "sdk.session_active":
       resolve(ffi.sessionActive(try requireHandle()) ? "true" : "false")
-    case "connection.get_state":
-      resolve(try encodeJson(connectionState(ffi.state(try requireHandle()))))
     default:
       try invokeAsync(descriptor, requestJson: requestJson, resolve: resolve, reject: reject)
     }
@@ -471,15 +466,5 @@ final class FlareImCoreSdk: NSObject {
   private func optionalStringField(_ map: [String: Any], _ key: String) -> String? {
     let value = stringField(map, key)
     return value.isEmpty ? nil : value
-  }
-
-  private func connectionState(_ code: Int32) -> String {
-    switch code {
-    case 1: return "connecting"
-    case 2: return "connected"
-    case 3: return "ready"
-    case 4: return "reconnecting"
-    default: return "disconnected"
-    }
   }
 }

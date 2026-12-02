@@ -1,8 +1,8 @@
-import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flare_core_flutter_app/domain/entities/message.dart';
 import 'package:flare_core_flutter_app/domain/repositories/i_message_repository.dart';
 import 'package:flare_core_flutter_app/infrastructure/mappers/sdk_model_mapper.dart';
 import 'package:flare_core_flutter_app/infrastructure/sdk/flare_core_sdk_wrapper.dart';
+import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 
 class MessageRepositoryImpl implements IMessageRepository {
   final SdkWrapper _sdk;
@@ -135,7 +135,7 @@ class MessageRepositoryImpl implements IMessageRepository {
     final id = messageId.trim();
     if (id.isEmpty) return null;
     final message = await _sdk.getMessage({'messageId': id});
-    if (message.serverId.trim().isEmpty && message.clientMsgId.trim().isEmpty) {
+    if (message == null) {
       return null;
     }
     return SdkModelMapper.messageFromCore(message);

@@ -14,13 +14,8 @@ enum ComposerFormKind: String, Identifiable {
     case video
     case location
     case card
-    case task
-    case schedule
-    case poll
     case link
-    case miniProgram
     case notification
-    case announcement
 
     var id: String { rawValue }
 
@@ -30,13 +25,8 @@ enum ComposerFormKind: String, Identifiable {
         case .video: return .createVideo
         case .location: return .createLocation
         case .card: return .createCard
-        case .task: return .createTask
-        case .schedule: return .createSchedule
-        case .poll: return .createVote
         case .link: return .createLinkCard
-        case .miniProgram: return .createMiniProgram
         case .notification: return .createNotification
-        case .announcement: return .createAnnouncement
         }
     }
 
@@ -46,13 +36,8 @@ enum ComposerFormKind: String, Identifiable {
         case .video: return String(localized: "Send video")
         case .location: return String(localized: "Send location")
         case .card: return String(localized: "Send contact")
-        case .task: return String(localized: "Send task")
-        case .schedule: return String(localized: "Send schedule")
-        case .poll: return String(localized: "Send poll")
         case .link: return String(localized: "Send link")
-        case .miniProgram: return String(localized: "Send mini program")
         case .notification: return String(localized: "Send notification")
-        case .announcement: return String(localized: "Send announcement")
         }
     }
 
@@ -62,13 +47,8 @@ enum ComposerFormKind: String, Identifiable {
         case .video: return "video"
         case .location: return "location"
         case .card: return "card"
-        case .task: return "task"
-        case .schedule: return "schedule"
-        case .poll: return "poll"
         case .link: return "link"
-        case .miniProgram: return "mini"
         case .notification: return "notice"
-        case .announcement: return "announce"
         }
     }
 
@@ -78,19 +58,14 @@ enum ComposerFormKind: String, Identifiable {
         case .video: return String(localized: "Provide the video ID and caption")
         case .location: return String(localized: "Send a place name, address, and coordinates")
         case .card: return String(localized: "Send a contact or business card")
-        case .task: return String(localized: "Send a task title and participants")
-        case .schedule: return String(localized: "Send a title, time, location, and participants")
-        case .poll: return String(localized: "Send a question and options")
         case .link: return String(localized: "Send a link URL and card description")
-        case .miniProgram: return String(localized: "Send a mini program entry")
         case .notification: return String(localized: "Send a notification title and body")
-        case .announcement: return String(localized: "Send an announcement title and body")
         }
     }
 
     var preferredSheetHeight: CGFloat {
         switch self {
-        case .schedule, .poll, .location:
+        case .location:
             return 560
         default:
             return 500
@@ -196,30 +171,11 @@ struct ComposerInputFormSheet: View {
             inputField(String(localized: "Name"), placeholder: String(localized: "Contact card title"), text: $title)
             inputField(String(localized: "Description"), placeholder: String(localized: "Role, team, or note"), text: $detail)
             identifierField(String(localized: "Business ID"), placeholder: "card-id", text: $extra)
-        case .task:
-            inputField(String(localized: "Task title"), placeholder: String(localized: "e.g. Review the iOS composer"), text: $title)
-            identifierField(String(localized: "Participants"), placeholder: String(localized: "Separate IDs with spaces or commas"), text: $participants)
-        case .schedule:
-            inputField(String(localized: "Title / name"), placeholder: String(localized: "e.g. Product review"), text: $title)
-            DatePicker("Start time", selection: $startDate, displayedComponents: [.date, .hourAndMinute])
-                .font(.subheadline)
-            DatePicker("End time", selection: $endDate, displayedComponents: [.date, .hourAndMinute])
-                .font(.subheadline)
-            inputField(String(localized: "Venue"), placeholder: String(localized: "Room or online link"), text: $detail)
-            identifierField(String(localized: "Participants"), placeholder: String(localized: "Separate IDs with spaces or commas"), text: $participants)
-        case .poll:
-            inputField(String(localized: "Poll title"), placeholder: String(localized: "e.g. Pick a release time"), text: $title)
-            multilineField(String(localized: "Options"), placeholder: String(localized: "One option per line"), text: $detail)
-            identifierField(String(localized: "Participants"), placeholder: String(localized: "Optional — separate IDs with spaces or commas"), text: $participants)
         case .link:
             identifierField(String(localized: "Link"), placeholder: "https://", text: $title)
             inputField(String(localized: "Title"), placeholder: String(localized: "Card title"), text: $detail)
             inputField(String(localized: "Description"), placeholder: String(localized: "Card summary"), text: $extra)
-        case .miniProgram:
-            identifierField(String(localized: "Mini program ID"), placeholder: "app-id", text: $title)
-            inputField(String(localized: "Title"), placeholder: String(localized: "Entry title"), text: $detail)
-            identifierField(String(localized: "Page path"), placeholder: "/pages/home", text: $extra)
-        case .notification, .announcement:
+        case .notification:
             inputField(String(localized: "Title"), placeholder: String(localized: "Enter a title"), text: $title)
             multilineField(String(localized: "Body"), placeholder: String(localized: "Enter the body"), text: $detail)
         }
@@ -251,46 +207,15 @@ struct ComposerInputFormSheet: View {
                 "title": trimmed(title, fallback: String(localized: "Contact")),
                 "subtitle": trimmed(detail, fallback: currentUserId ?? "")
             ]
-        case .task:
-            return [
-                "title": trimmed(title, fallback: String(localized: "Task")),
-                "participantUserIds": participants
-            ]
-        case .schedule:
-            let location = detail.trimmingCharacters(in: .whitespacesAndNewlines)
-            let displayTitle = location.isEmpty ? trimmed(title, fallback: String(localized: "Schedule")) : "\(trimmed(title, fallback: String(localized: "Schedule"))) · \(location)"
-            return [
-                "title": displayTitle,
-                "startTimeMs": Int(startDate.timeIntervalSince1970 * 1000),
-                "endTimeMs": Int(max(endDate.timeIntervalSince1970, startDate.addingTimeInterval(30 * 60).timeIntervalSince1970) * 1000),
-                "participantUserIds": participants
-            ]
-        case .poll:
-            return [
-                "title": trimmed(title, fallback: String(localized: "Vote")),
-                "options": optionList,
-                "participantUserIds": participants
-            ]
         case .link:
             return [
                 "url": trimmed(title, fallback: "https://flare.local"),
                 "title": trimmed(detail, fallback: title),
                 "description": trimmed(extra, fallback: "")
             ]
-        case .miniProgram:
-            return [
-                "appId": trimmed(title, fallback: "flare-mini"),
-                "title": trimmed(detail, fallback: String(localized: "Mini program")),
-                "pagePath": trimmed(extra, fallback: "/")
-            ]
         case .notification:
             return [
                 "title": trimmed(title, fallback: String(localized: "Notice")),
-                "body": trimmed(detail, fallback: "")
-            ]
-        case .announcement:
-            return [
-                "title": trimmed(title, fallback: String(localized: "Announcement")),
                 "body": trimmed(detail, fallback: "")
             ]
         }
@@ -298,11 +223,9 @@ struct ComposerInputFormSheet: View {
 
     private var isValid: Bool {
         switch draft.kind {
-        case .poll:
-            return !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && optionList.count >= 2
         case .link:
             return URL(string: title.trimmingCharacters(in: .whitespacesAndNewlines)) != nil
-        case .notification, .announcement:
+        case .notification:
             return !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !detail.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         default:
             return !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty

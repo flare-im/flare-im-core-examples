@@ -142,12 +142,28 @@ final class SettingsViewModel: ObservableObject {
     /// 核心存着的设置。它的版本随写入带回去：别的设备同时改过时整次写入被拒。
     private var storedAlerts: UserNotificationSettings?
     private var savingAlerts = false
+    private var alertUpdates: (any EventSubscription)?
+    private weak var alertClient: (any FlareImClientProtocol)?
 
     /// 读一次（设置页出现时）；正在写的时候不读，写完自会带回存好的值。
     func refreshAlertSettings() async {
         guard let client = session.client, !savingAlerts else { return }
+        if client !== alertClient {
+            alertUpdates?.unsubscribe()
+            alertClient = client
+            storedAlerts = nil
+            alertSettingsLoaded = false
+            alertPreferences = FlareNotificationAlertPreferences()
+            alertUpdates = client.events.onNotificationSettingsUpdated { [weak self, weak client] _ in
+                Task { @MainActor [weak self, weak client] in
+                    guard let self, let client, client === self.session.client else { return }
+                    await self.refreshAlertSettings()
+                }
+            }
+        }
         do {
-            adoptAlerts(try await client.notification.getSettings())
+            let read = try await client.notification.getSettings()
+            if client === session.client, let value = read.value { adoptAlerts(value) }
         } catch {
             environment.appendLab("notification.getSettings", status: "error", detail: FlareFormatters.errorText(error))
         }
@@ -174,7 +190,7 @@ final class SettingsViewModel: ObservableObject {
             } catch {
                 environment.appendLab("notification.updateSettings", status: "error", detail: FlareFormatters.errorText(error))
                 alertPreferences = FlareNotificationAlertPreferences(stored, keeping: alertPreferences.quietHours)
-                if let fresh = try? await client.notification.getSettings() { adoptAlerts(fresh) }
+                if let fresh = try? await client.notification.getSettings().value { adoptAlerts(fresh) }
                 return false
             }
         }
@@ -182,6 +198,7 @@ final class SettingsViewModel: ObservableObject {
     }
 
     private func adoptAlerts(_ settings: UserNotificationSettings) {
+        guard settings.settingsVersion >= (storedAlerts?.settingsVersion ?? 0) else { return }
         storedAlerts = settings
         alertPreferences = FlareNotificationAlertPreferences(settings, keeping: alertPreferences.quietHours)
         alertSettingsLoaded = true

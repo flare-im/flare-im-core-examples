@@ -67,9 +67,8 @@ class MediaSaveDeviceTest {
         assertEquals(PNG_1X1.size.toLong(), file.length())
 
         // The cache root the app sets (`absolutePath`) took effect, and the statistics answer snake_case —
-        // read as camelCase the settings row said "—".
         val raw = sdk.media.getMediaCacheStats()
-        assertEquals("$dataDir/media-cache", raw["effective_root"])
+        assertEquals("$dataDir/media-cache", raw.effectiveRoot)
         val stats = mediaCacheStatsFrom(raw)
         assertNotNull(stats.totalBytes)
         assertNotNull(stats.maxBytes)

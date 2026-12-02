@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flare_core_flutter_app/application/bus/event_bus.dart';
 import 'package:flare_core_flutter_app/application/providers/auth_state_provider.dart';
 import 'package:flare_core_flutter_app/application/providers/conversation_state_provider.dart';
@@ -14,6 +13,7 @@ import 'package:flare_core_flutter_app/domain/entities/message.dart';
 import 'package:flare_core_flutter_app/domain/value_objects/conversation_type.dart';
 import 'package:flare_core_flutter_app/infrastructure/mappers/sdk_model_mapper.dart';
 import 'package:flare_core_flutter_app/infrastructure/sdk/flare_core_sdk_wrapper.dart';
+import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -353,38 +353,6 @@ class ImOutboundFacade {
       title: title,
       subtitle: subtitle,
       avatar: avatar,
-    );
-  }
-
-  Future<void> chatSendTask(
-    String conversationId, {
-    required String taskId,
-    required String title,
-    String? status,
-    List<String>? participantUserIds,
-  }) {
-    return _messages(conversationId).sendTask(
-      taskId: taskId,
-      title: title,
-      status: status,
-      participantUserIds: participantUserIds,
-    );
-  }
-
-  Future<void> chatSendSchedule(
-    String conversationId, {
-    required String scheduleId,
-    required String title,
-    required int startTimeMs,
-    required int endTimeMs,
-    List<String>? participantUserIds,
-  }) {
-    return _messages(conversationId).sendSchedule(
-      scheduleId: scheduleId,
-      title: title,
-      startTimeMs: startTimeMs,
-      endTimeMs: endTimeMs,
-      participantUserIds: participantUserIds,
     );
   }
 

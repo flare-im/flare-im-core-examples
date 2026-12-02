@@ -58,11 +58,6 @@ import com.flare.im.ui.FlarePlaceholderContent
 import com.flare.im.ui.FlareStickerContent
 import com.flare.im.ui.FlareTextContent
 import com.flare.im.ui.FlareVideoContent
-import com.flare.im.ui.FlarePollContent
-import com.flare.im.ui.FlareTaskContent
-import com.flare.im.ui.FlareCalendarContent
-import com.flare.im.ui.FlareMiniAppContent
-import com.flare.im.ui.FlareAnnouncementContent
 import com.flare.im.ui.FlareLinkCardContent
 import com.flare.im.ui.FlareMessageActionAvailability
 import com.flare.im.ui.FlareMessageMenuEntry
@@ -214,32 +209,15 @@ internal fun com.flare.im.model.entity.MessageContent?.toPresentationContent(
             stickerId = content.str("stickerId", "id"),
         )
         MessageContentType.EMOJI -> FlareEmojiContent(content.str("emoji", "key") ?: fallback)
-        MessageContentType.CARD ->
+        MessageContentType.CARD, MessageContentType.APP_CARD ->
             FlareCardContent(
                 content.str("title", "name") ?: fallback,
-                content.str("subtitle", "description"),
+                content.str("subtitle", "description", "summary"),
                 content.str("thumbnailUrl", "imageUrl"),
             )
         MessageContentType.LINK_CARD -> FlareLinkCardContent(
             url = content.str("url").orEmpty(), title = content.str("title") ?: fallback,
             description = content.str("description", "summary"), imageUrl = content.str("thumbnailUrl", "imageUrl"))
-        MessageContentType.VOTE -> FlarePollContent(
-            id = content.str("voteId").orEmpty(), title = content.str("headline", "title") ?: fallback,
-            options = (content.data["options"] as? List<*>)?.filterIsInstance<String>().orEmpty())
-        MessageContentType.TASK -> FlareTaskContent(
-            id = content.str("taskId").orEmpty(), title = content.str("title") ?: fallback,
-            detail = content.str("detail", "description").orEmpty(),
-            done = (content.data["metadata"] as? Map<*, *>)?.get("done").toString() == "true")
-        MessageContentType.SCHEDULE -> FlareCalendarContent(
-            id = content.str("scheduleId").orEmpty(), title = content.str("title") ?: fallback,
-            timeRange = content.str("timeRange").orEmpty())
-        MessageContentType.MINI_PROGRAM -> FlareMiniAppContent(
-            appId = content.str("appId").orEmpty(), title = content.str("title") ?: fallback,
-            pagePath = content.str("pagePath").orEmpty(), thumbnailUrl = content.str("thumbnailUrl"),
-            description = content.str("description"))
-        MessageContentType.ANNOUNCEMENT -> FlareAnnouncementContent(
-            id = content.str("announcementId").orEmpty(), title = content.str("headline", "title") ?: fallback,
-            body = content.str("body").orEmpty())
         MessageContentType.SYSTEM, MessageContentType.NOTIFICATION ->
             FlareNotificationContent(fallback)
         MessageContentType.CUSTOM, MessageContentType.PLACEHOLDER ->

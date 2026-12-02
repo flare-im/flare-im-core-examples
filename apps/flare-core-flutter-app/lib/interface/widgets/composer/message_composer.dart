@@ -1,7 +1,5 @@
 import 'dart:async';
 
-import 'package:flare_core_flutter_update/flare_core_flutter_update.dart'
-    show FlareUpdateScope;
 import 'package:flare_core_flutter_app/application/providers/chat_outbound_provider.dart';
 import 'package:flare_core_flutter_app/application/providers/locale_provider.dart';
 import 'package:flare_core_flutter_app/infrastructure/media/plain_text_markdown_detect.dart';
@@ -10,6 +8,8 @@ import 'package:flare_core_flutter_app/interface/widgets/composer/composer_model
 import 'package:flare_core_flutter_app/interface/widgets/composer/composer_sheets.dart';
 import 'package:flare_core_flutter_app/interface/widgets/composer/draft_idle_scheduler.dart';
 import 'package:flare_core_flutter_app/shared/i18n/flare_messages.dart';
+import 'package:flare_core_flutter_update/flare_core_flutter_update.dart'
+    show FlareUpdateScope;
 import 'package:flare_im_ui/flare_im_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -345,12 +345,6 @@ class MessageComposerState extends ConsumerState<MessageComposer> {
           icon: 'location',
         ),
         FlareComposerAction(id: 'contactCard', label: _c.contact, icon: 'card'),
-        FlareComposerAction(
-          id: 'schedule',
-          label: _c.schedule,
-          icon: 'calendar',
-        ),
-        FlareComposerAction(id: 'task', label: _c.task, icon: 'check'),
       ],
       onAction: (action) {
         if (action.id == 'file') {

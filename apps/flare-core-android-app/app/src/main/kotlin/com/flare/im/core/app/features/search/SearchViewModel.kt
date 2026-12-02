@@ -21,7 +21,7 @@ data class SearchDraft(
     val includeRecalled: Boolean = false,
 )
 
-/** 搜索特性 ViewModel：searchMessages / ByQuery / InConversation。 */
+/** 搜索特性 ViewModel：searchMessagesByQuery。 */
 class SearchViewModel(
     private val session: AppSession,
     private val environment: AppEnvironment,
@@ -39,7 +39,7 @@ class SearchViewModel(
     fun search() = scope.launch {
         val d = _draft.value
         val conversationId = if (d.conversationScoped) environment.selectedConversationId.value else null
-        environment.run("message.search") {
+        environment.run("message.search_by_query") {
             val sdk = client ?: error("Login before searching messages")
             val query = MessageSearchQuery(
                 conversationId = conversationId,
@@ -51,13 +51,9 @@ class SearchViewModel(
                 senderId = d.senderId.ifBlank { null },
                 toTime = null,
             )
-            val response = when {
-                conversationId != null -> sdk.messages.searchMessagesInConversation(query)
-                d.senderId.isNotBlank() -> sdk.messages.searchMessagesByQuery(query)
-                else -> sdk.messages.searchMessages(query)
-            }
+            val response = sdk.messages.searchMessagesByQuery(query)
             _results.value = SdkModelMapper.messagesFromCore(response.messages)
-            environment.appendLab("message.search", "ok", "${_results.value.size} results")
+            environment.appendLab("message.search_by_query", "ok", "${_results.value.size} results")
         }
     }
 }

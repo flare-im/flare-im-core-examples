@@ -14,7 +14,7 @@ export const filters: Array<{ label: string; value: ConversationFilter }> = [
 export const quickEmoji = ['😀', '👍', '🔥', '❤️', '🎉', '🙏'];
 export const stickerPacks = ['Flare', 'Ready', 'Ship', 'Ack'];
 export const sdkEvents = [
-  `connection.${ConnectionEventName.Ready}`,
+  `connection.${ConnectionEventName.Status}`,
   'conversation.updated',
   `message.${MessageEventName.ReceivedBatch}`,
   `message.${MessageEventName.SendAck}`,

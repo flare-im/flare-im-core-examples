@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flare_core_flutter_app/application/services/media_storage_service.dart';
 import 'package:flare_core_flutter_app/domain/repositories/i_media_repository.dart';
 import 'package:flare_core_flutter_app/domain/value_objects/media_storage.dart';
@@ -8,6 +7,7 @@ import 'package:flare_core_flutter_app/domain/value_objects/message_content.dart
 import 'package:flare_core_flutter_app/infrastructure/platform/download_location_host.dart';
 import 'package:flare_core_flutter_app/infrastructure/repositories/media_repository_impl.dart';
 import 'package:flare_core_flutter_app/infrastructure/sdk/flare_core_sdk_wrapper.dart';
+import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -237,7 +237,7 @@ void main() {
         const PictureAccess(url: 'https://cdn.example/1?sig'),
       );
       expect(
-        mediaCacheBytesFromCore({'total_bytes': 2726297, 'entry_count': 5}),
+        mediaCacheBytesFromCore({'totalBytes': 2726297, 'entryCount': 5}),
         2726297,
       );
       expect(mediaCacheBytesFromCore({}), isNull);
@@ -333,27 +333,27 @@ final class _RecordingMediaApi implements core.MediaApi {
   final List<(String, Map<String, Object?>)> calls = [];
 
   @override
-  Future<Map<String, Object?>> resolveMediaAccess(
+  Future<core.MediaResolvedAccess> resolveMediaAccess(
     Map<String, Object?> request,
   ) async {
     calls.add(('resolveMediaAccess', request));
-    return {'source': 'remote'};
+    return const core.MediaResolvedAccess(source: 'remote');
   }
 
   @override
-  Future<Map<String, Object?>> setUserDownloadDirectory(
+  Future<core.UserDownloadDirectory> setUserDownloadDirectory(
     Map<String, Object?> request,
   ) async {
     calls.add(('setUserDownloadDirectory', request));
-    return {'directory': '/d', 'defaultDirectory': '/d', 'isCustom': false};
+    return const core.UserDownloadDirectory(directory: '/d', defaultDirectory: '/d');
   }
 
   @override
-  Future<Map<String, Object?>> downloadToUserDirectory(
+  Future<core.UserFileDownloadResult> downloadToUserDirectory(
     Map<String, Object?> request,
   ) async {
     calls.add(('downloadToUserDirectory', request));
-    return {'path': '/d/a.pdf', 'directory': '/d', 'fileName': 'a.pdf'};
+    return const core.UserFileDownloadResult(path: '/d/a.pdf', directory: '/d', fileName: 'a.pdf');
   }
 
   @override

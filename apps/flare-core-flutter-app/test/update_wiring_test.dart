@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
-import 'package:flare_core_flutter_update/flare_core_flutter_update.dart';
 import 'package:flare_core_flutter_app/application/providers/locale_provider.dart';
 import 'package:flare_core_flutter_app/infrastructure/sdk/flare_core_sdk_wrapper.dart';
 import 'package:flare_core_flutter_app/interface/router/app_router.dart';
 import 'package:flare_core_flutter_app/interface/widgets/composer/message_composer.dart';
 import 'package:flare_core_flutter_app/shared/i18n/flare_locale.dart';
+import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
+import 'package:flare_core_flutter_update/flare_core_flutter_update.dart';
 import 'package:flare_im_ui/flare_im_ui.dart'
     show FlareComposer, FlareStrings, flareStringsEnglish;
 import 'package:flutter/material.dart';

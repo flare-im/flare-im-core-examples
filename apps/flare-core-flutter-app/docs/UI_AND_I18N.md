@@ -38,7 +38,7 @@
 
 - 全局：`/search`（更多菜单 → 搜索消息）
 - 会话内：`/chat/:id/search`（聊天页更多 → 搜索消息）
-- SDK：`searchMessagesByQuery` / `searchMessagesInConversation`
+- SDK：`searchMessagesByQuery`
 
 ## 会话详情
 

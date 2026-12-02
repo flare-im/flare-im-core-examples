@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flare_core_flutter_app/application/bus/event_bus.dart';
 import 'package:flare_core_flutter_app/application/providers/active_chat_stack_provider.dart';
 import 'package:flare_core_flutter_app/application/providers/auth_state_provider.dart';
@@ -13,6 +12,7 @@ import 'package:flare_core_flutter_app/application/providers/sdk_runtime_status_
 import 'package:flare_core_flutter_app/domain/entities/conversation.dart';
 import 'package:flare_core_flutter_app/domain/entities/message.dart';
 import 'package:flare_core_flutter_app/infrastructure/mappers/sdk_model_mapper.dart';
+import 'package:flare_core_flutter_sdk/flare_core_flutter_sdk.dart' as core;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

@@ -67,16 +67,18 @@ final class FlareImCoreAppTests: XCTestCase {
         XCTAssertTrue(draft.trustConfig().isEmpty, "no private CA unless one is given")
     }
 
-    func testTheSignInFormCarriesTheTrustedCAAndNoAddress() {
+    func testInitUsesTheBuildEndpointsAndTrustedCA() throws {
         var draft = LoginDraft()
         draft.tlsCaCertPath = " /tmp/flare-server.crt "
-        let config = AppSession.sessionInitConfig(draft: draft, dataURL: URL(fileURLWithPath: "/tmp/x"),
-                                                  access: try! AppEndpoints.resolve(lookup: { _ in nil }, allowDevelopment: true))
+        let access = try AppEndpoints.resolve(lookup: { _ in nil }, allowDevelopment: true)
+        let request = AppSession.sessionInitConfig(draft: draft, dataURL: URL(fileURLWithPath: "/tmp/x"), access: access)
+        XCTAssertEqual(request["environment"]?.value as? String, "development")
+        let config = try XCTUnwrap(request["sdkConfig"]?.value as? [String: AnySendable])
         XCTAssertEqual(config["tlsCaCertPath"]?.value as? String, "/tmp/flare-server.crt")
-        let access = config["access"]?.value as? [String: Any]
-        XCTAssertEqual(access?["trustMode"] as? String, "development")
-        XCTAssertEqual(Set(config.keys), ["tlsCaCertPath", "dataUrl", "tenantId", "access", "auth", "platform", "runtime", "app"],
-                       "where to connect is the access object's; there is no address of its own")
+        let endpoints = try XCTUnwrap(config["endpoints"]?.value as? [String: Any])
+        XCTAssertEqual(endpoints["baseUrl"] as? String, access.endpoints["baseUrl"] as? String)
+        XCTAssertEqual(endpoints["websocketUrl"] as? String, access.endpoints["websocketUrl"] as? String)
+        XCTAssertEqual(Set(config.keys), ["tlsCaCertPath", "dataUrl", "tenantId", "endpoints", "auth", "platform", "runtime", "app"])
         XCTAssertEqual((config["app"]?.value as? [String: Any])?["channel"] as? String, "stable",
                        "the release manifest is picked by the app's channel")
     }
@@ -91,6 +93,7 @@ final class FlareImCoreAppTests: XCTestCase {
             remark: "  Alice  ",
             title: DisplayName(kind: .unnamed, entity: .person, idTail: ""),
             unreadCount: 3,
+            unreadState: ConversationUnreadState(unreadCount: 3, hasUnread: true),
             updatedAt: 100,
             updatedAtTs: 200
         )
@@ -132,6 +135,10 @@ final class FlareImCoreAppTests: XCTestCase {
             "participants": [[String: Any]](),
             "peerReadSeq": UInt64(0),
             "unreadCount": UInt64(0),
+            "unreadState": [
+                "unreadCount": UInt64(0), "mentionCount": UInt64(0), "mentionMe": false,
+                "lastReadSeq": UInt64(0), "maxSeq": UInt64(0), "hasUnread": false, "needsAttention": false,
+            ],
             "updatedAt": UInt64(1),
             "version": UInt64(1),
             "visibleAfterSeq": UInt64(0)
@@ -434,12 +441,7 @@ final class FlareImCoreAppTests: XCTestCase {
                 "width": 320,
                 "height": 180
             ],
-            uploaded: [
-                "fileId": AnySendable("media-image-1"),
-                "cdnUrl": AnySendable("https://cdn.example/image.jpg"),
-                "mimeType": AnySendable("image/jpeg"),
-                "size": AnySendable(Int64(42_000))
-            ]
+            uploaded: MediaUploadResponse(fileId: "media-image-1", mimeType: "image/jpeg", size: 42_000, cdnUrl: "https://cdn.example/image.jpg")
         )
 
         XCTAssertEqual(image["imageId"] as? String, "media-image-1")
@@ -457,10 +459,7 @@ final class FlareImCoreAppTests: XCTestCase {
                 "localPath": "/tmp/local-2.jpg",
                 "mimeType": "image/jpeg"
             ],
-            uploaded: [
-                "fileId": AnySendable("media-image-2"),
-                "url": AnySendable("https://cdn.example/image-2.jpg")
-            ]
+            uploaded: MediaUploadResponse(fileId: "media-image-2", mimeType: "image/jpeg", url: "https://cdn.example/image-2.jpg")
         )
         XCTAssertNil(uncaptainedImage["description"])
         XCTAssertEqual(
@@ -497,12 +496,7 @@ final class FlareImCoreAppTests: XCTestCase {
                 "durationMs": 3600,
                 "size": 10
             ],
-            uploaded: [
-                "file_id": AnySendable("media-audio-1"),
-                "url": AnySendable("https://media.example/audio.m4a"),
-                "mime_type": AnySendable("audio/mp4"),
-                "size": AnySendable(2048)
-            ]
+            uploaded: MediaUploadResponse(fileId: "media-audio-1", mimeType: "audio/mp4", size: 2048, url: "https://media.example/audio.m4a")
         )
 
         XCTAssertEqual(audio["audioId"] as? String, "media-audio-1")
@@ -526,14 +520,7 @@ final class FlareImCoreAppTests: XCTestCase {
                 "mimeType": "audio/webm",
                 "durationMs": 1200
             ],
-            uploaded: [
-                "data": AnySendable([
-                    "mediaId": AnySendable("media-audio-2"),
-                    "mediaUrl": AnySendable("https://media.example/audio-2.webm"),
-                    "contentType": AnySendable("audio/webm"),
-                    "fileSize": AnySendable(4096)
-                ])
-            ]
+            uploaded: MediaUploadResponse(fileId: "media-audio-2", mimeType: "audio/webm", size: 4096, url: "https://media.example/audio-2.webm")
         )
         XCTAssertEqual(alternateAudio["audioId"] as? String, "media-audio-2")
         XCTAssertEqual(alternateAudio["sourceUrl"] as? String, "https://media.example/audio-2.webm")
@@ -623,16 +610,19 @@ final class FlareImCoreAppTests: XCTestCase {
         XCTAssertNil(EmojiPresentation.stickerURL(packageId: "classic", stickerId: "../001"))
     }
 
-    func testMessageContentPresentationReadsSchedulePayload() {
-        let content = MessageContent(contentType: .schedule, data: [
-            "title": AnySendable("产品评审 · 会议室 A"),
-            "startTimeMs": AnySendable(Int64(1_800_000)),
-            "endTimeMs": AnySendable("3600000")
-        ])
-
-        XCTAssertEqual(content.stringValue("title"), "产品评审 · 会议室 A")
-        XCTAssertEqual(content.int64Value("startTimeMs"), 1_800_000)
-        XCTAssertEqual(content.int64Value("endTimeMs"), 3_600_000)
+    func testMessageContentPresentationReadsFilePayload() {
+        let sizes: [(AnySendable, Int64)] = [
+            (AnySendable(Int64(1_800_000)), 1_800_000),
+            (AnySendable("3600000"), 3_600_000),
+        ]
+        for (size, expected) in sizes {
+            let content = MessageContent(contentType: .file, data: [
+                "name": AnySendable("设计说明.pdf"),
+                "size": size,
+            ])
+            XCTAssertEqual(content.stringValue("name"), "设计说明.pdf")
+            XCTAssertEqual(content.int64Value("size"), expected)
+        }
     }
 
     func testRichTextPreviewPrefersPlainText() {

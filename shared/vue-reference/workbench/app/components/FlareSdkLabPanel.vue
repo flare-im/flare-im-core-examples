@@ -36,6 +36,7 @@ async function replaceEndpoints() {
       websocketUrl: endpoints.websocketUrl.trim(),
       quicUrl: endpoints.quicUrl.trim() || undefined,
       mediaBaseUrl: endpoints.mediaBaseUrl.trim() || undefined,
+      serviceBaseUrls: initialEndpoints.serviceBaseUrls,
     });
     replaceResult.value = `Endpoint revision ${revision}`;
   } catch (error) {
@@ -162,8 +163,8 @@ function back(): void {
             <FlareButton variant="secondary" :loading="sdk.labBusy.value" @click="sdk.runSessionOperation('runtime_health')">Runtime health</FlareButton>
             <FlareButton variant="secondary" :loading="sdk.labBusy.value" @click="sdk.runSessionOperation('prepare')">Prepare</FlareButton>
             <FlareButton variant="secondary" :loading="sdk.labBusy.value" @click="sdk.runSessionOperation('send_no_oss')">Send (no OSS)</FlareButton>
-            <FlareButton variant="secondary" type="warning" :loading="sdk.labBusy.value" @click="sdk.runSessionOperation('uninit')">Uninit</FlareButton>
-            <FlareButton variant="secondary" type="error" :loading="sdk.labBusy.value" @click="sdk.runSessionOperation('hard_reset')">Hard reset</FlareButton>
+            <FlareButton variant="warning" :loading="sdk.labBusy.value" @click="sdk.runSessionOperation('uninit')">Uninit</FlareButton>
+            <FlareButton variant="danger" :loading="sdk.labBusy.value" @click="sdk.runSessionOperation('hard_reset')">Hard reset</FlareButton>
           </div>
         </div>
         <div class="lab-field">

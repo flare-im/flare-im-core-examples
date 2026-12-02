@@ -120,26 +120,11 @@ struct MessageRow: View {
             return FlareStickerContent(url: content.mediaSourceURL?.absoluteString ?? content.stringValue("url") ?? "", packageId: content.stringValue("packageId", "package_id"), stickerId: content.stringValue("stickerId", "id"))
         case .emoji:
             return FlareEmojiContent(content.stringValue("emoji", "key") ?? content.previewText)
-        case .card:
-            return FlareCardContent(title: content.stringValue("title", "name") ?? content.previewText, subtitle: content.stringValue("subtitle", "description"), imageURL: content.stringValue("thumbnailUrl", "imageUrl"))
+        case .card, .appCard:
+            return FlareCardContent(title: content.stringValue("title", "name") ?? content.previewText, subtitle: content.stringValue("subtitle", "description", "summary"), imageURL: content.stringValue("thumbnailUrl", "imageUrl"))
         case .linkCard:
             return FlareLinkCardContent(url: content.stringValue("url") ?? "", title: content.stringValue("title") ?? content.previewText,
                 description: content.stringValue("description", "summary"), imageURL: content.stringValue("thumbnailUrl", "imageUrl"))
-        case .vote:
-            return FlarePollContent(id: content.stringValue("voteId") ?? "", title: content.stringValue("headline", "title") ?? content.previewText,
-                options: content.data["options"]?.value as? [String] ?? [])
-        case .task:
-            return FlareTaskContent(id: content.stringValue("taskId") ?? "", title: content.stringValue("title") ?? content.previewText,
-                detail: content.stringValue("detail", "description") ?? "", done: (content.data["metadata"]?.value as? [String: String])?["done"] == "true")
-        case .schedule:
-            return FlareCalendarContent(id: content.stringValue("scheduleId") ?? "", title: content.stringValue("title") ?? content.previewText,
-                timeRange: content.stringValue("timeRange") ?? "")
-        case .miniProgram:
-            return FlareMiniAppContent(appId: content.stringValue("appId") ?? "", title: content.stringValue("title") ?? content.previewText,
-                pagePath: content.stringValue("pagePath") ?? "", thumbnailUrl: content.stringValue("thumbnailUrl"), description: content.stringValue("description"))
-        case .announcement:
-            return FlareAnnouncementContent(id: content.stringValue("announcementId") ?? "", title: content.stringValue("headline", "title") ?? content.previewText,
-                body: content.stringValue("body") ?? "")
         case .system, .notification:
             return FlareNotificationContent(content.previewText)
         case .custom, .placeholder:

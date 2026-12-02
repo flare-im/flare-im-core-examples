@@ -18,11 +18,11 @@ class SdkManagedTokenTest {
     }
 
     @Test
-    fun `会话层把签发地址交给核心且不再本地签发`() {
+    fun `会话层使用接入点配置并且不再本地签发`() {
         val s = src("app/src/main/kotlin/com/flare/im/core/app/core/session/AppSession.kt")
         assertTrue(s.contains("put(\"auth\", emptyMap<String, Any>())"))
         assertFalse(s.contains("tokenEndpoint"))
-        assertTrue(s.contains("put(\"access\", access.access)"))
+        assertTrue(s.contains("put(\"endpoints\", access.endpoints)"))
         assertTrue(s.contains("if (pastedToken.isNotEmpty()) put(\"token\", pastedToken)"))
         assertFalse(s.contains("generateCoreToken"))
         assertFalse(s.contains("tokenSecret"))

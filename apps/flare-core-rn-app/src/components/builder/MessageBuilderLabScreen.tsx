@@ -12,13 +12,8 @@ const BUILDER_OPS: Array<{ op: MessageBuildOp; label: string }> = [
   { op: MessageBuildOp.CreateLocation, label: '位置' },
   { op: MessageBuildOp.CreateLinkCard, label: '链接卡片' },
   { op: MessageBuildOp.CreateCard, label: '卡片' },
-  { op: MessageBuildOp.CreateMiniProgram, label: '小程序' },
   { op: MessageBuildOp.CreateSystem, label: '系统消息' },
   { op: MessageBuildOp.CreateNotification, label: '通知' },
-  { op: MessageBuildOp.CreateAnnouncement, label: '公告' },
-  { op: MessageBuildOp.CreateVote, label: '投票' },
-  { op: MessageBuildOp.CreateTask, label: '任务' },
-  { op: MessageBuildOp.CreateSchedule, label: '日程' },
   { op: MessageBuildOp.CreateCustom, label: '自定义' },
   { op: MessageBuildOp.CreatePlaceholder, label: '占位' },
 ];

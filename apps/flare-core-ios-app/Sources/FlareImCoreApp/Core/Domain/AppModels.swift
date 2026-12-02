@@ -448,16 +448,11 @@ extension MessageContent {
         case .location: return "location"
         case .card: return "card"
         case .linkCard: return "linkCard"
-        case .miniProgram: return "miniProgram"
         case .richText: return "richText"
         case .quote: return "quote"
         case .forward: return "forward"
         case .thread: return "thread"
-        case .vote: return "vote"
-        case .task: return "task"
-        case .schedule: return "schedule"
-        case .announcement: return "announcement"
-        case .system, .notification, .custom, .placeholder, .text:
+        case .system, .notification, .custom, .placeholder, .text, .appCard:
             return nil
         }
     }

@@ -8,5 +8,5 @@ export function resolveCoreEndpoints(env: Record<string, unknown>): CoreEndpoint
   if (!baseUrl || !websocketUrl) throw new Error("Configure VITE_FLARE_CORE_API_URL and VITE_FLARE_WEBSOCKET_URL");
   const quicUrl = value("VITE_FLARE_QUIC_URL");
   const mediaBaseUrl = value("VITE_FLARE_MEDIA_BASE_URL");
-  return { baseUrl, websocketUrl, ...(quicUrl ? { quicUrl } : {}), ...(mediaBaseUrl ? { mediaBaseUrl } : {}) };
+  return { baseUrl, websocketUrl, serviceBaseUrls: {}, ...(quicUrl ? { quicUrl } : {}), ...(mediaBaseUrl ? { mediaBaseUrl } : {}) };
 }
