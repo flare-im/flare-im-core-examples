@@ -127,8 +127,8 @@ fun pictureAccessFrom(raw: MediaResolvedAccess?): PictureAccess = PictureAccess(
 data class PictureAccessEntry(val access: PictureAccess, val resolvedAtMs: Long, val rechecked: Boolean)
 
 /**
- * When a picture's last `media.resolve_access` answer is still good. The core caches a missed picture in the
- * background (`autoCache`), so a signed URL is asked again once, [RECHECK_MS] later, to pick up the local copy; after
+ * When a picture's last `media.resolve_access` answer is still good. A missed picture is cached by a non-blocking
+ * `media.cache_remote`, so a signed URL is asked again once, [RECHECK_MS] later, to pick up the local copy; after
  * that it stands until shortly before the link expires ([URL_TTL_MS]). A local copy stands while its file is there.
  */
 object PictureAccessPolicy {

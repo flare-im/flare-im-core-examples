@@ -305,8 +305,8 @@ final class MessagingViewModel: ObservableObject {
         }
     }
 
-    /// 看过的图片的本地副本（SDK 媒体缓存），按文件 id 记住；没有时拿短时 URL，核心在后台把它拉进缓存
-    /// （`media.resolve_access` + `autoCache`），之后再问就是本地路径 —— 看过的图不再重复下载。
+    /// 看过的图片的本地副本（SDK 媒体缓存），按文件 id 记住；没有时拿短时 URL（`media.resolve_access` 只读），
+    /// 再发一次不等待的 `media.cache_remote` 把它拉进缓存，之后再问就是本地路径 —— 看过的图不再重复下载。
     private var pictureCopies = LocalPictureCopies()
     private var pictureURLs: [String: (url: String, at: Date)] = [:]
     private static let pictureURLReuse: TimeInterval = 20
@@ -322,15 +322,28 @@ final class MessagingViewModel: ObservableObject {
         do {
             let access = PictureAccess(try await client.media.resolveMediaAccess([
                 "fileId": AnySendable(mediaId),
-                "expiresIn": AnySendable(3600),
-                "autoCache": AnySendable(true)
+                "expiresIn": AnySendable(3600)
             ]))
             pictureCopies.record(mediaId, localPath: access.localPath, now: now)
-            if access.localPath == nil, let url = access.url { pictureURLs[mediaId] = (url, now) }
+            if access.localPath == nil {
+                if let url = access.url { pictureURLs[mediaId] = (url, now) }
+                cacheRemoteMedia(mediaId)
+            }
             return access
         } catch {
             appendLab("media.resolve_access", status: "warn", detail: "\(mediaId): \(FlareFormatters.errorText(error))")
             return recent.map { PictureAccess(localPath: nil, url: $0) }
+        }
+    }
+
+    /// Keeps media shown from its URL for next time. Not awaited: the core caches each file once.
+    private func cacheRemoteMedia(_ mediaId: String) {
+        guard let client else { return }
+        Task {
+            _ = try? await client.media.cacheRemoteMedia([
+                "fileId": AnySendable(mediaId),
+                "expiresIn": AnySendable(3600)
+            ])
         }
     }
 
@@ -398,13 +411,13 @@ final class MessagingViewModel: ObservableObject {
             return directURL
         }
         guard let client else { return directURL }
-        // 本地副本优先（SDK 托管缓存：去重 + LRU + 离线）；没有就拿签名 URL，核心在后台把它拉进缓存。
+        // 本地副本优先（SDK 托管缓存：去重 + LRU + 离线）；没有就拿签名 URL，再不等待地把它拉进缓存。
         do {
             let resolved = try await client.media.resolveMediaAccess([
                 "fileId": AnySendable(mediaId),
-                "expiresIn": AnySendable(3600),
-                "autoCache": AnySendable(true)
+                "expiresIn": AnySendable(3600)
             ])
+            if resolved.localPath?.isEmpty ?? true { cacheRemoteMedia(mediaId) }
             if let url = displayURL(fromResolvedMediaAccess: resolved) {
                 return url
             }

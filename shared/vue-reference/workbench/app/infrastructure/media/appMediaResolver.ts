@@ -76,18 +76,26 @@ const PICTURE_KINDS = new Set(["image", "imageThumbnail", "imageGroupItem"]);
 /** One `blob:` URL per cached picture for the session, so re-renders do not mint new ones. */
 const webPictureUrls = new Map<string, string>();
 
+type CachingMedia = { cacheRemoteMedia(request: Record<string, unknown>): Promise<unknown> };
+
+/** Keeps a picture shown from its URL for next time. Not awaited: the SDK caches each file once. */
+function cacheForNextTime(media: CachingMedia, fileId: string, mediaUrl: string): void {
+  void media.cacheRemoteMedia({ fileId, mediaUrl }).catch(() => undefined);
+}
+
 async function webPictureUrl(
-  media: { resolveDisplayUrl(request: Record<string, unknown>): Promise<string> },
+  media: CachingMedia & { resolveDisplayUrl(request: Record<string, unknown>): Promise<string> },
   fileId: string,
   mediaUrl: string,
 ): Promise<string> {
   const known = webPictureUrls.get(fileId);
   if (known) return known;
-  const url = await media.resolveDisplayUrl({ fileId, mediaUrl, autoCache: true });
+  const url = await media.resolveDisplayUrl({ fileId, mediaUrl });
   if (url.startsWith("blob:")) {
     webPictureUrls.set(fileId, url);
     return url;
   }
+  cacheForNextTime(media, fileId, mediaUrl);
   return proxiedMediaUrl(url);
 }
 
@@ -111,8 +119,8 @@ export function createAppMediaResolver(sdk: FlareSdkContext): FlareMediaResolver
     const cached = cache.get(key);
     if (cached) return cached;
 
-    // Pictures are cached by the SDK as they are shown (`autoCache`): a picture seen once is read
-    // from this device afterwards — the local copy wins over the signed URL.
+    // Reads never cache; a picture shown from its URL is then cached by a non-blocking
+    // `cacheRemoteMedia`, so a picture seen once is read from this device afterwards.
     const picture = PICTURE_KINDS.has(request.kind);
     const media = sdk.client.media as typeof sdk.client.media & { revokeDisplayUrl?: (url: string) => void };
     const task = (
@@ -120,9 +128,10 @@ export function createAppMediaResolver(sdk: FlareSdkContext): FlareMediaResolver
         ? // Web: the SDK hands out its cached copy as a `blob:` URL, one per file for the session.
           webPictureUrl(media, fileId, directUrl ?? "")
         : media
-            .resolveMediaAccess({ fileId, mediaUrl: directUrl ?? "", autoCache: picture })
+            .resolveMediaAccess({ fileId, mediaUrl: directUrl ?? "" })
             .then((resolved) => {
               const resolvedLocalPath = pickLocalPath(resolved);
+              if (picture && !resolvedLocalPath) cacheForNextTime(media, fileId, directUrl ?? "");
               if (resolvedLocalPath && localPathResolver) return localPathResolver(resolvedLocalPath);
               const remoteUrl = pickRemoteUrl(resolved);
               return remoteUrl ? proxiedMediaUrl(remoteUrl) : "";

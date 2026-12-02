@@ -82,7 +82,7 @@ fun MessageRow(message: AppMessage, outgoing: Boolean, vm: MessagingViewModel) {
     var playbackIsVideo by remember { mutableStateOf(false) }
     // 保存到本机 is the core's; the saver says 正在保存… / 已保存到 … / why not.
     val saveMedia = rememberMediaSaver(vm)
-    // A picture is drawn from the core's cached copy once it has one (`media.resolve_access` with autoCache):
+    // A picture is drawn from the core's cached copy once it has one (`media.resolve_access`, then `media.cache_remote`):
     // seen pictures are not downloaded again. Only this answer ever becomes the kit's localPath.
     val picture by produceState<PictureAccess?>(null, message.appStableId) { value = vm.resolvePicture(message) }
     val mediaScope = rememberCoroutineScope()

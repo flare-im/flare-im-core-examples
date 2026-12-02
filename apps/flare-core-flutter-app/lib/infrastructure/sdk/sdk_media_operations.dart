@@ -88,18 +88,16 @@ mixin _SdkMediaOperations {
     );
   }
 
-  /// 本地缓存有就给本机路径（`source: local`, `localPath`），否则给短时地址
-  /// （`remote.url`）；[autoCache] 时核心再在后台把没缓存的文件存进本地缓存。
+  /// 只读：本地缓存有就给本机路径（`source: local`, `localPath`），否则给短时地址
+  /// （`remote.url`）。要留到下次用 [cacheRemoteMedia]。
   Future<Map<String, dynamic>> resolveMediaAccess(
     String fileId, {
     int expiresIn = 3600,
-    bool autoCache = false,
   }) async {
     return SdkModelMapper.mediaLabJson(
       await _client.media.resolveMediaAccess({
         'fileId': fileId,
         'expiresIn': expiresIn,
-        if (autoCache) 'autoCache': true,
       }),
     );
   }

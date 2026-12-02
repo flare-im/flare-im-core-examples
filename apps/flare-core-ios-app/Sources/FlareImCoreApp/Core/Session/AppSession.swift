@@ -58,7 +58,7 @@ final class AppSession: ObservableObject {
         try await subscribeNativeEvents(client)
 
         // 配置 SDK 托管的媒体磁盘缓存（LRU + 去重，核心已实现）：设根目录 + 上限，
-        // 之后看过的图片经 media.resolve_access(autoCache) 落到这里（离线可用、不重复下载）。
+        // 之后看过的图片经 media.cache_remote 落到这里（离线可用、不重复下载）。
         await configureMediaCache(client, dataURL: dataURL)
 
         currentUserId = draft.userId

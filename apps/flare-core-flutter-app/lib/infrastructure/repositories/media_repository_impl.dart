@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flare_core_flutter_app/domain/repositories/i_media_repository.dart';
 import 'package:flare_core_flutter_app/domain/value_objects/media_storage.dart';
 import 'package:flare_core_flutter_app/infrastructure/sdk/flare_core_sdk_wrapper.dart';
@@ -49,9 +51,12 @@ class MediaRepositoryImpl implements IMediaRepository {
   @override
   Future<PictureAccess> resolvePicture(String fileId) async {
     _requireSdk();
-    return pictureAccessFromCore(
-      await _sdk.resolveMediaAccess(fileId, autoCache: true),
-    );
+    final access = pictureAccessFromCore(await _sdk.resolveMediaAccess(fileId));
+    if (access.localPath == null) {
+      // Not awaited: the picture shows from its URL now; the core caches it once per file.
+      unawaited(_sdk.cacheRemoteMedia(fileId).then((_) {}, onError: (Object _) {}));
+    }
+    return access;
   }
 
   @override

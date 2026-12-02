@@ -12,7 +12,7 @@ abstract class IMediaRepository {
   Future<SavedMediaFile> saveToDownloadLocation(MediaSaveTarget target);
 
   /// 按核心里存的 id 取一张图：本地缓存有就给本机副本；没有就给短时地址，
-  /// 并由核心在后台把它缓存下来（`autoCache`）。
+  /// 并发一次不等待的 `media.cache_remote` 把它缓存下来。
   Future<PictureAccess> resolvePicture(String fileId);
 
   /// 本地媒体缓存占用的字节数（看过的图、存过的文件）。

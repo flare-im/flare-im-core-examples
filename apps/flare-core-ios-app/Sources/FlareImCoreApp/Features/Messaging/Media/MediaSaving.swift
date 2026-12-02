@@ -3,7 +3,7 @@ import FlareIMUI
 import Foundation
 
 // "Save to device", the download location and the picture cache on plain values. Saving and caching are the
-// core's (`media.download_to_user_directory`, `media.resolve_access` with `autoCache`, `media.cache_stats`);
+// core's (`media.download_to_user_directory`, `media.resolve_access` then `media.cache_remote`, `media.cache_stats`);
 // these rules only say what to ask for and how to word the answer.
 
 /// What one "save to device" asks the core for (`media.download_to_user_directory`).
@@ -181,9 +181,9 @@ struct MediaCacheUsage: Equatable, Sendable {
     }
 }
 
-/// The pictures the SDK media cache holds, by stored file id (`media.resolve_access` with `autoCache`).
+/// The pictures the SDK media cache holds, by stored file id (`media.resolve_access`, filled by `media.cache_remote`).
 ///
-/// A picture the cache does not hold yet is fetched into it in the background by the core; the row asks again
+/// A picture the cache does not hold yet is fetched into it by a non-blocking `media.cache_remote`; the row asks again
 /// on a later appearance and draws the local copy from then on. It is asked at most every ``retryAfter``
 /// seconds and ``maxAsks`` times, so a picture too large to cache keeps its web address.
 struct LocalPictureCopies {

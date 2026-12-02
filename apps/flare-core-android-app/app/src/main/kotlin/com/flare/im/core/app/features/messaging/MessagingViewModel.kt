@@ -278,7 +278,7 @@ class MessagingViewModel(
      * 解析媒体展示地址。失败兜底直链。
      */
     suspend fun resolveMediaUrl(message: AppMessage): String? {
-        // A picture: the core's cached copy when there is one, else its signed URL (the core caches it meanwhile).
+        // A picture: the core's cached copy when there is one, else its signed URL (cached meanwhile, see resolvePicture).
         resolvePicture(message)?.let { access -> (access.localPath ?: access.url)?.let { return it } }
         val data = message.core.content?.data ?: return null
         fun pick(keys: List<String>): String? {
@@ -312,9 +312,9 @@ class MessagingViewModel(
     private val pictureAccess = java.util.concurrent.ConcurrentHashMap<String, PictureAccessEntry>()
 
     /**
-     * Where [message]'s picture is drawn from — `media.resolve_access` with `autoCache`: the core's cached copy when
-     * there is one, else a signed URL while the core caches the picture in the background, so a picture seen once is
-     * not downloaded again. Null for a message without a stored picture id, or when the core cannot answer.
+     * Where [message]'s picture is drawn from — `media.resolve_access` (a pure read): the core's cached copy when there
+     * is one, else a signed URL, and then a non-blocking `media.cache_remote` keeps the picture, so a picture seen once
+     * is not downloaded again. Null for a message without a stored picture id, or when the core cannot answer.
      */
     suspend fun resolvePicture(message: AppMessage): PictureAccess? {
         val fileId = pictureFileIdOf(message.core.content) ?: return null
@@ -325,12 +325,16 @@ class MessagingViewModel(
                 cached, now, localExists = cached.access.localPath?.let { java.io.File(it).isFile } ?: false,
             )
         ) return cached.access
-        val answer = runCatching { sdk.media.resolveMediaAccess(mapOf("fileId" to fileId, "autoCache" to true)) }
+        val answer = runCatching { sdk.media.resolveMediaAccess(mapOf("fileId" to fileId)) }
             .onFailure { environment.appendLab("media.resolve_access", "error", it.message ?: "$it") }
             .getOrNull()
             ?.let(::pictureAccessFrom)
             ?.takeIf { it.localPath != null || it.url != null }
             ?: return cached?.access?.takeIf { it.localPath == null }
+        if (answer.localPath == null) {
+            // Not awaited: the picture shows from its URL now; the core caches it once per file.
+            scope.launch { runCatching { sdk.media.cacheRemoteMedia(mapOf("fileId" to fileId)) } }
+        }
         pictureAccess[fileId] = PictureAccessPolicy.next(cached, answer, now)
         return answer
     }

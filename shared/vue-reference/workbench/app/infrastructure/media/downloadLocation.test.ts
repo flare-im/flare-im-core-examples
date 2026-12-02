@@ -16,6 +16,7 @@ function nativeMedia(overrides: Partial<Record<string, unknown>> = {}) {
     setUserDownloadDirectory: vi.fn(async () => ({})),
     getMediaCacheStats: vi.fn(async () => ({ totalBytes: 2048 })),
     resolveMediaAccess: vi.fn(async () => ({ source: "remote", remote: { url: "https://cdn/x.png?sig=1" } })),
+    cacheRemoteMedia: vi.fn(async () => ({})),
     ...overrides,
   } as unknown as MediaApi & Record<string, ReturnType<typeof vi.fn>>;
 }
@@ -62,7 +63,7 @@ describe("download location", () => {
 describe("app media resolver", () => {
   const sdk = (media: unknown) => ({ client: { media }, currentUserId: { value: "u1" }, loggedIn: { value: true } }) as never;
 
-  it("asks the SDK to cache pictures and prefers the local copy", async () => {
+  it("prefers the local copy and never asks a read to cache", async () => {
     configureAppMediaLocalPathResolver((path: string) => `asset://localhost${path}`);
     const media = nativeMedia({
       resolveMediaAccess: vi.fn(async () => ({ source: "local", localPath: "/cache/a.png", remote: { url: "https://cdn/a.png?sig=1" } })),
@@ -71,9 +72,19 @@ describe("app media resolver", () => {
     await expect(resolve({ kind: "image", fileId: "11111111-2222-3333-4444-555555555555" })).resolves.toBe(
       "asset://localhost/cache/a.png",
     );
-    expect(media.resolveMediaAccess).toHaveBeenCalledWith(expect.objectContaining({ autoCache: true }));
+    expect(media.resolveMediaAccess).not.toHaveBeenCalledWith(expect.objectContaining({ autoCache: expect.anything() }));
+    expect(media.cacheRemoteMedia).not.toHaveBeenCalled();
+  });
+
+  it("caches a remote picture once it is shown, but not other media", async () => {
+    const media = nativeMedia();
+    const resolve = createAppMediaResolver(sdk(media));
     await resolve({ kind: "video", fileId: "11111111-2222-3333-4444-555555555556" });
-    expect(media.resolveMediaAccess).toHaveBeenLastCalledWith(expect.objectContaining({ autoCache: false }));
+    expect(media.cacheRemoteMedia).not.toHaveBeenCalled();
+    await resolve({ kind: "image", fileId: "11111111-2222-3333-4444-555555555558" });
+    expect(media.cacheRemoteMedia).toHaveBeenCalledWith(
+      expect.objectContaining({ fileId: "11111111-2222-3333-4444-555555555558" }),
+    );
   });
 
   it("on the web hands out the SDK's cached blob once per picture", async () => {
@@ -84,6 +95,13 @@ describe("app media resolver", () => {
     await expect(resolve(request)).resolves.toBe("blob:http://localhost/1");
     await expect(resolve(request)).resolves.toBe("blob:http://localhost/1");
     expect(display).toHaveBeenCalledTimes(1);
-    expect(display).toHaveBeenCalledWith(expect.objectContaining({ autoCache: true }));
+    expect(media.cacheRemoteMedia).not.toHaveBeenCalled();
+  });
+
+  it("on the web caches a picture shown from its signed URL", async () => {
+    const media = nativeMedia({ resolveDisplayUrl: vi.fn(async () => "https://cdn/y.png?sig=1"), revokeDisplayUrl: vi.fn() });
+    const resolve = createAppMediaResolver(sdk(media));
+    await resolve({ kind: "image", fileId: "11111111-2222-3333-4444-555555555559" });
+    expect(media.cacheRemoteMedia).toHaveBeenCalledTimes(1);
   });
 });

@@ -161,13 +161,13 @@ void main() {
       final media = _RecordingMediaApi();
       final sdk = SdkWrapper(client: _FakeFlareImClient(media));
 
-      await sdk.resolveMediaAccess('img-1', autoCache: true);
+      await sdk.resolveMediaAccess('img-1');
       expect(media.calls.last.$1, 'resolveMediaAccess');
-      expect(media.calls.last.$2, {
-        'fileId': 'img-1',
-        'expiresIn': 3600,
-        'autoCache': true,
-      });
+      expect(media.calls.last.$2, {'fileId': 'img-1', 'expiresIn': 3600});
+
+      await sdk.cacheRemoteMedia('img-1');
+      expect(media.calls.last.$1, 'cacheRemoteMedia');
+      expect(media.calls.last.$2, {'fileId': 'img-1', 'expiresIn': 3600});
 
       await sdk.setUserDownloadDirectory(null);
       expect(media.calls.last.$1, 'setUserDownloadDirectory');
@@ -338,6 +338,14 @@ final class _RecordingMediaApi implements core.MediaApi {
   ) async {
     calls.add(('resolveMediaAccess', request));
     return const core.MediaResolvedAccess(source: 'remote');
+  }
+
+  @override
+  Future<core.MediaCacheEntry> cacheRemoteMedia(
+    Map<String, Object?> request,
+  ) async {
+    calls.add(('cacheRemoteMedia', request));
+    return const core.MediaCacheEntry(fileId: 'img-1', localPath: '/c/img-1');
   }
 
   @override
