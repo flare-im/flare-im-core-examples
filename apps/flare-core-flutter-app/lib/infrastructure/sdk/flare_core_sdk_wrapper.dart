@@ -266,8 +266,11 @@ final class SdkWrapper with _SdkMediaOperations, _SdkMessageOperations {
   Future<core.UserNotificationSettings?> notificationSettings() async =>
       (await _client.notification.getSettings()).value;
 
-  core.EventSubscription onNotificationSettingsUpdated(void Function() refresh) =>
-      _client.events.onNotificationSettingsUpdated((_) => refresh());
+  /// Like every listener here, one added before the client exists is attached once [init]
+  /// creates it.
+  core.EventSubscription onNotificationSettingsUpdated(
+    void Function() refresh,
+  ) => addEventListener(_NotificationSettingsListener(refresh));
 
   /// 部分更新用户级通知设置，返回存好的完整设置；基于的版本过期时整次被拒。
   Future<core.UserNotificationSettings> updateNotificationSettings(
@@ -670,6 +673,17 @@ final class SdkWrapper with _SdkMediaOperations, _SdkMessageOperations {
   /// The initialization overlay includes the platform's app metadata.
   @visibleForTesting
   Map<String, Object?>? get lastInitConfigForTest => _lastInitConfig;
+}
+
+final class _NotificationSettingsListener extends core.FlareImEventListener {
+  _NotificationSettingsListener(this._refresh);
+
+  final void Function() _refresh;
+
+  @override
+  void onNotificationSettingsUpdated(
+    core.NotificationSettingsUpdatedEvent event,
+  ) => _refresh();
 }
 
 /// A listener added before the client existed; [attach] binds it to the
