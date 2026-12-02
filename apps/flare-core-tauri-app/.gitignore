@@ -35,3 +35,6 @@ Thumbs.db
 *.swo
 
 /temp-data/
+
+# Build outputs copied from the engine bindings
+native/artifacts/

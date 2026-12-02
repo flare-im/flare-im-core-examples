@@ -36,3 +36,6 @@ Thumbs.db
 soak/*.out
 soak/*.jsonl
 soak/*-report.json
+
+# Build outputs copied from the engine bindings
+native/artifacts/
