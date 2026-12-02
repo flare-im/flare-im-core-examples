@@ -146,7 +146,7 @@ private fun CoreWorkbench(sdk: FlareImClient, dataUrl: String) {
             }
             try {
                 val upload = sdk.media.uploadFile(mapOf("absolutePath" to temp.absolutePath))
-                val fileId = checkNotNull(upload["fileId"] as? String) { "Media service returned no file ID" }
+                val fileId = upload.fileId.also { check(it.isNotBlank()) { "Media service returned no file ID" } }
                 val message = sdk.messageBuilder.buildFile(BuildFileMessageRequest(conversation.conversationId, fileId))
                 sdk.messages.sendMessage(SendMessageRequest(message))
                 refresh()
@@ -195,7 +195,7 @@ private fun CoreWorkbench(sdk: FlareImClient, dataUrl: String) {
                     }
                     Input(peer, { peer = it }, placeholder = "Peer user ID")
                     Button("Open chat", disabled = busy || peer.isBlank(), onClick = { action {
-                        selected = sdk.conversations.getOneConversation(mapOf("sourceId" to peer.trim(), "conversationType" to "single"))
+                        selected = sdk.conversations.getOrCreateConversation(mapOf("sourceId" to peer.trim(), "conversationType" to "single"))
                         refresh()
                     } })
                 }

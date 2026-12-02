@@ -48,7 +48,7 @@ private struct CoreWorkbench: View {
                     }
                     InputView(text: $peer, placeholder: "Peer user ID")
                     ButtonView(label: "Open chat", disabled: busy || peer.isEmpty) { action {
-                        conversation = try await sdk.conversations.getOneConversation([
+                        conversation = try await sdk.conversations.getOrCreateConversation([
                             "sourceId": AnySendable(peer), "conversationType": AnySendable("single")
                         ])
                         try await refresh(sdk)
@@ -88,7 +88,8 @@ private struct CoreWorkbench: View {
                 let scoped = url.startAccessingSecurityScopedResource()
                 defer { if scoped { url.stopAccessingSecurityScopedResource() } }
                 let uploaded = try await sdk.media.uploadFile(["absolutePath": AnySendable(url.path)])
-                guard let fileID = uploaded["fileId"]?.value as? String else { throw CocoaError(.fileReadUnknown) }
+                let fileID = uploaded.fileId
+                guard !fileID.isEmpty else { throw CocoaError(.fileReadUnknown) }
                 let message = try await sdk.messageBuilder.buildFile(.init(conversationId: conversation.conversationId, fileId: fileID))
                 _ = try await sdk.messages.sendMessage(.init(message: message), callback: nil)
                 try await refresh(sdk)

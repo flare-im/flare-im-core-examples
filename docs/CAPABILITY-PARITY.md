@@ -59,7 +59,7 @@ web / uni / tauri 三列数值相同，因为它们共享同一套 Vue UI。三�
 
 **iOS** —— 五个 ViewModel 加 `Core/Session/AppLifecycle` 协议，视图层不直接调用 store；平台相关代码收敛在 `Core/Platform/`（Image / Clipboard / AudioSession），`#if canImport` 集中而非散落；`MessageBuilder` 独立于 `MessagingViewModel`；`FlareDesign` 提供 `Radius` / `Spacing`（4pt 网格）/ `Typography` 标尺。
 
-复核为等价覆盖而非缺口的操作：`pinMessage` / `unpinMessage` / `markMessage` / `unmarkMessage`（用 `*ById`）、`listConversations`（用 paginated）、`getMessage`（用 `getRawMessage`）、`getConversation` / `getMultipleConversations`（用 `getOneConversation`）、`subscribeEventsBatch`（用 `subscribeEvents`）、`openConversationTimeline`（用 `views.openTimeline`）、`createTextMessage` / `dispatchMessage`（经 send / builder）、`editRichDocByMessageId`（有 `editTextByMessageId`）、`listConversationsByQuery` / `listConversationsIncludingArchived`（paginated 变体）。
+复核为等价覆盖而非缺口的操作：`pinMessage` / `unpinMessage` / `markMessage` / `unmarkMessage`（用 `*ById`）、`listConversations`（用 paginated）、`getMessage`（用 `getRawMessage`）、`getConversation` / `getMultipleConversations`（用 `getOrCreateConversation`）、`subscribeEventsBatch`（用 `subscribeEvents`）、`openConversationTimeline`（用 `views.openTimeline`）、`createTextMessage` / `dispatchMessage`（经 send / builder）、`editRichDocByMessageId`（有 `editTextByMessageId`）、`listConversationsByQuery` / `listConversationsIncludingArchived`（paginated 变体）。
 
 `session.connect` 记为 `·`：连接由 `client.init` + `client.login` 隐式建立，代码中没有独立的 `connect()` 调用，登录后读 `client.connection.getStatus()`，之后跟随 `connection://status`。
 
@@ -99,9 +99,9 @@ web / uni / tauri 三列数值相同，因为它们共享同一套 Vue UI。三�
 | conversations.clearLocalChatHistory | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | conversations.deleteConversation | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | conversations.getConversation | ✓ | · | · | · | · | · |
-| conversations.getGroupConversationByUserIds | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| conversations.getOrCreateGroupConversationByUserIds | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | conversations.getMultipleConversations | ✓ | · | · | · | · | · |
-| conversations.getOneConversation | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| conversations.getOrCreateConversation | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | conversations.listConversations | ✓ | ✓ | · | ✓ | ✓ | ✓ |
 | conversations.listConversationsByQuery | ✓ | · | · | ✓ | ✓ | ✓ |
 | conversations.listConversationsIncludingArchived | ✓ | ✓ | · | ✓ | ✓ | ✓ |
@@ -164,9 +164,7 @@ web / uni / tauri 三列数值相同，因为它们共享同一套 Vue UI。三�
 | messages.pinMessageById | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | messages.recallMessage | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | messages.removeReaction | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| messages.searchMessages | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | messages.searchMessagesByQuery | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| messages.searchMessagesInConversation | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | messages.sendMessage | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | messages.sendMessageNoOss | ✓ | ✓ | ✓ | · | · | · |
 | messages.setTyping | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

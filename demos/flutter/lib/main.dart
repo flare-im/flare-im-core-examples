@@ -152,8 +152,8 @@ class _CoreWorkbenchState extends State<CoreWorkbench> {
     final path = selection?.files.single.path;
     if (path == null) return;
     final uploaded = await sdk.media.uploadFile({'absolutePath': path});
-    final fileId = uploaded['fileId'];
-    if (fileId is! String || fileId.isEmpty) {
+    final fileId = uploaded.fileId;
+    if (fileId.isEmpty) {
       throw StateError('Media service returned no file ID');
     }
     final message = await sdk.messageBuilder.buildFile(
@@ -263,7 +263,7 @@ class _CoreWorkbenchState extends State<CoreWorkbench> {
               label: 'Open chat',
               disabled: busy,
               onPressed: () => perform(() async {
-                final row = await sdk.conversations.getOneConversation({
+                final row = await sdk.conversations.getOrCreateConversation({
                   'sourceId': peer.text.trim(),
                   'conversationType': 'single',
                 });
