@@ -6,8 +6,8 @@ interface ImportMetaEnv {
   readonly VITE_FLARE_WEBSOCKET_URL?: string;
   readonly VITE_FLARE_QUIC_URL?: string;
   readonly VITE_FLARE_MEDIA_BASE_URL?: string;
-  /** The tenant (platform app id); "0" when unset. */
-  readonly VITE_FLARE_TENANT_ID?: string;
+  /** The app id; "0" when unset. */
+  readonly VITE_FLARE_APP_ID?: string;
   /** Integer build number reported on CONNECT (`app.build`), injected by the Flare Vite config. */
   readonly VITE_FLARE_APP_BUILD?: string;
   /** Update channel (`app.channel`, stable or beta), injected by the Flare Vite config; the core defaults to stable. */

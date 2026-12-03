@@ -21,14 +21,14 @@ export interface LoginFormState {
   /** A connect token the host already holds (app-hosted); empty lets the SDK issue and renew one (SDK-managed). */
   token: string;
   dataUrl: string;
-  tenantId: string;
+  appId: string;
 }
 
 export type SdkRuntimeStatus = "browser-wasm" | "browser-unavailable" | "tauri-native" | "electron-native" | "uni-native";
 
 export interface LoginIdentity {
   userId: string;
-  tenantId: string;
+  appId: string;
 }
 
 export interface RuntimeEventLogItem {
@@ -174,13 +174,13 @@ export function readLoginEnvText(value: string | undefined, fallback: string): s
   return normalized || fallback;
 }
 
-export function normalizeLoginIdentityForSdk(input: Pick<LoginFormState, "userId" | "tenantId">): LoginIdentity {
+export function normalizeLoginIdentityForSdk(input: Pick<LoginFormState, "userId" | "appId">): LoginIdentity {
   const userId = String(input.userId ?? "").trim();
   if (!userId) {
     throw new Error("userId is required");
   }
-  const tenantId = String(input.tenantId ?? "").trim() || "0";
-  return { userId, tenantId };
+  const appId = String(input.appId ?? "").trim() || "0";
+  return { userId, appId };
 }
 
 export function presenceStatusFromCoreDto(input: unknown): string {
@@ -208,7 +208,7 @@ export function makeFormDefaults(env: Record<string, string | undefined>): Login
     userId: readLoginEnvText(env.VITE_FLARE_USER_ID, ""),
     token: "",
     dataUrl: readLoginEnvText(env.VITE_FLARE_DATA_URL, ""),
-    tenantId: readLoginEnvText(env.VITE_FLARE_TENANT_ID, "0"),
+    appId: readLoginEnvText(env.VITE_FLARE_APP_ID, "0"),
   };
 }
 
@@ -219,7 +219,7 @@ export function makeFormDefaults(env: Record<string, string | undefined>): Login
  */
 export interface SavedSessionProfile {
   userId: string;
-  tenantId: string;
+  appId: string;
   /** Empty for an SDK-managed session: the SDK issues a new connect token when it resumes. */
   token: string;
   dataUrl: string;
@@ -252,7 +252,7 @@ export function loadSavedSessionProfile(): SavedSessionProfile | undefined {
     if (!userId) return undefined;
     return {
       userId,
-      tenantId: String(parsed.tenantId ?? "").trim() || "0",
+      appId: String(parsed.appId ?? "").trim() || "0",
       token: String(parsed.token ?? "").trim(),
       dataUrl: String(parsed.dataUrl ?? "").trim(),
       savedAtMs: Number(parsed.savedAtMs) || 0,

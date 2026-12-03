@@ -128,7 +128,7 @@ function dispatchMappedEvent(listener: SessionEventListener, payload: unknown): 
 
 export function bindFlareSessionEvents(options: SessionBridgeOptions): () => void {
   const listener: SessionEventListener = {
-    // The one connection signal. Kicked, expired, an update required or a suspended tenant arrive as
+    // The one connection signal. Kicked, expired, an update required or a suspended app arrive as
     // `actionRequired`: the session stays (readable locally) and the kit's notice offers the way out.
     onConnectionStatusChanged: (status) => {
       options.connectionStatus.value = status;

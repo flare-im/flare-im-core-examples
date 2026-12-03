@@ -145,7 +145,7 @@ const softAskOpen = computed(() =>
   && !softAskAnswered.value);
 
 function account(): string {
-  return `${sdk.form.tenantId.trim() || "0"}/${sdk.currentUserId.value.trim()}`;
+  return `${sdk.form.appId.trim() || "0"}/${sdk.currentUserId.value.trim()}`;
 }
 
 function softAskKey(owner: string): string {

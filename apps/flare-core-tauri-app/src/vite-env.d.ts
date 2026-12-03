@@ -6,8 +6,8 @@ interface ImportMetaEnv {
   readonly VITE_FLARE_WEBSOCKET_URL?: string;
   readonly VITE_FLARE_QUIC_URL?: string;
   readonly VITE_FLARE_MEDIA_BASE_URL?: string;
-  /** The tenant (platform app id); "0" when unset. */
-  readonly VITE_FLARE_TENANT_ID?: string;
+  /** The app id; "0" when unset. */
+  readonly VITE_FLARE_APP_ID?: string;
   /** The private CA for TLS endpoints given in the access configuration (a local gateway's self-signed QUIC). */
   readonly VITE_FLARE_TLS_CA_CERT_PATH?: string;
   /** Integer build number (`app.build`), injected by the Flare Vite config: without it the core checks for no update. */

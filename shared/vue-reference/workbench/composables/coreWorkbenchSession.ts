@@ -136,16 +136,16 @@ export function createCoreWorkbenchSession({
 
   /**
    * The init request of one session: where to connect and the host's own settings come from the build
-   * (`options.sdkConfig`), the tenant and data root from the sign-in. Two ways to authenticate: app-hosted, a
+   * (`options.sdkConfig`), the app and data root from the sign-in. Two ways to authenticate: app-hosted, a
    * connect token the host already holds is used as it is; SDK-managed, without one the SDK issues the connect token
    * through the core API of the access point it is on and renews it before expiry. The client never signs tokens
    * itself (that would put the signing key in the browser).
    */
-  function coreSdkConfig(request: { dataUrl: string; tenantId: string; token: string }) {
+  function coreSdkConfig(request: { dataUrl: string; appId: string; token: string }) {
     const sdkConfig: SdkConfig = {
       ...options.sdkConfig(),
       dataUrl: request.dataUrl,
-      tenantId: request.tenantId,
+      appId: request.appId,
       ...(request.token ? {} : { auth: {} }),
     };
     return { environment: import.meta.env.DEV ? "development" : "production", sdkConfig };
@@ -156,7 +156,7 @@ export function createCoreWorkbenchSession({
     if (initialized.value) return true;
     if (endpointConfigError.value || hasSavedSession()) return false;
     try {
-      await client.init(coreSdkConfig({ dataUrl: form.dataUrl, tenantId: form.tenantId, token: "" }));
+      await client.init(coreSdkConfig({ dataUrl: form.dataUrl, appId: form.appId, token: "" }));
       return true;
     } catch (error) {
       log("init_before_sign_in_failed", errorMessage(error));
@@ -166,8 +166,8 @@ export function createCoreWorkbenchSession({
 
   /**
    * Initializes the SDK ahead of any sign-in, so the update center runs on the sign-in page too: where to connect is
-   * the build's, and the tenant here is only the form's default. Answers whether the SDK is initialized; a sign-in
-   * initializes again with its own tenant, and a saved session initializes on its way in.
+   * the build's, and the app here is only the form's default. Answers whether the SDK is initialized; a sign-in
+   * initializes again with its own app, and a saved session initializes on its way in.
    */
   function initBeforeSignIn(): Promise<boolean> {
     initBeforeSignInRun ??= initForSignInPage().then((ready) => {
@@ -179,13 +179,13 @@ export function createCoreWorkbenchSession({
 
   async function initAndLoginCore(request: {
     dataUrl: string;
-    tenantId: string;
+    appId: string;
     userId: string;
     token: string;
   }): Promise<{ session: CoreSessionSnapshot; diagnostics: CoreDiagnosticsSnapshot; messageBuildCatalog: readonly MessageBuildCatalogEntry[] }> {
     const token = request.token.trim();
     const sdkConfig = coreSdkConfig({ ...request, token });
-    // The sign-in page's init must not land after this one and put the default tenant back.
+    // The sign-in page's init must not land after this one and put the default app back.
     await initBeforeSignInRun;
     await resetCoreSessionForLogin();
     await withTimeout(
@@ -245,7 +245,7 @@ export function createCoreWorkbenchSession({
       // The protocol and the access point are the core's choice, per the build's access configuration.
       const snapshot = await initAndLoginCore({
         dataUrl: form.dataUrl,
-        tenantId: identity.tenantId,
+        appId: identity.appId,
         userId: identity.userId,
         token,
       });
@@ -290,7 +290,7 @@ export function createCoreWorkbenchSession({
   function savedSessionProfileFromForm(identity: LoginIdentity, token: string): SavedSessionProfile {
     return {
       userId: identity.userId,
-      tenantId: identity.tenantId,
+      appId: identity.appId,
       token,
       dataUrl: form.dataUrl,
       savedAtMs: Date.now(),
@@ -299,7 +299,7 @@ export function createCoreWorkbenchSession({
 
   function applySavedSessionToForm(profile: SavedSessionProfile): void {
     form.userId = profile.userId;
-    form.tenantId = profile.tenantId;
+    form.appId = profile.appId;
     form.token = profile.token;
     if (profile.dataUrl) form.dataUrl = profile.dataUrl;
   }
@@ -336,7 +336,7 @@ export function createCoreWorkbenchSession({
     try {
       applySavedSessionToForm(profile);
       // SDK 托管会话(空 token)热恢复同样交给 SDK 签发,与登录路径 initAndLoginCore 一致。
-      await client.init(coreSdkConfig({ dataUrl: form.dataUrl, tenantId: profile.tenantId, token: profile.token }));
+      await client.init(coreSdkConfig({ dataUrl: form.dataUrl, appId: profile.appId, token: profile.token }));
       await client.events.subscribeEvents({ sources: [...sdkEventSources] });
       await withTimeout(
         client.prepare({ userId: profile.userId, token: profile.token }),
@@ -409,7 +409,7 @@ export function createCoreWorkbenchSession({
         form.token = "";
         persistSavedSessionProfile(
           savedSessionProfileFromForm(
-            { userId: profile.userId, tenantId: profile.tenantId },
+            { userId: profile.userId, appId: profile.appId },
             "",
           ),
         );
@@ -530,7 +530,7 @@ export function createCoreWorkbenchSession({
   function applyLoginIdentity(): LoginIdentity {
     const identity = normalizeLoginIdentityForSdk(form);
     form.userId = identity.userId;
-    form.tenantId = identity.tenantId;
+    form.appId = identity.appId;
     return identity;
   }
 

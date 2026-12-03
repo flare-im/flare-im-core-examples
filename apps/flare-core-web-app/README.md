@@ -72,7 +72,7 @@ UI code. Use isolated test accounts for destructive or send workflows.
 
 Set `VITE_FLARE_CORE_API_URL` and `VITE_FLARE_WEBSOCKET_URL` for a production build. `VITE_FLARE_MEDIA_BASE_URL` is optional and defaults to the Core API. Development runs use the local stack at `http://127.0.0.1:50050` and `ws://127.0.0.1:60051`. The sign-in screen uses the addresses supplied by the build.
 
-`VITE_FLARE_TENANT_ID` sets the tenant (default `0`). `VITE_FLARE_APP_BUILD` and `VITE_FLARE_APP_CHANNEL` set the application build number and channel.
+`VITE_FLARE_APP_ID` sets the app id (default `0`). `VITE_FLARE_APP_BUILD` and `VITE_FLARE_APP_CHANNEL` set the application build number and channel.
 
 ## Web Updates
 

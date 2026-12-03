@@ -426,7 +426,7 @@ export function createCoreWorkbenchActions({
         if (!accessToken) {
           throw new Error(translateFlare("login.tokenManagedByCore"));
         }
-        await client.updateAccessToken({ accessToken, tenantId: form.tenantId });
+        await client.updateAccessToken({ accessToken, appId: form.appId });
         return { updated: true, tokenLength: accessToken.length };
       }
       if (kind === "current_user") {
