@@ -72,7 +72,7 @@ data class LoginDraft(
     val tlsCaCertPath: String = "",
     /** 内联信任 CA（PEM 或 base64 DER）：QUIC / wss 连自建 CA 签发证书的服务端时必配；移动端没有稳定文件路径。 */
     val tlsCaCert: String = com.flare.im.core.app.BuildConfig.DEFAULT_TLS_CA_CERT,
-    val tenantId: String = "0",
+    val appId: String = "0",
     /**
      * 可选：应用托管形态——直接填业务后端签好的接入 token，SDK 原样使用、不做刷新。
      * 留空则 SDK 托管（`auth: {}`）：核心在当前接入点的 Core API 上签发并自动刷新。客户端从不持有签名密钥。

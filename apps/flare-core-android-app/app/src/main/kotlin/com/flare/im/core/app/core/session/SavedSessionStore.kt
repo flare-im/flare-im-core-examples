@@ -17,7 +17,7 @@ class SavedSessionStore(context: Context) {
         prefs.edit()
             .putString(KEY_USER_ID, draft.userId)
             .putString(KEY_TLS_CA_CERT_PATH, draft.tlsCaCertPath)
-            .putString(KEY_TENANT_ID, draft.tenantId)
+            .putString(KEY_APP_ID, draft.appId)
             .apply()
     }
 
@@ -28,7 +28,7 @@ class SavedSessionStore(context: Context) {
         return defaults.copy(
             userId = userId,
             tlsCaCertPath = prefs.getString(KEY_TLS_CA_CERT_PATH, null) ?: defaults.tlsCaCertPath,
-            tenantId = prefs.getString(KEY_TENANT_ID, null)?.takeIf { it.isNotBlank() } ?: defaults.tenantId,
+            appId = prefs.getString(KEY_APP_ID, null)?.takeIf { it.isNotBlank() } ?: defaults.appId,
         )
     }
 
@@ -39,6 +39,6 @@ class SavedSessionStore(context: Context) {
     private companion object {
         const val KEY_USER_ID = "userId"
         const val KEY_TLS_CA_CERT_PATH = "tlsCaCertPath"
-        const val KEY_TENANT_ID = "tenantId"
+        const val KEY_APP_ID = "appId"
     }
 }

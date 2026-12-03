@@ -162,13 +162,13 @@ class AppSessionAccessClientTest {
         }
     }
 
-    /** Another tenant is another core: what a read brought up cannot serve it. */
+    /** Another app is another core: what a read brought up cannot serve it. */
     @Test
-    fun aSignInForAnotherTenantGetsItsOwnClient() {
+    fun aSignInForAnotherAppGetsItsOwnClient() {
         runBlocking {
             val read = session.accessClient(draft, DATA_DIR)
 
-            val signedIn = session.start(draft.copy(tenantId = "7"), DATA_DIR) {}
+            val signedIn = session.start(draft.copy(appId = "7"), DATA_DIR) {}
 
             assertNotSame(read, signedIn)
             assertEquals(2, created.get())

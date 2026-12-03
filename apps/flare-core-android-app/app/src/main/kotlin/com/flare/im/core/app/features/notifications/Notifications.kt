@@ -34,7 +34,7 @@ import com.flare.im.ui.PermissionPrompt
 /**
  * 会话列表上的首次通知引导（kit `PermissionPrompt` 软询问，底部面板）。登录后来到会话列表、通知还没开时出现：
  * 系统授权框还会弹时「开启通知」，弹不出来了「前往设置」。选了哪个（含划掉面板）都按账号记住，之后不再出现，
- * 改主意走设置里的「新消息通知」。[account] 是租户与用户，换了账号会再问一次。
+ * 改主意走设置里的「新消息通知」。[account] 是应用与用户，换了账号会再问一次。
  */
 @Composable
 fun NotificationSoftAsk(account: String) {

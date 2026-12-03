@@ -79,7 +79,7 @@ fun ConversationListScreen(store: FlareAppStore) {
         }
         // 登录后来到会话列表、通知还没开：在底部面板里问一次（按账号记住答复）。
         userId?.takeIf { it.isNotBlank() }?.let { id ->
-            NotificationSoftAsk(account = "${loginDraft.tenantId.trim().ifEmpty { "0" }}|$id")
+            NotificationSoftAsk(account = "${loginDraft.appId.trim().ifEmpty { "0" }}|$id")
         }
         HorizontalDivider(color = colors.hairline)
         // 容器收敛到 kit host-rows 变体：统一空态/加载 + LazyColumn 外壳，

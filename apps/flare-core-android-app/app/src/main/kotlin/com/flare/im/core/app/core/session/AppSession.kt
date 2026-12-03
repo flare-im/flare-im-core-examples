@@ -66,7 +66,7 @@ class AppSession(
     /** A client [accessClient] brought up without a session; the sign-in that follows continues on it. */
     private var sessionless: Sessionless? = null
 
-    private class Sessionless(val sdk: FlareImClient, val dataDir: String, val tenantId: String)
+    private class Sessionless(val sdk: FlareImClient, val dataDir: String, val appId: String)
 
     /** Bringing a client up is one at a time: a sign-in during the update center's first read continues on its client. */
     private val clientBringUp = Mutex()
@@ -82,7 +82,7 @@ class AppSession(
         val sdk = initializedClient(draft, dataDir, sdkConfig, progress)
 
         val userId = draft.userId.trim()
-        val tenantId = normalizedTenantId(draft)
+        val appId = normalizedAppId(draft)
         // 应用托管：高级区填了现成的接入 token 就原样用；SDK 托管：留空，核心向网关签发并自动刷新。
         val pastedToken = draft.accessToken.trim()
 
@@ -106,14 +106,14 @@ class AppSession(
         adopt(sdk)
         _currentUserId.value = userId
         _isLoggedIn.value = true
-        lastDraft = draft.copy(userId = userId, tenantId = tenantId)
+        lastDraft = draft.copy(userId = userId, appId = appId)
         readConnectionStatus(sdk)
         return sdk
     }
 
     /**
      * A client created, subscribed and initialized for this sign-in, unless [accessClient] already did so for the same
-     * data directory and tenant. It stays [sessionless] until [adopt]: a read during the sign-in reaches this client
+     * data directory and app. It stays [sessionless] until [adopt]: a read during the sign-in reaches this client
      * instead of bringing up a second core, and a build the server refused is known to this client's update center
      * only, so after a refusal it stays up and the next try continues on it.
      */
@@ -123,9 +123,9 @@ class AppSession(
         sdkConfig: Map<String, Any>,
         progress: (String) -> Unit,
     ): FlareImClient = clientBringUp.withLock {
-        val tenantId = normalizedTenantId(draft)
+        val appId = normalizedAppId(draft)
         val ready = sessionless
-        if (ready != null && ready.dataDir == dataDir && ready.tenantId == tenantId) return@withLock ready.sdk
+        if (ready != null && ready.dataDir == dataDir && ready.appId == appId) return@withLock ready.sdk
         sessionless = null
         progress("Creating Android SDK client")
         val sdk = newClient()
@@ -134,7 +134,7 @@ class AppSession(
 
         progress("Initializing SDK")
         sdk.init(mapOf("environment" to access().environment, "sdkConfig" to sdkConfig))
-        sessionless = Sessionless(sdk, dataDir, tenantId)
+        sessionless = Sessionless(sdk, dataDir, appId)
         sdk
     }
 
@@ -155,7 +155,7 @@ class AppSession(
         subscribeEvents(sdk)
         subscribeNativeEvents(sdk)
         sdk.init(mapOf("environment" to access().environment, "sdkConfig" to buildSdkConfig(draft, dataDir)))
-        sessionless = Sessionless(sdk, dataDir, normalizedTenantId(draft))
+        sessionless = Sessionless(sdk, dataDir, normalizedAppId(draft))
         sdk
     }
 
@@ -163,7 +163,7 @@ class AppSession(
         val access = access()
         return draft.trustConfig() + buildMap {
             put("dataUrl", "file://$dataDir")
-            put("tenantId", normalizedTenantId(draft))
+            put("appId", normalizedAppId(draft))
             put("deviceId", ANDROID_EXAMPLE_DEVICE_ID)
             put("endpoints", access.endpoints)
             // SDK 托管 token：核心在当前接入点的 Core API 上签发、到期前刷新（`auth` 给空对象即可，路径用默认值）。
@@ -175,7 +175,7 @@ class AppSession(
         }
     }
 
-    private fun normalizedTenantId(draft: LoginDraft): String = draft.tenantId.trim().ifEmpty { "0" }
+    private fun normalizedAppId(draft: LoginDraft): String = draft.appId.trim().ifEmpty { "0" }
 
     /**
      * 热启动本地半段：创建 → 订阅 → init → prepare(开本地库，不连网)。
@@ -191,7 +191,7 @@ class AppSession(
 
         progress("Opening local store")
         val userId = draft.userId.trim()
-        val tenantId = normalizedTenantId(draft)
+        val appId = normalizedAppId(draft)
         sdk.prepare(mapOf("userId" to userId))
 
         runCatching {
@@ -202,7 +202,7 @@ class AppSession(
         adopt(sdk)
         _currentUserId.value = userId
         _isLoggedIn.value = true
-        lastDraft = draft.copy(userId = userId, tenantId = tenantId)
+        lastDraft = draft.copy(userId = userId, appId = appId)
         return sdk
     }
 
@@ -215,13 +215,13 @@ class AppSession(
         val draft = lastDraft ?: return
         runCatching {
             val userId = draft.userId.trim()
-            val tenantId = normalizedTenantId(draft)
+            val appId = normalizedAppId(draft)
             val pastedToken = draft.accessToken.trim()
             sdk.connect(
                 buildMap {
                     put("userId", userId)
                     if (pastedToken.isNotEmpty()) put("token", pastedToken)
-                    put("tenantId", tenantId)
+                    put("appId", appId)
                 },
             )
         }.onFailure { appendEvent("connection", "connect_failed", it.message ?: it.toString()) }
