@@ -178,7 +178,7 @@ struct LoginDraft: Equatable {
     var tlsCaCertPath = ""
     /// 内联信任 CA（PEM 或 base64 DER）：QUIC / wss 连自建 CA 签发证书的服务端时必配；移动端没有稳定文件路径。
     var tlsCaCert = LoginDefaults.tlsCaCert
-    var tenantId = LoginDefaults.tenantId
+    var appId = LoginDefaults.appId
     var libraryPath = ""
     var dataSubfolder = "flare-core-ios-app"
     var tokenOverride = LoginDefaults.accessToken
@@ -214,7 +214,7 @@ enum LoginDefaults {
     static var accessToken: String { envOverride("FLARE_ACCESS_TOKEN") ?? "" }
     /// 内联信任 CA，SIMCTL_CHILD_FLARE_TLS_CA_CERT 注入（base64 DER 或 PEM）。
     static var tlsCaCert: String { envOverride("FLARE_TLS_CA_CERT") ?? "" }
-    static let tenantId = "0"
+    static let appId = "0"
 
 }
 

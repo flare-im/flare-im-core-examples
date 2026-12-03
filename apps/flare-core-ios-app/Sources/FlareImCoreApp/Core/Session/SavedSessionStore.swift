@@ -6,14 +6,14 @@ import Foundation
 enum SavedSessionStore {
     private static let userIdKey = "flare.savedSession.userId"
     private static let tlsCaCertPathKey = "flare.savedSession.tlsCaCertPath"
-    private static let tenantIdKey = "flare.savedSession.tenantId"
+    private static let appIdKey = "flare.savedSession.appId"
     private static let dataSubfolderKey = "flare.savedSession.dataSubfolder"
 
     static func save(draft: LoginDraft) {
         let defaults = UserDefaults.standard
         defaults.set(draft.userId, forKey: userIdKey)
         defaults.set(draft.tlsCaCertPath, forKey: tlsCaCertPathKey)
-        defaults.set(draft.tenantId, forKey: tenantIdKey)
+        defaults.set(draft.appId, forKey: appIdKey)
         defaults.set(draft.dataSubfolder, forKey: dataSubfolderKey)
     }
 
@@ -28,8 +28,8 @@ enum SavedSessionStore {
         if let tlsPath = defaults.string(forKey: tlsCaCertPathKey), !tlsPath.isEmpty {
             draft.tlsCaCertPath = tlsPath
         }
-        if let tenantId = defaults.string(forKey: tenantIdKey), !tenantId.isEmpty {
-            draft.tenantId = tenantId
+        if let appId = defaults.string(forKey: appIdKey), !appId.isEmpty {
+            draft.appId = appId
         }
         if let subfolder = defaults.string(forKey: dataSubfolderKey), !subfolder.isEmpty {
             draft.dataSubfolder = subfolder
@@ -39,7 +39,7 @@ enum SavedSessionStore {
 
     static func clear() {
         let defaults = UserDefaults.standard
-        for key in [userIdKey, tlsCaCertPathKey, tenantIdKey, dataSubfolderKey] {
+        for key in [userIdKey, tlsCaCertPathKey, appIdKey, dataSubfolderKey] {
             defaults.removeObject(forKey: key)
         }
     }

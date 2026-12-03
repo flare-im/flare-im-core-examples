@@ -39,7 +39,7 @@ final class AppSession: ObservableObject {
     /// Statuses received since the client was created: the status read after subscribing never replaces a newer one.
     private var connectionStatusEvents = 0
     /// What ``accessClient(draft:dataURL:)`` initialized without a session; the sign-in that follows continues on it.
-    private var sessionlessInit: (dataURL: URL, tenantId: String)?
+    private var sessionlessInit: (dataURL: URL, appId: String)?
     /// That initialization while it runs: a sign-in during the update center's first read continues on its client.
     private var sessionlessBringUp: Task<Void, Error>?
 
@@ -87,11 +87,11 @@ final class AppSession: ObservableObject {
     }
 
     /// A client created, subscribed and initialized for this sign-in, unless ``accessClient(draft:dataURL:)`` already
-    /// brought one up for the same data directory and tenant.
+    /// brought one up for the same data directory and app.
     private func initializedClient(draft: LoginDraft, dataURL: URL, progress: @MainActor (String) -> Void) async throws -> any FlareImClientProtocol {
         if let sessionlessBringUp { _ = try? await sessionlessBringUp.value }
         defer { sessionlessInit = nil }
-        if let client, let ready = sessionlessInit, ready.dataURL == dataURL, ready.tenantId == draft.tenantId {
+        if let client, let ready = sessionlessInit, ready.dataURL == dataURL, ready.appId == draft.appId {
             return client
         }
         progress("Creating Apple SDK client")
@@ -122,7 +122,7 @@ final class AppSession: ObservableObject {
             self.client = nil
             throw error
         }
-        sessionlessInit = (dataURL, draft.tenantId)
+        sessionlessInit = (dataURL, draft.appId)
         return client
     }
 
@@ -219,14 +219,14 @@ final class AppSession: ObservableObject {
         return request
     }
 
-    /// The init config: data directory, tenant, the build's access configuration (``AppEndpoints``), the private CA when
+    /// The init config: data directory, app, the build's access configuration (``AppEndpoints``), the private CA when
     /// one is given, and SDK-managed connect tokens (`auth: {}`: the SDK issues and renews them on the Core API of the
     /// access point it uses). The client never mints tokens itself (that would put the signing key in the app); a
     /// token pasted in Settings goes to `login` as given.
     nonisolated static func sessionInitConfig(draft: LoginDraft, dataURL: URL, access: AppEndpoints) -> [String: AnySendable] {
         var config = draft.trustConfig()
         config["dataUrl"] = AnySendable(dataURL.absoluteString)
-        config["tenantId"] = AnySendable(draft.tenantId)
+        config["appId"] = AnySendable(draft.appId)
         config["endpoints"] = AnySendable(access.endpoints)
         config["auth"] = AnySendable([String: Any]())
         config["platform"] = AnySendable("apple")

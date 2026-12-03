@@ -101,7 +101,7 @@ final class FlareAppStore: ObservableObject, AppLifecycle {
             let client = try await session.start(draft: environment.loginDraft, dataURL: dataURL()) { stage in
                 environment.setRuntimeStatus(.loading(stage))
             }
-            notifications.signedIn(client: client, tenantId: environment.loginDraft.tenantId, userId: environment.loginDraft.userId)
+            notifications.signedIn(client: client, appId: environment.loginDraft.appId, userId: environment.loginDraft.userId)
             alerts.signedIn()
             SavedSessionStore.save(draft: environment.loginDraft)
             environment.section = .conversations
@@ -160,7 +160,7 @@ final class FlareAppStore: ObservableObject, AppLifecycle {
                 environment.setRuntimeStatus(.loading(stage))
             }
             // 本地库一开就接上：推送冷启动的点击此时才解析出会话，不必等连上网
-            notifications.signedIn(client: client, tenantId: draft.tenantId, userId: draft.userId)
+            notifications.signedIn(client: client, appId: draft.appId, userId: draft.userId)
             alerts.signedIn()
             environment.section = .conversations
             environment.setRuntimeStatus(.ready)

@@ -58,7 +58,7 @@ struct SettingsView: View {
                     TextField("User id", text: settings.draftBinding(\.userId))
                         .textFieldStyle(.roundedBorder)
                         .identifierInput()
-                    TextField("Tenant", text: settings.draftBinding(\.tenantId))
+                    TextField("App ID", text: settings.draftBinding(\.appId))
                         .textFieldStyle(.roundedBorder)
                         .identifierInput()
                     // 应用托管：直接填业务后端签好的 token，SDK 原样使用；留空则 SDK 托管，向网关签发并自动刷新。

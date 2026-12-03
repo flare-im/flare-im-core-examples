@@ -97,11 +97,11 @@ final class AppSessionAccessClientTests: XCTestCase {
         XCTAssertEqual(factory.created, 1)
     }
 
-    /// Another tenant is another core: what a read brought up cannot serve it.
-    func testASignInForAnotherTenantGetsItsOwnClient() async throws {
+    /// Another app is another core: what a read brought up cannot serve it.
+    func testASignInForAnotherAppGetsItsOwnClient() async throws {
         let read = try await session.accessClient(draft: LoginDraft(), dataURL: dataURL)
         var other = LoginDraft()
-        other.tenantId = "tenant-other"
+        other.appId = "app-other"
 
         let signedIn = try await session.start(draft: other, dataURL: dataURL) { _ in }
 

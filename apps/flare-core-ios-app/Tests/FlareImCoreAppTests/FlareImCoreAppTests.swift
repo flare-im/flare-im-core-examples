@@ -63,7 +63,7 @@ final class FlareImCoreAppTests: XCTestCase {
     func testLoginDefaultsAreUsable() {
         let draft = LoginDraft()
         XCTAssertTrue(draft.userId.isEmpty)
-        XCTAssertEqual(draft.tenantId, "0")
+        XCTAssertEqual(draft.appId, "0")
         XCTAssertTrue(draft.trustConfig().isEmpty, "no private CA unless one is given")
     }
 
@@ -78,7 +78,7 @@ final class FlareImCoreAppTests: XCTestCase {
         let endpoints = try XCTUnwrap(config["endpoints"]?.value as? [String: Any])
         XCTAssertEqual(endpoints["baseUrl"] as? String, access.endpoints["baseUrl"] as? String)
         XCTAssertEqual(endpoints["websocketUrl"] as? String, access.endpoints["websocketUrl"] as? String)
-        XCTAssertEqual(Set(config.keys), ["tlsCaCertPath", "dataUrl", "tenantId", "endpoints", "auth", "platform", "runtime", "app"])
+        XCTAssertEqual(Set(config.keys), ["tlsCaCertPath", "dataUrl", "appId", "endpoints", "auth", "platform", "runtime", "app"])
         XCTAssertEqual((config["app"]?.value as? [String: Any])?["channel"] as? String, "stable",
                        "the release manifest is picked by the app's channel")
     }

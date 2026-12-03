@@ -43,7 +43,7 @@ final class PushNotifications: ObservableObject {
         hasNotificationServiceExtension: true,
         backgroundRefreshTaskIdentifier: "com.flare.im.core.example.app.refresh"
     )
-    /// 接上宿主的账号（租户/用户）；引导只对已登录的账号显示。
+    /// 接上宿主的账号（应用/用户）；引导只对已登录的账号显示。
     @Published private var account: String?
 
     private init() {}
@@ -70,8 +70,8 @@ final class PushNotifications: ObservableObject {
     }
 
     /// 登录或恢复会话之后：把这个客户端接成推送宿主。会话恢复前到的那次点击在这时才解析出会话。
-    func signedIn(client: any FlareImClientProtocol, tenantId: String, userId: String) {
-        let account = "\(tenantId)/\(userId)"
+    func signedIn(client: any FlareImClientProtocol, appId: String, userId: String) {
+        let account = "\(appId)/\(userId)"
         self.account = account
         promptAnswered = UserDefaults.standard.bool(forKey: Self.promptAnsweredKey(account))
         push.attach(CorePushHost(client: client))

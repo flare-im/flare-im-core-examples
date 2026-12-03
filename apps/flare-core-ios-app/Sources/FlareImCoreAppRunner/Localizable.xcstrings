@@ -976,12 +976,12 @@
         }
       }
     },
-    "Tenant": {
+    "App ID": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "租户"
+            "value": "应用 ID"
           }
         }
       }
