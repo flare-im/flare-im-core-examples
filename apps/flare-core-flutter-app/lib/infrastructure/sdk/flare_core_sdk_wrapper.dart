@@ -20,7 +20,7 @@ final class SdkConfig {
     this.tlsCaCertPath,
     this.tlsCaCert,
     this.dataUrl,
-    this.tenantId = '0',
+    this.appId = '0',
   });
 
   /// The address group passed as `sdkConfig.endpoints`.
@@ -35,7 +35,7 @@ final class SdkConfig {
   /// 内联信任 CA（PEM 或 base64 DER）：QUIC / wss 连自建 CA 签发证书的服务端时必配。
   final String? tlsCaCert;
   final String? dataUrl;
-  final String tenantId;
+  final String appId;
 
   /// The core init overlay. Connect tokens are SDK-managed (`auth: {}`): the
   /// core issues and refreshes them through its configured API address.
@@ -43,12 +43,12 @@ final class SdkConfig {
     final tlsCaCertPath = this.tlsCaCertPath?.trim() ?? '';
     final tlsCaCert = this.tlsCaCert?.trim() ?? '';
     final dataUrl = this.dataUrl?.trim() ?? '';
-    final tenantId = this.tenantId.trim();
+    final appId = this.appId.trim();
     final app = this.app;
     return {
       'endpoints': endpoints,
       if (app != null && app.isNotEmpty) 'app': app,
-      'tenantId': tenantId.isEmpty ? '0' : tenantId,
+      'appId': appId.isEmpty ? '0' : appId,
       if (tlsCaCertPath.isNotEmpty) 'tlsCaCertPath': tlsCaCertPath,
       if (tlsCaCert.isNotEmpty) 'tlsCaCert': tlsCaCert,
       'auth': <String, Object?>{},
@@ -94,7 +94,7 @@ final class SdkWrapper with _SdkMediaOperations, _SdkMessageOperations {
 
   bool _initialized = false;
   String _currentUserId = '';
-  String _tenantId = '0';
+  String _appId = '0';
 
   /// The last initialization overlay, used to deduplicate host initialization.
   Map<String, Object?>? _lastInitConfig;
@@ -124,11 +124,11 @@ final class SdkWrapper with _SdkMediaOperations, _SdkMessageOperations {
         jsonEncode(last) == jsonEncode(initConfig)) {
       return;
     }
-    _tenantId = '${initConfig['tenantId']}';
+    _appId = '${initConfig['appId']}';
     _dataUrl = initConfig['dataUrl'] as String?;
     debugPrint(
       'flare sdk init '
-      'tenant=$_tenantId dataUrl=${_dataUrl ?? ''}',
+      'app=$_appId dataUrl=${_dataUrl ?? ''}',
     );
     final existing = _clientOrNull;
     if (existing == null) {
@@ -158,7 +158,7 @@ final class SdkWrapper with _SdkMediaOperations, _SdkMessageOperations {
   Future<void> prepareLocal(String userId) async {
     _currentUserId = userId;
     debugPrint(
-      'flare sdk prepare user=$userId tenant=$_tenantId dataUrl=${_dataUrl ?? ''}',
+      'flare sdk prepare user=$userId app=$_appId dataUrl=${_dataUrl ?? ''}',
     );
     await _client.prepare({'userId': userId});
   }
@@ -189,10 +189,10 @@ final class SdkWrapper with _SdkMediaOperations, _SdkMessageOperations {
     await connectRemote(userId, token);
   }
 
-  Future<void> updateAccessToken(String accessToken, {String? tenantId}) {
+  Future<void> updateAccessToken(String accessToken, {String? appId}) {
     return _client.updateAccessToken({
       'accessToken': accessToken,
-      'tenantId': tenantId ?? _tenantId,
+      'appId': appId ?? _appId,
     });
   }
 
@@ -308,7 +308,7 @@ final class SdkWrapper with _SdkMediaOperations, _SdkMessageOperations {
       'currentUserId': _currentUserId,
       'conversationCount': conversationCount,
       'conversationListError': ?conversationListError,
-      'tenantId': _tenantId,
+      'appId': _appId,
       'dataUrl': _dataUrl,
     };
   }

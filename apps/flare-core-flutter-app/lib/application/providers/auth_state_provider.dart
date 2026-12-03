@@ -77,7 +77,7 @@ class CurrentUserNotifier extends StateNotifier<User?> {
       final defaults = await AppConfigLoader.load();
       final dataUrl = await resolveSdkDataUrl();
       await _authService.initSdk(
-        tenantId: defaults.tenantId,
+        appId: defaults.appId,
         tlsCaCertPath: defaults.defaultTlsCaCertPath,
         tlsCaCert: defaults.defaultTlsCaCert,
         dataUrl: dataUrl,

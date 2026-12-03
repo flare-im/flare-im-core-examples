@@ -83,7 +83,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       }
       // SDK 托管:核心向 Gateway 签发接入 token 并自动刷新;客户端从不持有签名密钥。
       await im.authEnsureSdkInitialized(
-        tenantId: _defaults.tenantId,
+        appId: _defaults.appId,
         tlsCaCertPath: _defaults.defaultTlsCaCertPath,
         tlsCaCert: _defaults.defaultTlsCaCert,
         dataUrl: dataUrl,

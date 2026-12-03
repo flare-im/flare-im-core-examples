@@ -33,7 +33,7 @@ void main() {
           .init(
             SdkConfig(
               endpoints: devEndpoints('ws://127.0.0.1:60051/ws'),
-              tenantId: '0',
+              appId: '0',
               dataUrl: toFileDataUrl(root.path),
             ),
           )

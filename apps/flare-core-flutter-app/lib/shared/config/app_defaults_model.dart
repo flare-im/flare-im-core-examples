@@ -70,7 +70,7 @@ class AppDefaults {
   const AppDefaults({
     required this.defaultTlsCaCertPath,
     required this.defaultTlsCaCert,
-    required this.tenantId,
+    required this.appId,
     required this.defaultUserId,
     required this.login,
   });
@@ -80,7 +80,7 @@ class AppDefaults {
 
   /// 内联信任 CA（PEM 或 base64 DER），FLARE_TLS_CA_CERT / defaultTlsCaCert。
   final String defaultTlsCaCert;
-  final String tenantId;
+  final String appId;
   final String defaultUserId;
   final LoginCopy login;
 
@@ -91,7 +91,7 @@ class AppDefaults {
   static const AppDefaults fallback = AppDefaults(
     defaultTlsCaCertPath: '',
     defaultTlsCaCert: '',
-    tenantId: '0',
+    appId: '0',
     // 这里刻意放**占位串**而不是一个能用的密钥。
     //
     // 之前这里写的是某台开发机 logs/.dev-token-secret 里的真实值：它长得像正规
@@ -113,15 +113,15 @@ class AppDefaults {
       json['defaultTlsCaCertPath'],
       json['tlsCaCertPath'],
     ]);
-    final tenant = (json['tenantId'] as String?)?.trim();
+    final app = (json['appId'] as String?)?.trim();
     final userId = (json['userId'] as String?)?.trim();
     final loginJson = json['login'] as Map<String, dynamic>?;
     return AppDefaults(
       defaultTlsCaCertPath: tlsCaCertPath ?? fallback.defaultTlsCaCertPath,
       defaultTlsCaCert: _firstNonEmpty([envTlsCaCert, json['defaultTlsCaCert'], json['tlsCaCert']]) ?? fallback.defaultTlsCaCert,
-      tenantId: (tenant != null && tenant.isNotEmpty)
-          ? tenant
-          : fallback.tenantId,
+      appId: (app != null && app.isNotEmpty)
+          ? app
+          : fallback.appId,
       defaultUserId: (userId != null && userId.isNotEmpty)
           ? userId
           : fallback.defaultUserId,

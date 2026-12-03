@@ -9,12 +9,12 @@ class AuthService {
   bool get isSdkInitialized => _repo.isSdkInitialized;
 
   Future<void> initSdk({
-    required String tenantId,
+    required String appId,
     String? tlsCaCertPath,
     String? tlsCaCert,
     String? dataUrl,
   }) => _repo.initSdk(
-    tenantId: tenantId,
+    appId: appId,
     tlsCaCertPath: tlsCaCertPath,
     tlsCaCert: tlsCaCert,
     dataUrl: dataUrl,

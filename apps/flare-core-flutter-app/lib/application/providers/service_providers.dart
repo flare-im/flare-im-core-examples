@@ -54,7 +54,7 @@ final sdkReadyProvider = Provider<Future<void> Function()>((ref) {
     await ref
         .read(authServiceProvider)
         .initSdk(
-          tenantId: defaults.tenantId,
+          appId: defaults.appId,
           tlsCaCertPath: defaults.defaultTlsCaCertPath,
           tlsCaCert: defaults.defaultTlsCaCert,
           dataUrl: await resolveSdkDataUrl(),

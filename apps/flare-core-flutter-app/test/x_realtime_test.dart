@@ -40,7 +40,7 @@ Future<SdkWrapper> _session(String user, String token, String ws) async {
   final sdk = SdkWrapper();
   const d = AppDefaults.fallback;
   await sdk.init(SdkConfig(
-    endpoints: devEndpoints(ws), tenantId: d.tenantId,
+    endpoints: devEndpoints(ws), appId: d.appId,
     dataUrl: toFileDataUrl(root.path),
   )).timeout(const Duration(seconds: 25));
   await sdk.login(user, token).timeout(const Duration(seconds: 30));

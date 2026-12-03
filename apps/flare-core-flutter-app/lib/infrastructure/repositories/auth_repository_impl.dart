@@ -18,7 +18,7 @@ class AuthRepositoryImpl implements IAuthRepository {
 
   @override
   Future<void> initSdk({
-    required String tenantId,
+    required String appId,
     String? tlsCaCertPath,
     String? tlsCaCert,
     String? dataUrl,
@@ -30,7 +30,7 @@ class AuthRepositoryImpl implements IAuthRepository {
         tlsCaCertPath: tlsCaCertPath,
         tlsCaCert: tlsCaCert,
         dataUrl: dataUrl,
-        tenantId: tenantId,
+        appId: appId,
       ),
     );
   }

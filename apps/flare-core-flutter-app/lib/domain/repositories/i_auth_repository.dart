@@ -3,7 +3,7 @@ import 'package:flare_core_flutter_app/domain/entities/user.dart';
 abstract class IAuthRepository {
   /// 幂等初始化原生 SDK（示例登录前调用）。连哪套服务是构建期的接入配置，不由 UI 传入。
   Future<void> initSdk({
-    required String tenantId,
+    required String appId,
     String? tlsCaCertPath,
     String? tlsCaCert,
     String? dataUrl,

@@ -42,7 +42,7 @@ void main() {
         .init(
           SdkConfig(
             endpoints: devEndpoints(ws),
-            tenantId: defaults.tenantId,
+            appId: defaults.appId,
             dataUrl: toFileDataUrl(root.path),
           ),
         )

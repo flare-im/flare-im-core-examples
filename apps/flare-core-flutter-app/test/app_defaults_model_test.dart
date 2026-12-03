@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('defaults carry no server address', () {
-    expect(AppDefaults.fallback.tenantId, '0');
+    expect(AppDefaults.fallback.appId, '0');
     expect(AppDefaults.fallback.defaultTlsCaCertPath, isEmpty);
     expect(AppDefaults.fallback.defaultUserId, isEmpty);
   });
@@ -28,15 +28,15 @@ void main() {
     );
   });
 
-  test('loads tenant, trust and user from app defaults json shape', () {
+  test('loads app, trust and user from app defaults json shape', () {
     final defaults = AppDefaults.fromJson(const {
       'defaultTlsCaCertPath': '/tmp/flare-server.crt',
-      'tenantId': '0',
+      'appId': '0',
       'userId': 'bob',
     });
 
     expect(defaults.defaultTlsCaCertPath, '/tmp/flare-server.crt');
-    expect(defaults.tenantId, '0');
+    expect(defaults.appId, '0');
     expect(defaults.defaultUserId, 'bob');
   });
 
@@ -46,12 +46,12 @@ void main() {
       const SdkConfig(
         endpoints: endpoints,
         tlsCaCertPath: ' /tmp/flare-server.crt ',
-        tenantId: ' ',
+        appId: ' ',
         dataUrl: 'file:///data/',
       ).toInitConfig(),
       {
         'endpoints': endpoints,
-        'tenantId': '0',
+        'appId': '0',
         'tlsCaCertPath': '/tmp/flare-server.crt',
         'auth': <String, Object?>{},
         'dataUrl': 'file:///data/',

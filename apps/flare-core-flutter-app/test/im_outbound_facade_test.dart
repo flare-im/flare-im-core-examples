@@ -208,7 +208,7 @@ final class _FakeAuthRepository implements IAuthRepository {
 
   @override
   Future<void> initSdk({
-    required String tenantId,
+    required String appId,
     String? tlsCaCertPath,
     String? tlsCaCert,
     String? dataUrl,

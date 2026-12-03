@@ -45,7 +45,7 @@ class ImOutboundFacade {
   /// Initializes the SDK with the build's access config (no address comes
   /// from the UI).
   Future<void> authEnsureSdkInitialized({
-    required String tenantId,
+    required String appId,
     String? tlsCaCertPath,
     String? tlsCaCert,
     String? dataUrl,
@@ -57,7 +57,7 @@ class ImOutboundFacade {
     try {
       final auth = _ref.read(authServiceProvider);
       await auth.initSdk(
-        tenantId: tenantId,
+        appId: appId,
         tlsCaCertPath: tlsCaCertPath,
         tlsCaCert: tlsCaCert,
         dataUrl: dataUrl,
