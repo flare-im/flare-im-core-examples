@@ -256,7 +256,7 @@ final class FlareImCoreSdk: NSObject {
       code = try callTwoString(
         ffi.updateAccessToken,
         first: stringField(request, "accessToken"),
-        second: stringField(request, "tenantId"),
+        second: stringField(request, "appId"),
         context: context
       )
     case "flare_sdk_current_user_id":

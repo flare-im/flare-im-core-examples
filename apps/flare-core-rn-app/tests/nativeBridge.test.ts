@@ -84,7 +84,7 @@ typedef void (^RCTPromiseRejectBlock)(NSString *code, NSString *message, NSError
     const config = {
       environment: 'development',
       sdkConfig: {
-        tenantId: 'rn-abi-test', deviceId: 'rn-abi-test', dataUrl: join(root, 'data'),
+        appId: 'rn-abi-test', deviceId: 'rn-abi-test', dataUrl: join(root, 'data'),
         endpoints: { baseUrl: 'http://127.0.0.1:9', websocketUrl: 'ws://127.0.0.1:9' },
       },
     };

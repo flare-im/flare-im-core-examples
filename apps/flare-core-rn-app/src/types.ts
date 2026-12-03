@@ -20,7 +20,7 @@ export type LoginFormState = {
   userId: string;
   token: string;
   dataUrl: string;
-  tenantId: string;
+  appId: string;
 };
 
 export type HomeSyncStep = 'idle' | 'session' | 'conversations' | 'unread' | 'preview' | 'ready' | 'failed';

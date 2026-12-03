@@ -104,7 +104,7 @@ export const defaultLoginForm: LoginFormState = {
   userId: '11',
   token: '',
   dataUrl: '',
-  tenantId: '0',
+  appId: '0',
 };
 
 export const defaultHomeSyncProgress: HomeSyncProgress = {
@@ -163,7 +163,7 @@ export function createRnWorkbenchSdkService(client: FlareImClient): RnWorkbenchS
       const explicitToken = form.token.trim();
       await client.init({
         environment: __DEV__ ? "development" : "production",
-        sdkConfig: coreSdkConfig(form, identity.tenantId, explicitToken),
+        sdkConfig: coreSdkConfig(form, identity.appId, explicitToken),
       });
       await client.events.subscribeEvents({ sources: [...sdkEventSources] });
       await client.login(explicitToken ? { userId: identity.userId, token: explicitToken } : { userId: identity.userId });
@@ -360,7 +360,7 @@ export function createRnWorkbenchSdkService(client: FlareImClient): RnWorkbenchS
         if (!accessToken) {
           throw new Error('SDK-managed token is refreshed by the core; paste a backend-issued token on the login form to apply one manually');
         }
-        await client.updateAccessToken({ accessToken, tenantId: identity.tenantId });
+        await client.updateAccessToken({ accessToken, appId: identity.appId });
         return compactJson({ updated: true, tokenLength: accessToken.length });
       }
       if (op === 'current_user') return compactJson(await client.currentUserId());
@@ -381,14 +381,14 @@ export function createRnWorkbenchSdkService(client: FlareImClient): RnWorkbenchS
 
 /**
  * The init request: where to connect is the bundle's endpoints (src/config/endpoints.ts), never a field of
- * the sign-in form; the tenant and data root are the account's. Without a connect token of the host's the SDK
+ * the sign-in form; the app and data root are the account's. Without a connect token of the host's the SDK
  * issues and renews one itself (SDK-managed).
  */
-export function coreSdkConfig(form: Pick<LoginFormState, 'dataUrl'>, tenantId: string, token: string): SdkConfig {
+export function coreSdkConfig(form: Pick<LoginFormState, 'dataUrl'>, appId: string, token: string): SdkConfig {
   return {
     endpoints: buildCoreEndpoints(),
     dataUrl: form.dataUrl,
-    tenantId,
+    appId,
     resourceProfile: 'mobile',
     ...(token ? {} : { auth: {} }),
   };
@@ -411,12 +411,12 @@ async function refreshDiagnostics(client: FlareImClient): Promise<DiagnosticsSna
   };
 }
 
-function normalizeLoginIdentity(form: LoginFormState): { userId: string; tenantId: string } {
+function normalizeLoginIdentity(form: LoginFormState): { userId: string; appId: string } {
   const userId = form.userId.trim();
   if (!userId) throw new Error('userId is required');
   return {
     userId,
-    tenantId: form.tenantId.trim() || '0',
+    appId: form.appId.trim() || '0',
   };
 }
 
