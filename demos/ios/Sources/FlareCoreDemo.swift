@@ -17,7 +17,7 @@ private struct CoreWorkbench: View {
     @State private var websocketURL = ""
     @State private var quicURL = ""
     @State private var mediaURL = ""
-    @State private var tenant = ""
+    @State private var app = ""
     @State private var user = ""
     @State private var token = ""
     @State private var peer = ""
@@ -73,7 +73,7 @@ private struct CoreWorkbench: View {
                         } }
                     }
                 } else {
-                    InputView(text: $tenant, placeholder: "Tenant ID")
+                    InputView(text: $app, placeholder: "App ID")
                     InputView(text: $user, placeholder: "User ID")
                     InputView(text: $token, placeholder: "Access token", secure: true)
                     ButtonView(label: "Sign in", loading: busy) { action { try await signIn() } }
@@ -128,7 +128,7 @@ private struct CoreWorkbench: View {
             endpointConfig["mediaBaseUrl"] = endpoints.mediaBaseUrl
             try await client.`init`([
                 "environment": AnySendable("production"),
-                "sdkConfig": AnySendable(["dataUrl": path.absoluteString, "tenantId": tenant,
+                "sdkConfig": AnySendable(["dataUrl": path.absoluteString, "appId": app,
                     "endpoints": endpointConfig] as [String: Any]),
             ])
             try await client.login(["userId": AnySendable(user), "token": AnySendable(token)])

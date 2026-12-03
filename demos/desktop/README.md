@@ -11,6 +11,6 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Set the Core HTTP base URL, WebSocket URL and tenant in `.env.local` before launching. Use credentials issued by the server that owns the tenant. A self-hosted development gateway may issue local development credentials when configured for that purpose.
+Set the Core HTTP base URL, WebSocket URL and app ID in `.env.local` before launching. Use credentials issued by the server that owns the app. A self-hosted development gateway may issue local development credentials when configured for that purpose.
 
 `npm run build` builds the frontend and, for Electron, the desktop main process. Electron packaging also supports `npm run package:dir`.

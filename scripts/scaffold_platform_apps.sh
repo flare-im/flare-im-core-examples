@@ -218,7 +218,7 @@ EOF
 
   write_if_missing "$app_root/src/shared/config/app_defaults.json" "$(cat <<'EOF'
 {
-  "tenantId": "default",
+  "appId": "default",
   "platform": "web",
   "runtime": "wasm"
 }

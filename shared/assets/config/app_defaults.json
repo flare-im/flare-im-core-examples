@@ -1,5 +1,5 @@
 {
-  "tenantId": "default",
+  "appId": "default",
   "platform": "web",
   "runtime": "wasm"
 }

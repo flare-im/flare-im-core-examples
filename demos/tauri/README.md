@@ -11,6 +11,6 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Set the HTTP base URL, WebSocket URL and tenant in `.env.local` before launching. Set `VITE_FLARE_QUIC_URL` to enable the optional QUIC endpoint. For a private CA, set `VITE_FLARE_TLS_CA_CERT_PATH` to your local PEM file.
+Set the HTTP base URL, WebSocket URL and app ID in `.env.local` before launching. Set `VITE_FLARE_QUIC_URL` to enable the optional QUIC endpoint. For a private CA, set `VITE_FLARE_TLS_CA_CERT_PATH` to your local PEM file.
 
 Use `npm run tauri:build` to compile and package the desktop application.

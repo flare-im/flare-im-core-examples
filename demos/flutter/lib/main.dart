@@ -23,7 +23,7 @@ class _CoreWorkbenchState extends State<CoreWorkbench> {
   final websocketUrl = TextEditingController();
   final quicUrl = TextEditingController();
   final mediaUrl = TextEditingController();
-  final tenant = TextEditingController();
+  final app = TextEditingController();
   final user = TextEditingController();
   final token = TextEditingController();
   final peer = TextEditingController();
@@ -76,7 +76,7 @@ class _CoreWorkbenchState extends State<CoreWorkbench> {
         'environment': development ? 'development' : 'production',
         'sdkConfig': {
           'dataUrl': directory.uri.toString(),
-          'tenantId': tenant.text.trim(),
+          'appId': app.text.trim(),
           'endpoints': {
             'baseUrl': endpoint.baseUrl,
             'websocketUrl': endpoint.websocketUrl,
@@ -190,7 +190,7 @@ class _CoreWorkbenchState extends State<CoreWorkbench> {
       websocketUrl,
       quicUrl,
       mediaUrl,
-      tenant,
+      app,
       user,
       token,
       peer,
@@ -220,7 +220,7 @@ class _CoreWorkbenchState extends State<CoreWorkbench> {
           ),
           const SizedBox(height: 8),
           if (sdk == null) ...[
-            FlareInput(controller: tenant, placeholder: 'Tenant ID'),
+            FlareInput(controller: app, placeholder: 'App ID'),
             FlareInput(controller: user, placeholder: 'User ID'),
             FlareInput(
               controller: token,

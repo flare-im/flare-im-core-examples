@@ -56,7 +56,7 @@ private fun CoreWorkbench(sdk: FlareImClient, dataUrl: String) {
     var websocketUrl by remember { mutableStateOf("") }
     var quicUrl by remember { mutableStateOf("") }
     var mediaUrl by remember { mutableStateOf("") }
-    var tenant by remember { mutableStateOf("") }
+    var app by remember { mutableStateOf("") }
     var user by remember { mutableStateOf("") }
     var token by remember { mutableStateOf("") }
     var peer by remember { mutableStateOf("") }
@@ -165,14 +165,14 @@ private fun CoreWorkbench(sdk: FlareImClient, dataUrl: String) {
                 Input(quicUrl, { quicUrl = it }, placeholder = "QUIC URL (optional)")
                 Input(mediaUrl, { mediaUrl = it }, placeholder = "Media base URL (optional)")
                 if (!online) {
-                    Input(tenant, { tenant = it }, placeholder = "Tenant ID")
+                    Input(app, { app = it }, placeholder = "App ID")
                     Input(user, { user = it }, placeholder = "User ID")
                     Input(token, { token = it }, placeholder = "Access token", secure = true)
                     Button("Sign in", loading = busy, onClick = { action {
                         val endpoint = endpoints()
                         val development = BuildConfig.DEBUG && endpoint.baseUrl.startsWith("http://")
                         sdk.init(mapOf("environment" to if (development) "development" else "production", "sdkConfig" to mapOf(
-                            "dataUrl" to dataUrl, "tenantId" to tenant.trim(),
+                            "dataUrl" to dataUrl, "appId" to app.trim(),
                             "endpoints" to buildMap {
                                 put("baseUrl", endpoint.baseUrl); put("websocketUrl", endpoint.websocketUrl)
                                 endpoint.quicUrl?.let { put("quicUrl", it) }
