@@ -227,7 +227,7 @@ struct ComposerView: View {
     private func videoPayload(for picked: FlarePickedFile) async throws -> [String: Any] {
         guard let url = pickedURL(picked) else { throw ComposerPickError.noPath }
         var payload: [String: Any] = [
-            "videoId": url.deletingPathExtension().lastPathComponent,
+            "sourcePath": url.path,
             "description": url.lastPathComponent,
             "sourceUrl": url.absoluteString,
             "mimeType": picked.mimeType ?? "video/mp4"

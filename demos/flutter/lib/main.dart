@@ -159,7 +159,10 @@ class _CoreWorkbenchState extends State<CoreWorkbench> {
     final message = await sdk.messageBuilder.buildFile(
       core.BuildFileMessageRequest(
         conversationId: conversation.conversationId,
-        fileId: fileId,
+        source: core.MediaSource(
+          kind: core.MediaSourceKind.uploaded,
+          value: fileId,
+        ),
       ),
     );
     await sdk.messages.sendMessage(core.SendMessageRequest(message: message));

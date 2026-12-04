@@ -306,13 +306,9 @@ export function useChatComposerMedia({
       fileSize: first.fileSize,
       size: first.fileSize,
     };
-    if (action.kind === "image") params.imageId = first.sourcePath;
-    if (action.kind === "video") params.videoId = first.sourcePath;
-    if (action.kind === "audio") params.audioId = first.sourcePath;
-    if (action.kind === "file") params.fileId = first.sourcePath;
     if (action.kind === "imageGroup") {
       params.imageSources = sources.map((source) => ({
-        imageId: source.sourcePath,
+        sourcePath: source.sourcePath,
         fileName: source.fileName,
         mimeType: source.mimeType,
         size: source.fileSize,
@@ -346,7 +342,6 @@ export function useChatComposerMedia({
       // 同文本路径：不等 ack。语音还要先上传，等下去会把输入区锁住更久，
       // 期间的点击会被 `sending` 守卫静默丢弃。
       void withComposerSendDeadline(operations.sendComposerPayload(action.buildRequest({
-        audioId: source.sourcePath,
         sourcePath: source.sourcePath,
         sourceUrl: source.sourceUrl ?? "",
         fileName: source.fileName,

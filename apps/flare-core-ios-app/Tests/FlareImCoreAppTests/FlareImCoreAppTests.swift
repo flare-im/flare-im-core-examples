@@ -284,7 +284,7 @@ final class FlareImCoreAppTests: XCTestCase {
         )
         let message = try await client.messageBuilder.buildAudio(BuildAudioMessageRequest(
             conversationId: conversationId,
-            audioId: audioId,
+            source: MediaSource(kind: .uploaded, value: audioId),
             payload: AudioContentPayload(audioId: audioId, source: source, durationMs: 1200)
         ))
 
@@ -468,7 +468,8 @@ final class FlareImCoreAppTests: XCTestCase {
         )
 
         let imageRequest = MessageBuilder.makeImageBuildRequest(conversationId: "c1", payload: image)
-        XCTAssertEqual(imageRequest.imageId, "media-image-1")
+        XCTAssertEqual(imageRequest.source.kind, .uploaded)
+        XCTAssertEqual(imageRequest.source.value, "media-image-1")
         XCTAssertEqual(imageRequest.payload?.source?.uuid, "media-image-1")
         XCTAssertEqual(imageRequest.payload?.source?.url, "https://cdn.example/image.jpg")
         XCTAssertEqual(imageRequest.payload?.source?.size, 42_000)
@@ -507,7 +508,8 @@ final class FlareImCoreAppTests: XCTestCase {
         XCTAssertNil(audio["localPath"])
 
         let audioRequest = MessageBuilder.makeAudioBuildRequest(conversationId: "c1", payload: audio)
-        XCTAssertEqual(audioRequest.audioId, "media-audio-1")
+        XCTAssertEqual(audioRequest.source.kind, .uploaded)
+        XCTAssertEqual(audioRequest.source.value, "media-audio-1")
         XCTAssertEqual(audioRequest.payload?.source?.uuid, "media-audio-1")
         XCTAssertEqual(audioRequest.payload?.source?.url, "https://media.example/audio.m4a")
         XCTAssertEqual(audioRequest.payload?.source?.durationMs, 3600)
@@ -729,7 +731,7 @@ final class FlareImCoreAppTests: XCTestCase {
         let bridge = RecordingNativeBridge()
         let api = DefaultMessageBuilderApi(bridge: bridge)
 
-        _ = try await api.buildAudio(BuildAudioMessageRequest(conversationId: "c1", audioId: "audio-1"))
+        _ = try await api.buildAudio(BuildAudioMessageRequest(conversationId: "c1", source: MediaSource(kind: .uploaded, value: "audio-1")))
 
         let call = try XCTUnwrap(bridge.calls.last)
         XCTAssertEqual(call.descriptor.operation, "message_builder.create_audio")
@@ -738,7 +740,9 @@ final class FlareImCoreAppTests: XCTestCase {
         let request = try XCTUnwrap(call.request?.value as? [String: Any])
         XCTAssertNil(request["op"], "The typed request has no routing field; dispatchOp belongs to the bridge descriptor")
         XCTAssertEqual(request["conversationId"] as? String, "c1")
-        XCTAssertEqual(request["audioId"] as? String, "audio-1")
+        let source = try XCTUnwrap(request["source"] as? [String: Any])
+        XCTAssertEqual(source["kind"] as? String, "uploaded")
+        XCTAssertEqual(source["value"] as? String, "audio-1")
     }
 
     func testMessageBuilderApiUsesTypedEmojiDescriptor() async throws {
@@ -837,7 +841,7 @@ final class FlareImCoreAppTests: XCTestCase {
 
         _ = try await api.buildAudio(BuildAudioMessageRequest(
             conversationId: "c1",
-            audioId: "audio-1",
+            source: MediaSource(kind: .uploaded, value: "audio-1"),
             payload: AudioContentPayload(audioId: "audio-1", source: source, durationMs: 1200)
         ))
 
@@ -866,7 +870,7 @@ final class FlareImCoreAppTests: XCTestCase {
         ])
 
         XCTAssertEqual(image.conversationId, "c1")
-        XCTAssertEqual(image.imageId, "image-1")
+        XCTAssertEqual(image.source.value, "image-1")
         XCTAssertEqual(image.payload?.imageId, "image-1")
         XCTAssertEqual(image.payload?.description, "image caption")
         XCTAssertEqual(image.payload?.source?.uuid, "image-1")
@@ -887,8 +891,12 @@ final class FlareImCoreAppTests: XCTestCase {
         ])
 
         XCTAssertEqual(video.conversationId, "c1")
-        XCTAssertEqual(video.videoId, "video-1")
+        XCTAssertEqual(video.source.kind, .uploaded)
+        XCTAssertEqual(video.source.value, "video-1")
         XCTAssertEqual(video.payload?.videoId, "video-1")
+        let pickedVideo = MessageBuilder.makeVideoBuildRequest(conversationId: "c1", payload: ["sourcePath": "/tmp/clip.mov"])
+        XCTAssertEqual(pickedVideo.source.kind, .path)
+        XCTAssertEqual(pickedVideo.source.value, "/tmp/clip.mov")
         XCTAssertEqual(video.payload?.description, "video caption")
         XCTAssertEqual(video.payload?.source?.uuid, "video-1")
         XCTAssertEqual(video.payload?.source?.url, "file:///tmp/video-1.mp4")
@@ -904,7 +912,7 @@ final class FlareImCoreAppTests: XCTestCase {
         ])
 
         XCTAssertEqual(audio.conversationId, "c1")
-        XCTAssertEqual(audio.audioId, "audio-1")
+        XCTAssertEqual(audio.source.value, "audio-1")
         XCTAssertEqual(audio.payload?.audioId, "audio-1")
         XCTAssertEqual(audio.payload?.durationMs, 18_000)
         XCTAssertEqual(audio.payload?.source?.uuid, "audio-1")

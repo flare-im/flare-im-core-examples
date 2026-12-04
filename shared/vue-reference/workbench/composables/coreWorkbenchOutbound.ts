@@ -77,6 +77,7 @@ export function createCoreWorkbenchOutbound({
     return {
       failed: false,
       isLocal: false,
+      pendingUploads: [],
       sending: false,
       sortTs: message.localState?.sortTs ?? message.clientCreatedAt ?? Date.now(),
       uploadProgress: 0,

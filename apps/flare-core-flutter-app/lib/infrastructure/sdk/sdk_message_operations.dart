@@ -298,28 +298,28 @@ mixin _SdkMessageOperations {
         return builder.buildImage(
           core.BuildImageMessageRequest(
             conversationId: conversationId,
-            imageId: _stringParam(request, 'imageId', 'fileId'),
+            source: _mediaSourceParam(request),
           ),
         );
       case 'create_video':
         return builder.buildVideo(
           core.BuildVideoMessageRequest(
             conversationId: conversationId,
-            videoId: _stringParam(request, 'videoId', 'fileId'),
+            source: _mediaSourceParam(request),
           ),
         );
       case 'create_audio':
         return builder.buildAudio(
           core.BuildAudioMessageRequest(
             conversationId: conversationId,
-            audioId: _stringParam(request, 'audioId', 'fileId'),
+            source: _mediaSourceParam(request),
           ),
         );
       case 'create_file':
         return builder.buildFile(
           core.BuildFileMessageRequest(
             conversationId: conversationId,
-            fileId: _stringParam(request, 'fileId'),
+            source: _mediaSourceParam(request),
           ),
         );
       case 'create_emoji':

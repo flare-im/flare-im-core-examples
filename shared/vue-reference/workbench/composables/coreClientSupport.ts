@@ -1,12 +1,13 @@
 import type {
   ConnectionStatus,CurrentUserIdResponse,
   DataRootResponse,
-  FfiContractVersion,FlareImClient,Message,MessageContent,
+  FfiContractVersion,FlareImClient,MediaSource,Message,MessageContent,
   MessageSendCallback,RuntimeHealthResponse,
   SdkConfig,
   SdkVersion,ViewUpdate
 } from "@flare-im/sdk/web";
 import {
+  MediaSourceKind,
   MessageBuildOp,
   MessageContentType
 } from "@flare-im/sdk/web";
@@ -456,6 +457,20 @@ export function requiredStringParam(source: Record<string, unknown>, key: string
   const value = source[key];
   if (typeof value === "string" && value.trim()) return value;
   throw new Error(`${key} is required`);
+}
+
+/** A `{kind, value}` media source: `uploaded`, or a local `path` / `uri` / `blob` that `send` uploads. */
+export function mediaSourceParam(source: Record<string, unknown>, key: string): MediaSource {
+  const value = recordParam(source, key);
+  const kind = Object.values(MediaSourceKind).find((candidate) => candidate === value.kind);
+  if (!kind || typeof value.value !== "string" || !value.value.trim()) throw new Error(`${key} is required`);
+  return { kind, value: value.value };
+}
+
+/** A list of media sources, each as {@link mediaSourceParam} reads one; absent reads as none. */
+export function mediaSourceListParam(source: Record<string, unknown>, key: string): MediaSource[] {
+  const value = source[key];
+  return Array.isArray(value) ? value.map((item) => mediaSourceParam({ item }, "item")) : [];
 }
 
 export function optionalStringParam(source: Record<string, unknown>, key: string): string | undefined {

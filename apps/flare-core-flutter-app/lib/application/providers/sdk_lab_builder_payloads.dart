@@ -1,5 +1,8 @@
 part of 'sdk_lab_provider.dart';
 
+/// A build request's media: the id of a file already uploaded, filled in by hand in the lab.
+const _uploadedSource = <String, Object?>{'kind': 'uploaded', 'value': ''};
+
 String sdkLabDefaultBuilderPayloadJson(Map<String, Object?> entry) {
   return const JsonEncoder.withIndent(
     '  ',
@@ -14,18 +17,18 @@ Map<String, Object?> sdkLabDefaultBuilderPayload(Map<String, Object?> entry) {
     case 'text':
       payload['text'] = 'Hello from Flutter SDK Lab';
     case 'image':
-      payload['imageId'] = '';
+      payload['source'] = _uploadedSource;
     case 'imageGroup':
       payload['imageIds'] = <String>[];
     case 'video':
-      payload['videoId'] = '';
+      payload['source'] = _uploadedSource;
     case 'audio':
       payload
-        ..['audioId'] = ''
+        ..['source'] = _uploadedSource
         ..['durationMs'] = 0;
     case 'file':
       payload
-        ..['fileId'] = ''
+        ..['source'] = _uploadedSource
         ..['name'] = 'flare-sdk-lab.bin'
         ..['size'] = 0;
     case 'location':

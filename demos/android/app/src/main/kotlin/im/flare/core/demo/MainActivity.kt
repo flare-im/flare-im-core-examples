@@ -26,6 +26,8 @@ import com.flare.im.model.command.message.build.BuildTextMessageRequest
 import com.flare.im.model.command.message.build.BuildFileMessageRequest
 import com.flare.im.model.entity.Conversation
 import com.flare.im.model.entity.CoreEndpoints
+import com.flare.im.model.entity.MediaSource
+import com.flare.im.model.entity.MediaSourceKind
 import com.flare.im.model.entity.Message
 import com.flare.im.model.query.ListMessagesRequest
 import com.flare.im.ui.Button
@@ -147,7 +149,7 @@ private fun CoreWorkbench(sdk: FlareImClient, dataUrl: String) {
             try {
                 val upload = sdk.media.uploadFile(mapOf("absolutePath" to temp.absolutePath))
                 val fileId = upload.fileId.also { check(it.isNotBlank()) { "Media service returned no file ID" } }
-                val message = sdk.messageBuilder.buildFile(BuildFileMessageRequest(conversation.conversationId, fileId))
+                val message = sdk.messageBuilder.buildFile(BuildFileMessageRequest(conversation.conversationId, MediaSource(MediaSourceKind.UPLOADED, fileId)))
                 sdk.messages.sendMessage(SendMessageRequest(message))
                 refresh()
             } finally {

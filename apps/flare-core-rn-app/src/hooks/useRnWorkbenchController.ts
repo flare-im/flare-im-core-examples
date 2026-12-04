@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { MessageBuildOp, MessageContentType, type MessageBuildCatalogEntry } from '@flare-im/sdk/model';
+import { MediaSourceKind, MessageBuildOp, MessageContentType, type MediaSource, type MessageBuildCatalogEntry } from '@flare-im/sdk/model';
 import { createRnFlareClient } from '../application/sdk/createRnFlareClient';
 import {
   createRnWorkbenchSdkService,
@@ -679,11 +679,21 @@ function buildComposerParams(op: MessageBuildOp, text: string, replyMessageId: s
   if (op === MessageBuildOp.CreateSticker) return { stickerId: body, packageId: 'rn' };
   if (op === MessageBuildOp.CreateEmoji) return { emoji: body };
   if (op === MessageBuildOp.CreateRichDoc) return { title: richTitle(body), markdown: body, text: body };
-  if (op === MessageBuildOp.CreateImage) return { imageId: body, sourcePath: body, payload: { alt: body } };
-  if (op === MessageBuildOp.CreateVideo) return { videoId: body, sourcePath: body, payload: { title: body } };
-  if (op === MessageBuildOp.CreateAudio) return { audioId: body, sourcePath: body, payload: { title: body } };
-  if (op === MessageBuildOp.CreateFile) return { fileId: body, sourcePath: body, payload: { name: body } };
+  if (op === MessageBuildOp.CreateImage) return { source: typedMediaSource(body), payload: { alt: body } };
+  if (op === MessageBuildOp.CreateVideo) return { source: typedMediaSource(body), payload: { title: body } };
+  if (op === MessageBuildOp.CreateAudio) return { source: typedMediaSource(body), payload: { title: body } };
+  if (op === MessageBuildOp.CreateFile) return { source: typedMediaSource(body), payload: { name: body } };
   return { text: body, title: body, body, description: body };
+}
+
+/**
+ * What a typed `/image …` (and video, audio, file) body names: a platform URI (`file://`, `content://`, `ph://` …), an
+ * absolute path, or else a media id already uploaded.
+ */
+function typedMediaSource(body: string): MediaSource {
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(body)) return { kind: MediaSourceKind.Uri, value: body };
+  if (body.startsWith('/')) return { kind: MediaSourceKind.Path, value: body };
+  return { kind: MediaSourceKind.Uploaded, value: body };
 }
 
 function parseJsonParams(source: string, extra: Record<string, unknown> = {}): Record<string, unknown> {

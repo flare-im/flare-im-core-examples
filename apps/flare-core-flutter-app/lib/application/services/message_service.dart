@@ -146,6 +146,12 @@ class MessageService {
     );
   }
 
+  /// A picked or recorded local file, which `send` uploads before the message leaves.
+  Map<String, String> _localPath(String path) => {
+    'kind': core.MediaSourceKind.path.name,
+    'value': path,
+  };
+
   Future<CreatedSdkMessage> _createByBuildOp(
     String op,
     Map<String, dynamic> params,
@@ -197,41 +203,41 @@ class MessageService {
 
   Future<CreatedSdkMessage> createImageForSend(
     String conversationId,
-    String imagePathOrFileId,
+    String path,
   ) {
     return _createByBuildOp('create_image', {
       'conversationId': conversationId,
-      'imageId': imagePathOrFileId,
+      'source': _localPath(path),
     });
   }
 
   Future<CreatedSdkMessage> createVideoForSend(
     String conversationId,
-    String videoPathOrFileId,
+    String path,
   ) {
     return _createByBuildOp('create_video', {
       'conversationId': conversationId,
-      'videoId': videoPathOrFileId,
+      'source': _localPath(path),
     });
   }
 
   Future<CreatedSdkMessage> createAudioForSend(
     String conversationId,
-    String audioPathOrFileId,
+    String path,
   ) {
     return _createByBuildOp('create_audio', {
       'conversationId': conversationId,
-      'audioId': audioPathOrFileId,
+      'source': _localPath(path),
     });
   }
 
   Future<CreatedSdkMessage> createFileForSend(
     String conversationId,
-    String filePathOrFileId,
+    String path,
   ) {
     return _createByBuildOp('create_file', {
       'conversationId': conversationId,
-      'fileId': filePathOrFileId,
+      'source': _localPath(path),
     });
   }
 

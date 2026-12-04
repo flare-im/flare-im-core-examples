@@ -1,6 +1,6 @@
-import { MessageBuildOp, MessageContentType } from "@flare-im/sdk/web";
+import { MediaSourceKind, MessageBuildOp, MessageContentType } from "@flare-im/sdk/web";
 import { translateFlare } from "@flare-im/vue-ui/i18n";
-import type { Message } from "@flare-im/sdk/web";
+import type { MediaSource, Message } from "@flare-im/sdk/web";
 import type {
   CapabilityContext,
   ComposerPayloadRequest,
@@ -37,7 +37,7 @@ function payload(kind: EnhancedMessageKind, fields: Record<string, unknown>): Re
 }
 
 type ImageSourceParam = {
-  imageId: string;
+  sourcePath: string;
   fileName?: string;
   mimeType?: string;
   size?: number;
@@ -52,21 +52,43 @@ type ContentPayloadRequest = {
   params: {
     contentType: MessageContentType;
     data: Record<string, unknown>;
+    pendingUploads: MediaSource[];
   };
 };
 
+/** `create_with_content` never uploads, so the request names the local `sources` that `send` uploads first. */
 function mediaContentRequest(
   kind: EnhancedMessageKind,
   contentType: MessageContentType,
   data: Record<string, unknown>,
   previewText: string,
+  sources: MediaSource[],
 ): ContentPayloadRequest {
   return {
     op: MessageBuildOp.CreateWithContent,
     kind,
     previewText,
-    params: { contentType, data },
+    params: { contentType, data, pendingUploads: sources.filter((source) => source.kind !== MediaSourceKind.Uploaded) },
   };
+}
+
+/**
+ * A picked file's locator as the composer holds it: a core `data:` URL (or `blob:` URL), a platform URI
+ * (`file://`, `content://` …) or a native path.
+ */
+function pickedMediaSource(locator: string): MediaSource {
+  if (/^(data|blob):/i.test(locator)) return { kind: MediaSourceKind.Blob, value: locator };
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(locator)) return { kind: MediaSourceKind.Uri, value: locator };
+  return { kind: MediaSourceKind.Path, value: locator };
+}
+
+/** The picked file (`sourcePath`), else the uploaded media id typed into the `idKey` field. */
+function composerMediaSource(params: Record<string, unknown>, idKey: string): MediaSource {
+  const sourcePath = textParam(params, "sourcePath");
+  if (sourcePath) return pickedMediaSource(sourcePath);
+  const id = textParam(params, idKey);
+  if (!id) throw new Error(translateFlare("composeType.error.needRealFileOr", { label: idKey }));
+  return { kind: MediaSourceKind.Uploaded, value: id };
 }
 
 function mediaSize(params: Record<string, unknown>): number {
@@ -154,17 +176,6 @@ function requireTextParam(params: Record<string, unknown>, key: string, label: s
   return value;
 }
 
-function requireFileOrTextParam(
-  params: Record<string, unknown>,
-  key: string,
-  label: string,
-): string {
-  const value = textParam(params, key);
-  const sourcePath = textParam(params, "sourcePath");
-  if (!value && !sourcePath) throw new Error(translateFlare("composeType.error.needRealFileOr", { label }));
-  return sourcePath || value;
-}
-
 function optionalNumberParam(params: Record<string, unknown>, key: string): number {
   const raw = params[key];
   if (raw === "" || raw === undefined || raw === null) return 0;
@@ -187,7 +198,8 @@ export const composerActions: ComposerActionDefinition[] = [
     maxFileBytes: 100 * MB,
     defaultParams: () => ({ sourcePath: "", fileId: "", fileName: "", mimeType: "", fileSize: 0 }),
     buildRequest: (params, files = []) => {
-      const sourcePath = requireFileOrTextParam(params, "fileId", "fileId");
+      const mediaSource = composerMediaSource(params, "fileId");
+      const sourcePath = mediaSource.value;
       const fileName = mediaFileName(params, files, sourcePath, translateFlare("composeType.file.label"));
       const mimeType = mediaMimeType(params, files, "application/octet-stream");
       const fileSize = mediaFileSize(params, files);
@@ -203,6 +215,7 @@ export const composerActions: ComposerActionDefinition[] = [
           description: String(params.description ?? ""),
         },
         fileName,
+        [mediaSource],
       );
     },
   },
@@ -215,7 +228,8 @@ export const composerActions: ComposerActionDefinition[] = [
     maxFileBytes: 30 * MB,
     defaultParams: () => ({ sourcePath: "", imageId: "", description: "", url: "", mimeType: "", width: 0, height: 0 }),
     buildRequest: (params, files = []) => {
-      const sourcePath = requireFileOrTextParam(params, "imageId", "imageId");
+      const mediaSource = composerMediaSource(params, "imageId");
+      const sourcePath = mediaSource.value;
       const mimeType = mediaMimeType(params, files, "image/jpeg");
       const fileName = mediaFileName(params, files, sourcePath, "");
       const source = imageInfo({
@@ -235,6 +249,7 @@ export const composerActions: ComposerActionDefinition[] = [
           description: String(params.description ?? ""),
         },
         String(params.description || translateFlare("composer.image")),
+        [mediaSource],
       );
     },
   },
@@ -247,7 +262,8 @@ export const composerActions: ComposerActionDefinition[] = [
     maxFileBytes: 500 * MB,
     defaultParams: () => ({ sourcePath: "", videoId: "", description: "", durationMs: 0, mimeType: "" }),
     buildRequest: (params, files = []) => {
-      const sourcePath = requireFileOrTextParam(params, "videoId", "videoId");
+      const mediaSource = composerMediaSource(params, "videoId");
+      const sourcePath = mediaSource.value;
       const mimeType = mediaMimeType(params, files, "video/mp4");
       const fileName = mediaFileName(params, files, sourcePath, translateFlare("composeType.video.label"));
       const description = textParam(params, "description") || fileName;
@@ -273,6 +289,7 @@ export const composerActions: ComposerActionDefinition[] = [
           description,
         },
         description,
+        [mediaSource],
       );
     },
   },
@@ -286,9 +303,9 @@ export const composerActions: ComposerActionDefinition[] = [
     defaultParams: () => ({ sourcePath: "", audioId: "", sourceUrl: "", description: "", durationMs: 0, mimeType: "" }),
     buildRequest: (params, files = []) => {
       void files;
-      const fallbackSource = requireFileOrTextParam(params, "audioId", "audioId");
-      const audioId = textParam(params, "audioId") || fallbackSource;
-      const sourceUrl = textParam(params, "sourceUrl") || textParam(params, "mediaUrl") || textParam(params, "downloadUrl") || textParam(params, "url") || fallbackSource;
+      const mediaSource = composerMediaSource(params, "audioId");
+      const audioId = mediaSource.value;
+      const sourceUrl = textParam(params, "sourceUrl") || textParam(params, "mediaUrl") || textParam(params, "downloadUrl") || textParam(params, "url") || audioId;
       const mimeType = textParam(params, "mimeType") || "audio/webm";
       return mediaContentRequest(
         "audio",
@@ -306,6 +323,7 @@ export const composerActions: ComposerActionDefinition[] = [
           description: String(params.description ?? ""),
         },
         String(params.description || translateFlare("composeType.audio.label")),
+        [mediaSource],
       );
     },
   },
@@ -402,7 +420,7 @@ export const composerActions: ComposerActionDefinition[] = [
         MessageContentType.ImageGroup,
         {
           images: imageSources.map((item) => imageInfo({
-            sourcePath: item.imageId,
+            sourcePath: item.sourcePath,
             fileName: item.fileName,
             mimeType: item.mimeType || "image/jpeg",
             size: item.size ?? 0,
@@ -416,6 +434,7 @@ export const composerActions: ComposerActionDefinition[] = [
           },
         },
         description || imageSources.map((item) => item.fileName || translateFlare("composer.image")).join(translateFlare("title.memberSeparator")),
+        imageSources.map((item) => pickedMediaSource(item.sourcePath)),
       );
     },
   },

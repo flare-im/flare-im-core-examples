@@ -170,7 +170,7 @@ enum MessageBuilder {
         )
         return BuildImageMessageRequest(
             conversationId: conversationId,
-            imageId: imageId,
+            source: MediaSource(kind: .uploaded, value: imageId),
             payload: ImageContentPayload(
                 imageId: imageId,
                 source: source,
@@ -181,7 +181,7 @@ enum MessageBuilder {
 
     static func makeImageWithContentRequest(conversationId: String, payload: [String: Any]) -> BuildWithContentMessageRequest {
         let request = makeImageBuildRequest(conversationId: conversationId, payload: payload)
-        let imageId = request.imageId
+        let imageId = request.source.value
         var data: [String: Any] = [
             "imageId": imageId,
             "description": request.payload?.description ?? ""
@@ -199,7 +199,10 @@ enum MessageBuilder {
     }
 
     static func makeVideoBuildRequest(conversationId: String, payload: [String: Any]) -> BuildVideoMessageRequest {
-        let videoId = payloadStringValue(payload, "videoId", default: "demo-video")
+        // A picked file (`sourcePath`) is uploaded by send; a `videoId` is already on the media service.
+        let mediaSource = payloadOptionalStringValue(payload, "sourcePath").map { MediaSource(kind: .path, value: $0) }
+            ?? MediaSource(kind: .uploaded, value: payloadStringValue(payload, "videoId", default: "demo-video"))
+        let videoId = mediaSource.value
         let source = mediaSourceInfo(
             uuid: videoId,
             url: payloadMediaURL(payload),
@@ -211,7 +214,7 @@ enum MessageBuilder {
         )
         return BuildVideoMessageRequest(
             conversationId: conversationId,
-            videoId: videoId,
+            source: mediaSource,
             payload: VideoContentPayload(
                 videoId: videoId,
                 source: source,
@@ -232,14 +235,14 @@ enum MessageBuilder {
         )
         return BuildAudioMessageRequest(
             conversationId: conversationId,
-            audioId: audioId,
+            source: MediaSource(kind: .uploaded, value: audioId),
             payload: AudioContentPayload(audioId: audioId, source: source, durationMs: durationMs)
         )
     }
 
     static func makeAudioWithContentRequest(conversationId: String, payload: [String: Any]) -> BuildWithContentMessageRequest {
         let request = makeAudioBuildRequest(conversationId: conversationId, payload: payload)
-        let audioId = request.audioId
+        let audioId = request.source.value
         var data: [String: Any] = [
             "audioId": audioId,
             "durationMs": request.payload?.durationMs ?? 0

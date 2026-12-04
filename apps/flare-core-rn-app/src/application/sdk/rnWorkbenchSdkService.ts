@@ -8,7 +8,7 @@ import type {
   MessageContent,
   SendMessageResponse,
 } from '@flare-im/sdk/model';
-import { MessageBuildOp, MessageContentType } from '@flare-im/sdk/model';
+import { MediaSourceKind, MessageBuildOp, MessageContentType, type MediaSource } from '@flare-im/sdk/model';
 import { buildCoreEndpoints } from '../../config/endpoints';
 import {
   RN_CAPABILITY_OPERATIONS,
@@ -448,7 +448,7 @@ async function buildTypedMessage(
     case MessageBuildOp.CreateImage:
       return client.messageBuilder.buildImage({
         conversationId,
-        imageId: stringParam(params, 'imageId', stringParam(params, 'sourcePath', 'rn-image')),
+        source: mediaSourceParam(params, 'rn-image'),
         payload: optionalRecord(params, 'payload'),
       });
     case MessageBuildOp.CreateImageGroup:
@@ -459,19 +459,19 @@ async function buildTypedMessage(
     case MessageBuildOp.CreateVideo:
       return client.messageBuilder.buildVideo({
         conversationId,
-        videoId: stringParam(params, 'videoId', stringParam(params, 'sourcePath', 'rn-video')),
+        source: mediaSourceParam(params, 'rn-video'),
         payload: optionalRecord(params, 'payload'),
       });
     case MessageBuildOp.CreateAudio:
       return client.messageBuilder.buildAudio({
         conversationId,
-        audioId: stringParam(params, 'audioId', stringParam(params, 'sourcePath', 'rn-audio')),
+        source: mediaSourceParam(params, 'rn-audio'),
         payload: optionalRecord(params, 'payload'),
       });
     case MessageBuildOp.CreateFile:
       return client.messageBuilder.buildFile({
         conversationId,
-        fileId: stringParam(params, 'fileId', stringParam(params, 'sourcePath', 'rn-file')),
+        source: mediaSourceParam(params, 'rn-file'),
         payload: optionalRecord(params, 'payload'),
       });
     case MessageBuildOp.CreateRichDoc:
@@ -679,24 +679,31 @@ function imageGroupPayload(source: Record<string, unknown>): ImageGroupContentPa
     ? rawImages
       .map((item) => asRecord(item))
       .map((item) => ({
-        imageId: stringParam(item, 'imageId', stringParam(source, 'imageId', 'rn-image')),
+        source: mediaSourceParam(item, 'rn-image'),
         url: stringParam(item, 'url') || undefined,
         title: stringParam(item, 'title') || undefined,
         width: numberParam(item, 'width', 0) || undefined,
         height: numberParam(item, 'height', 0) || undefined,
       }))
-      .filter((item) => item.imageId)
     : [];
   const { images: _ignored, ...rest } = payload;
   return {
     ...rest,
-    images: images.length ? images : [{ imageId: stringParam(source, 'imageId', 'rn-image') }],
+    images: images.length ? images : [{ source: mediaSourceParam(source, 'rn-image') }],
   } as ImageGroupContentPayload;
 }
 
 function optionalRecord(source: Record<string, unknown>, field: string): Record<string, unknown> | undefined {
   const value = asRecord(source[field]);
   return Object.keys(value).length ? value : undefined;
+}
+
+/** The `source: {kind, value}` param; without one, the placeholder `fallbackId` as an uploaded id. */
+function mediaSourceParam(params: Record<string, unknown>, fallbackId: string): MediaSource {
+  const source = asRecord(params.source);
+  const kind = Object.values(MediaSourceKind).find((candidate) => candidate === source.kind);
+  const value = stringParam(source, 'value');
+  return kind && value ? { kind, value } : { kind: MediaSourceKind.Uploaded, value: fallbackId };
 }
 
 function stringParam(source: Record<string, unknown>, field: string, fallback = ''): string {

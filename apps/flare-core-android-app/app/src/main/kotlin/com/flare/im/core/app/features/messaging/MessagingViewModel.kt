@@ -22,6 +22,8 @@ import com.flare.im.core.app.core.domain.pictureAccessFrom
 import com.flare.im.core.app.core.domain.pictureFileIdOf
 import com.flare.im.core.app.core.domain.savedMediaFrom
 import com.flare.im.model.command.message.SendMessageRequest
+import com.flare.im.model.entity.MediaSource
+import com.flare.im.model.entity.MediaSourceKind
 import com.flare.im.model.entity.Message
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -191,16 +193,14 @@ class MessagingViewModel(
         }
     }
 
-    /** 图片选择 → media.uploadImage（best-effort，需后端）→ buildImage → 发送。 */
-    fun sendPickedImage(path: String) = scope.launch {
+    /** 图片选择 → buildImage（本地来源由 send 上传）→ 发送。 */
+    fun sendPickedImage(source: MediaSource) = scope.launch {
         val conversationId = environment.selectedConversationId.value ?: return@launch
-        environment.run("media.uploadImage") {
+        environment.run("message_builder.CreateImage") {
             val sdk = client ?: error("Login before sending images")
-            val imageId = "picked-${System.currentTimeMillis()}"
-            runCatching { sdk.media.uploadImage(mapOf("path" to path, "imageId" to imageId)) }
             val message = MessageBuilder.build(
                 sdk, conversationId, MessageBuildOp.CreateImage,
-                mapOf("imageId" to imageId, "sourceUrl" to path, "description" to "Picked image"),
+                mapOf("source" to source, "sourceUrl" to source.value, "description" to "Picked image"),
                 selectedMessages.value,
             )
             sendBuilt(sdk, message, conversationId)
@@ -228,7 +228,7 @@ class MessagingViewModel(
         val sdk = client ?: return false
         return try {
             val message = MessageBuilder.build(sdk, conversationId, MessageBuildOp.CreateAudio,
-                mapOf("audioId" to path, "sourcePath" to path, "sourceUrl" to path, "mimeType" to "audio/wav", "durationMs" to durationMs), selectedMessages.value)
+                mapOf("source" to MediaSource(MediaSourceKind.PATH, path), "sourceUrl" to path, "mimeType" to "audio/wav", "durationMs" to durationMs), selectedMessages.value)
             sendBuilt(sdk, message, conversationId)
             true
         } catch (error: Throwable) { environment.appendLab("voice.send", "error", error.message ?: "Failed"); false }

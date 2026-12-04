@@ -52,6 +52,17 @@ String _stringParam(
   return '';
 }
 
+/// The `source: {kind, value}` media source of a build request.
+core.MediaSource _mediaSourceParam(Map<String, dynamic> source) {
+  final raw = source['source'];
+  if (raw is! Map) throw ArgumentError('source is required');
+  final kind = core.MediaSourceKind.values.firstWhere(
+    (candidate) => candidate.name == raw['kind'],
+    orElse: () => throw ArgumentError('source.kind is invalid'),
+  );
+  return core.MediaSource(kind: kind, value: '${raw['value'] ?? ''}'.trim());
+}
+
 String? _optionalStringParam(
   Map<String, dynamic> source,
   String first, [

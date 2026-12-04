@@ -90,7 +90,7 @@ private struct CoreWorkbench: View {
                 let uploaded = try await sdk.media.uploadFile(["absolutePath": AnySendable(url.path)])
                 let fileID = uploaded.fileId
                 guard !fileID.isEmpty else { throw CocoaError(.fileReadUnknown) }
-                let message = try await sdk.messageBuilder.buildFile(.init(conversationId: conversation.conversationId, fileId: fileID))
+                let message = try await sdk.messageBuilder.buildFile(.init(conversationId: conversation.conversationId, source: MediaSource(kind: .uploaded, value: fileID)))
                 _ = try await sdk.messages.sendMessage(.init(message: message), callback: nil)
                 try await refresh(sdk)
             }

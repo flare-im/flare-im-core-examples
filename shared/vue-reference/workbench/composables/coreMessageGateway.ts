@@ -17,6 +17,8 @@ import {
   type BuildAndSendMessageRequest,
   SEND_PENDING_SAFETY_MS,
   contentTypeParam,
+  mediaSourceListParam,
+  mediaSourceParam,
   messageContentParam,
   optionalRecordParam,
   optionalStringParam,
@@ -130,7 +132,7 @@ export function createCoreMessageGateway(client: FlareImClient) {
       case MessageBuildOp.CreateImage:
         return client.messageBuilder.buildImage({
           conversationId: request.conversationId,
-          imageId: requiredStringParam(params, "imageId"),
+          source: mediaSourceParam(params, "source"),
           payload: optionalRecordParam<ImageContentPayload>(params, "payload"),
         });
       case MessageBuildOp.CreateImageGroup:
@@ -147,19 +149,19 @@ export function createCoreMessageGateway(client: FlareImClient) {
       case MessageBuildOp.CreateVideo:
         return client.messageBuilder.buildVideo({
           conversationId: request.conversationId,
-          videoId: requiredStringParam(params, "videoId"),
+          source: mediaSourceParam(params, "source"),
           payload: optionalRecordParam<VideoContentPayload>(params, "payload"),
         });
       case MessageBuildOp.CreateAudio:
         return client.messageBuilder.buildAudio({
           conversationId: request.conversationId,
-          audioId: requiredStringParam(params, "audioId"),
+          source: mediaSourceParam(params, "source"),
           payload: optionalRecordParam<AudioContentPayload>(params, "payload"),
         });
       case MessageBuildOp.CreateFile:
         return client.messageBuilder.buildFile({
           conversationId: request.conversationId,
-          fileId: requiredStringParam(params, "fileId"),
+          source: mediaSourceParam(params, "source"),
           payload: optionalRecordParam<FileContentPayload>(params, "payload"),
         });
       case MessageBuildOp.CreateLocation:
@@ -264,14 +266,20 @@ export function createCoreMessageGateway(client: FlareImClient) {
           conversationId: request.conversationId,
           reason: requiredStringParam(params, "reason"),
         });
-      case MessageBuildOp.CreateWithContent:
-        return client.messageBuilder.buildWithContent({
+      case MessageBuildOp.CreateWithContent: {
+        const message = await client.messageBuilder.buildWithContent({
           conversationId: request.conversationId,
           content: {
             contentType: contentTypeParam(params),
             data: recordParam(params, "data"),
           },
         });
+        // `create_with_content` never uploads: the caller names the local sources `send` uploads first.
+        const pendingUploads = mediaSourceListParam(params, "pendingUploads");
+        return pendingUploads.length && message.localState
+          ? { ...message, localState: { ...message.localState, pendingUploads } }
+          : message;
+      }
       default:
         throw new FlareSdkException(
           "invalidParameter",

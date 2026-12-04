@@ -9,6 +9,8 @@ import com.flare.im.model.content.ImageContentPayload
 import com.flare.im.model.content.StickerContentPayload
 import com.flare.im.model.content.VideoContentPayload
 import com.flare.im.model.media.MediaSourceInfo
+import com.flare.im.model.entity.MediaSource
+import com.flare.im.model.entity.MediaSourceKind
 import com.flare.im.model.entity.Message
 import com.flare.im.model.entity.MessageContent
 import com.flare.im.model.common.enums.MessageContentType
@@ -153,9 +155,10 @@ object MessageBuilder {
     }
 
     fun makeImageRequest(conversationId: String, payload: Map<String, Any?>): BuildImageMessageRequest {
-        val imageId = str(payload, "imageId", "demo-image")
+        val source = mediaSource(payload, "imageId", "demo-image")
+        val imageId = source.value
         return BuildImageMessageRequest(
-            conversationId, imageId,
+            conversationId, source,
             ImageContentPayload(
                 imageId = imageId,
                 source = mediaSource(imageId, payload, includeImageId = true),
@@ -165,9 +168,10 @@ object MessageBuilder {
     }
 
     fun makeVideoRequest(conversationId: String, payload: Map<String, Any?>): BuildVideoMessageRequest {
-        val videoId = str(payload, "videoId", "demo-video")
+        val source = mediaSource(payload, "videoId", "demo-video")
+        val videoId = source.value
         return BuildVideoMessageRequest(
-            conversationId, videoId,
+            conversationId, source,
             VideoContentPayload(
                 videoId = videoId,
                 source = mediaSource(videoId, payload, includeImageId = false),
@@ -177,10 +181,11 @@ object MessageBuilder {
     }
 
     fun makeAudioRequest(conversationId: String, payload: Map<String, Any?>): BuildAudioMessageRequest {
-        val audioId = str(payload, "audioId", "demo-audio")
+        val source = mediaSource(payload, "audioId", "demo-audio")
+        val audioId = source.value
         val durationMs = intOrNull(payload, "durationMs") ?: 18000
         return BuildAudioMessageRequest(
-            conversationId, audioId,
+            conversationId, source,
             AudioContentPayload(
                 audioId = audioId,
                 source = mediaSource(audioId, payload, includeImageId = false),
@@ -188,6 +193,10 @@ object MessageBuilder {
             ),
         )
     }
+
+    /** The picked or recorded file under `source` (sent and uploaded by `send`), else the uploaded id under [idKey]. */
+    private fun mediaSource(payload: Map<String, Any?>, idKey: String, default: String): MediaSource =
+        payload["source"] as? MediaSource ?: MediaSource(MediaSourceKind.UPLOADED, str(payload, idKey, default))
 
     private fun mediaSource(id: String, payload: Map<String, Any?>, includeImageId: Boolean) = MediaSourceInfo(
         uuid = id,

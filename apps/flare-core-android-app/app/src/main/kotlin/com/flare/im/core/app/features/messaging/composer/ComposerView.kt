@@ -1,5 +1,7 @@
 package com.flare.im.core.app.features.messaging.composer
 
+import com.flare.im.model.entity.MediaSource
+import com.flare.im.model.entity.MediaSourceKind
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -97,7 +99,11 @@ fun ComposerBar(vm: MessagingViewModel, conversationTitle: String, readOnly: Boo
                         vm = vm,
                         operation = "platform.pickImages",
                         request = { platform.pickImages(FlarePickImagesOptions(multiple = false)) },
-                    ) { picked -> vm.sendPickedImage(picked.uri ?: picked.path ?: "") }
+                    ) { picked ->
+                        val source = picked.uri?.let { MediaSource(MediaSourceKind.URI, it) }
+                            ?: picked.path?.let { MediaSource(MediaSourceKind.PATH, it) }
+                        if (source != null) vm.sendPickedImage(source)
+                    }
                 }
             },
             enableVoice = true,
